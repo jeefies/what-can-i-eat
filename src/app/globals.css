@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Material Design 3 (Material You) — Warm Orange Food Palette
+   Auto-adapts to system Light / Dark color scheme
+   ============================================================ */
+:root {
+  --md-primary: #b84414;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdbcd;
+  --md-on-primary-container: #3b0d00;
+
+  --md-secondary: #77574a;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #ffdbcd;
+  --md-on-secondary-container: #2c160c;
+
+  --md-tertiary: #675f30;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #efe3a8;
+  --md-on-tertiary-container: #201c00;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-surface: #fff8f5;
+  --md-surface-dim: #e8d7d0;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #fff1eb;
+  --md-surface-container: #fceae3;
+  --md-surface-container-high: #f6e4dd;
+  --md-surface-container-highest: #f0dfd8;
+
+  --md-on-surface: #231915;
+  --md-on-surface-variant: #53433d;
+  --md-outline: #85736c;
+  --md-outline-variant: #d8c2ba;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: #ffb596;
+    --md-on-primary: #5e1900;
+    --md-primary-container: #8d2f06;
+    --md-on-primary-container: #ffdbcd;
+
+    --md-secondary: #e7beae;
+    --md-on-secondary: #442a1f;
+    --md-secondary-container: #5d4034;
+    --md-on-secondary-container: #ffdbcd;
+
+    --md-tertiary: #d2c78e;
+    --md-on-tertiary: #373106;
+    --md-tertiary-container: #4f471b;
+    --md-on-tertiary-container: #efe3a8;
+
+    --md-error: #ffb4ab;
+    --md-on-error: #690005;
+    --md-error-container: #93000a;
+    --md-on-error-container: #ffdad6;
+
+    --md-surface: #1a110e;
+    --md-surface-dim: #1a110e;
+    --md-surface-container-lowest: #140c09;
+    --md-surface-container-low: #231915;
+    --md-surface-container: #271d19;
+    --md-surface-container-high: #322823;
+    --md-surface-container-highest: #3d322d;
+
+    --md-on-surface: #f0dfd8;
+    --md-on-surface-variant: #d8c2ba;
+    --md-outline: #a08d85;
+    --md-outline-variant: #53433d;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+/* M3 Surface Cards */
+.m3-card {
+  background-color: var(--md-surface-container-low);
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+}
+
+.m3-card-tonal {
+  background-color: var(--md-surface-container);
+  border-radius: 24px;
+}
+
+.m3-card-elevated {
+  background-color: var(--md-surface-container-lowest);
+  border-radius: 28px;
+  box-shadow: 0 2px 12px -2px rgba(59, 13, 0, 0.08),
+    0 1px 3px rgba(59, 13, 0, 0.05);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+}
+
+/* M3 Buttons */
+.m3-btn-filled {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+}
+.m3-btn-filled:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.m3-btn-filled:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.m3-btn-filled:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.m3-btn-tonal {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.m3-btn-tonal:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+.m3-btn-tonal:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.m3-btn-outlined {
+  background-color: transparent;
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+.m3-btn-outlined:hover:not(:disabled) {
+  background-color: var(--md-surface-container-high);
+}
+.m3-btn-outlined:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* M3 Inputs */
+.m3-input {
+  background-color: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.m3-input:focus {
+  outline: none;
+  border-color: var(--md-primary);
+  background-color: var(--md-surface-container-lowest);
+}
+.m3-input::placeholder {
+  color: var(--md-outline);
+}
+
+/* M3 Filter Chips */
+.m3-chip {
+  border-radius: 12px;
+  border: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  transition: all 140ms ease;
+}
+.m3-chip:hover {
+  background-color: var(--md-surface-container);
+}
+.m3-chip-active {
+  border-color: transparent;
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+.m3-chip-excluded {
+  border-color: transparent;
+  background-color: var(--md-error-container);
+  color: var(--md-on-error-container);
+  text-decoration: line-through;
+}
+
+/* Safe area helper for iOS PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
