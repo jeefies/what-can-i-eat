@@ -375,7 +375,8 @@ export function DecisionTab({
             type="checkbox"
             checked={excludePersonalBlacklist}
             onChange={(e) => setExcludePersonalBlacklist(e.target.checked)}
-            className="w-5 h-5 accent-[#B84414] cursor-pointer"
+            className="w-5 h-5 cursor-pointer"
+            style={{ accentColor: "var(--md-primary)" }}
           />
         </label>
 

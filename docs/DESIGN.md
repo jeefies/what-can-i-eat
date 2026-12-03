@@ -10,7 +10,7 @@
   - 一套代码同时适配 **PC 网页端**、**iOS（Safari 添加到主屏幕全屏运行）** 与 **Android（Chrome/系统浏览器安装 PWA）**。
   - 部署至自有服务器 `https://eat.jeefy.top`（Nginx 反代 `127.0.0.1:3200`），保障校园网直连体验。
 - **视觉语言**：**Material Design 3（Material You）**
-  - **主题色板**：暖橙美食色板（基于 M3 Surface Tones 层次），支持自动跟随系统明暗主题（Light / Dark）。
+  - **主题色板**：浅色采用 **Atom One Light**（`#fafafa` / `#383a42` / `#4078f2` / `#50a14f` / `#e45649`），深色采用 **jacoborus/tender.vim（Tender Dark）**（`#282828` / `#eeeeee` / `#73cef4` / `#c9d05c` / `#ffc24b` / `#f43753`），支持跟随系统与一键手动切换。
   - **响应式导航**：
     - 手机端：M3 底部 4-Tab Navigation Bar（带胶囊选中态与 iOS 底部安全区适配）。
     - PC 端：M3 左侧 Navigation Rail / Drawer + 宽屏多栏布局。

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { KeyRound, Lock, UtensilsCrossed } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface LoginViewProps {
   initialUsername?: string;
@@ -59,7 +60,10 @@ export function LoginView({
   }
 
   return (
-    <div className="min-h-dvh flex items-center justify-center p-5">
+    <div className="min-h-dvh flex items-center justify-center p-5 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="m3-card-elevated w-full max-w-md p-7 sm:p-9 animate-pop-in">
         <div className="flex flex-col items-center text-center mb-7">
           <div

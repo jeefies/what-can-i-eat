@@ -8,6 +8,7 @@ import {
   Users,
   UtensilsCrossed,
 } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 import { DecisionTab } from "./DecisionTab";
 import { RoomsTab } from "./RoomsTab";
 import { RestaurantsTab } from "./RestaurantsTab";
@@ -133,32 +134,43 @@ export function AppShell({
           </nav>
         </div>
 
-        {/* Bottom User Chip */}
-        <button
-          type="button"
-          onClick={() => setActiveTab("profile")}
-          className="rounded-2xl p-3 flex items-center gap-3 text-left transition hover:brightness-97 cursor-pointer"
-          style={{ backgroundColor: "var(--md-surface-container)" }}
-        >
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0"
-            style={{
-              backgroundColor: "var(--md-primary)",
-              color: "var(--md-on-primary)",
-            }}
-          >
-            {user.username.slice(0, 1).toUpperCase()}
-          </div>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold truncate">{user.username}</div>
-            <div
-              className="text-[11px] truncate"
+        {/* Bottom Theme Toggle & User Chip */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between px-1">
+            <span
+              className="text-[11px] font-medium"
               style={{ color: "var(--md-on-surface-variant)" }}
             >
-              {user.region}口味 · {user.role === "admin" ? "管理员" : "成员"}
-            </div>
+              主题配色
+            </span>
+            <ThemeToggle />
           </div>
-        </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("profile")}
+            className="w-full rounded-2xl p-3 flex items-center gap-3 text-left transition hover:brightness-97 cursor-pointer"
+            style={{ backgroundColor: "var(--md-surface-container)" }}
+          >
+            <div
+              className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm shrink-0"
+              style={{
+                backgroundColor: "var(--md-primary)",
+                color: "var(--md-on-primary)",
+              }}
+            >
+              {user.username.slice(0, 1).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-semibold truncate">{user.username}</div>
+              <div
+                className="text-[11px] truncate"
+                style={{ color: "var(--md-on-surface-variant)" }}
+              >
+                {user.region}口味 · {user.role === "admin" ? "管理员" : "成员"}
+              </div>
+            </div>
+          </button>
+        </div>
       </aside>
 
       {/* Mobile Sticky Top App Bar */}
@@ -189,17 +201,20 @@ export function AppShell({
             </div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setActiveTab("profile")}
-          className="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer"
-          style={{
-            backgroundColor: "var(--md-surface-container)",
-            color: "var(--md-on-surface)",
-          }}
-        >
-          @{user.username} · {user.region}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle compact />
+          <button
+            type="button"
+            onClick={() => setActiveTab("profile")}
+            className="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer"
+            style={{
+              backgroundColor: "var(--md-surface-container)",
+              color: "var(--md-on-surface)",
+            }}
+          >
+            @{user.username} · {user.region}
+          </button>
+        </div>
       </header>
 
       {/* Main Content Area */}

@@ -27,10 +27,21 @@ export const viewport: Viewport = {
   maximumScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF8F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A110E" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#282828" },
   ],
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var p = localStorage.getItem('eat_theme_pref');
+    if (p === 'light' || p === 'dark') {
+      document.documentElement.setAttribute('data-theme', p);
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -38,7 +49,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-dvh antialiased">
         <PwaRegistrar />
         {children}

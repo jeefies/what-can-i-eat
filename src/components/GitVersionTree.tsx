@@ -17,11 +17,11 @@ interface PositionedNode {
 }
 
 const LANE_COLORS = [
-  "#B84414", // M3 Warm Primary Orange
-  "#2E7D32", // Leaf Green
-  "#1565C0", // Cobalt Blue
-  "#8E24AA", // Plum
-  "#C62828", // Crimson
+  "#4078F2", // One Light Blue / Tender Primary
+  "#50A14F", // One Light Green / Tender Lime
+  "#C18401", // Amber / Tender Gold
+  "#0184BC", // Cyan / Tender Ice Blue
+  "#E45649", // Crimson / Tender Red
 ];
 
 function formatTime(iso: string) {
