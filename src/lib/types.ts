@@ -153,6 +153,7 @@ export interface MealBroadcast {
   username: string;
   userRegion: string;
   message: string;
+  combo?: number;
   createdAt: string;
 }
 

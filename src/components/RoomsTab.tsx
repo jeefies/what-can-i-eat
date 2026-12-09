@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -61,8 +61,11 @@ export function RoomsTab({
   const [seenExhaustedDraw, setSeenExhaustedDraw] = useState<number>(0);
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [broadcastingRoom, setBroadcastingRoom] = useState(false);
-  const [broadcastSent, setBroadcastSent] = useState(false);
+  const [roomCombo, setRoomCombo] = useState(0);
+  const roomComboRef = useRef<{ count: number; ts: number }>({
+    count: 0,
+    ts: 0,
+  });
   const [draftLikes, setDraftLikes] = useState<string[]>([]);
   const [draftDislikes, setDraftDislikes] = useState<string[]>([]);
   const [draftNoExplore, setDraftNoExplore] = useState(false);
@@ -258,31 +261,33 @@ export function RoomsTab({
     onActiveCodeChange(null);
   }
 
-  async function handleBroadcastCurrentRoom() {
+  function handleBroadcastCurrentRoom() {
     if (!room) return;
-    setBroadcastingRoom(true);
+    const now = Date.now();
+    const nextCombo =
+      now - roomComboRef.current.ts <= 500
+        ? roomComboRef.current.count + 1
+        : 1;
+    roomComboRef.current = { count: nextCombo, ts: now };
+    setRoomCombo(nextCombo);
     setError(null);
-    try {
-      const res = await fetch("/api/broadcast", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          roomCode: room.code,
-          message: "吃什么？",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "广播失败");
-        return;
-      }
-      setBroadcastSent(true);
-      setTimeout(() => setBroadcastSent(false), 2000);
-    } catch {
-      setError("网络错误");
-    } finally {
-      setBroadcastingRoom(false);
-    }
+
+    fetch("/api/broadcast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        roomCode: room.code,
+        message: "吃什么？",
+        combo: nextCombo,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          setError(data.error || "广播失败");
+        }
+      })
+      .catch(() => setError("网络错误"));
   }
 
   async function copyRoomInvite() {
@@ -684,18 +689,13 @@ export function RoomsTab({
             <div className="flex flex-col items-center py-1">
               <button
                 type="button"
-                disabled={broadcastingRoom}
                 onClick={handleBroadcastCurrentRoom}
                 className="m3-btn-filled w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center gap-1.5 shadow-lg cursor-pointer"
                 title="向全网在线同学广播当前房间"
               >
                 <Megaphone className="w-8 h-8" />
                 <span className="text-xl font-black tracking-wide">
-                  {broadcastingRoom
-                    ? "广播中"
-                    : broadcastSent
-                    ? "已广播"
-                    : "吃什么"}
+                  吃什么{roomCombo > 1 ? ` ×${roomCombo}` : ""}
                 </span>
               </button>
             </div>

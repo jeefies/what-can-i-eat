@@ -22,14 +22,25 @@ export async function POST(req: NextRequest) {
   const { user, error } = await requireUser();
   if (error) return error;
 
-  let body: { message?: string; forceNew?: boolean; roomCode?: string };
+  let body: {
+    message?: string;
+    forceNew?: boolean;
+    roomCode?: string;
+    combo?: number;
+  };
   try {
     body = await req.json();
   } catch {
     body = {};
   }
 
-  const message = (body.message ?? "").trim().slice(0, 40) || "吃什么？";
+  const combo =
+    typeof body.combo === "number" && Number.isFinite(body.combo)
+      ? Math.max(1, Math.min(9999, Math.round(body.combo)))
+      : 1;
+  const rawMessage = (body.message ?? "").trim().slice(0, 40) || "吃什么？";
+  const message =
+    combo > 100 ? "正在疯狂连点试图 DoS 攻击，你们到底吃不吃？" : rawMessage;
   expireStaleRooms();
   const db = getDb();
 
@@ -59,6 +70,7 @@ export async function POST(req: NextRequest) {
       username: user.username,
       userRegion: user.region,
       message,
+      combo,
       createdAt: now,
     };
     emitBroadcast(broadcast);
@@ -131,6 +143,7 @@ export async function POST(req: NextRequest) {
     username: user.username,
     userRegion: user.region,
     message,
+    combo,
     createdAt: now,
   };
 

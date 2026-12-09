@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -67,7 +67,11 @@ export function DecisionTab({
   const [checkinOpen, setCheckinOpen] = useState(false);
 
   const [drawing, setDrawing] = useState(false);
-  const [broadcasting, setBroadcasting] = useState(false);
+  const [combo, setCombo] = useState(0);
+  const comboTimerRef = useRef<{ count: number; ts: number }>({
+    count: 0,
+    ts: 0,
+  });
   const [lastBroadcastCode, setLastBroadcastCode] = useState<string | null>(
     null
   );
@@ -165,26 +169,31 @@ export function DecisionTab({
     }
   }
 
-  async function handleBroadcast() {
-    setBroadcasting(true);
+  function handleBroadcast() {
+    const now = Date.now();
+    const nextCombo =
+      now - comboTimerRef.current.ts <= 500
+        ? comboTimerRef.current.count + 1
+        : 1;
+    comboTimerRef.current = { count: nextCombo, ts: now };
+    setCombo(nextCombo);
     setError(null);
-    try {
-      const res = await fetch("/api/broadcast", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: "吃什么？" }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "广播失败");
-        return;
-      }
-      setLastBroadcastCode(data.room.code);
-    } catch {
-      setError("网络错误");
-    } finally {
-      setBroadcasting(false);
-    }
+
+    // 非阻塞：立即允许下一次连点
+    fetch("/api/broadcast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "吃什么？", combo: nextCombo }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setError(data.error || "广播失败");
+          return;
+        }
+        if (data.room?.code) setLastBroadcastCode(data.room.code);
+      })
+      .catch(() => setError("网络错误"));
   }
 
   function resetConditions() {
@@ -245,17 +254,16 @@ export function DecisionTab({
           )}
         </div>
 
-        {/* Always-present huge circular primary broadcast button */}
+        {/* Always-present huge circular primary broadcast button (supports rapid clicking) */}
         <div className="flex flex-col items-center py-2">
           <button
             type="button"
-            disabled={broadcasting}
             onClick={handleBroadcast}
             className="m3-btn-filled w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center gap-1.5 shadow-lg cursor-pointer"
           >
             <Megaphone className="w-8 h-8" />
             <span className="text-xl font-black tracking-wide">
-              {broadcasting ? "广播中" : "吃什么"}
+              吃什么{combo > 1 ? ` ×${combo}` : ""}
             </span>
             <span className="text-[11px] font-medium opacity-85">
               全网通知摇人

@@ -60,25 +60,23 @@ export function AppShell({
     string | null
   >(null);
 
-  // Global real-time "吃什么？" broadcast state
-  const [broadcasts, setBroadcasts] = useState<MealBroadcast[]>([]);
-  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+  // Global real-time "吃什么？" broadcast toast queue (max 4 = 3.5 visible slots, 5s TTL)
+  const [toasts, setToasts] = useState<
+    Array<MealBroadcast & { receivedAt: number }>
+  >([]);
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
     const es = new EventSource("/api/broadcast/stream");
     es.onmessage = (evt) => {
       try {
         const data = JSON.parse(evt.data);
-        if (data.type === "init" && Array.isArray(data.broadcasts)) {
-          setBroadcasts(data.broadcasts);
-        } else if (data.type === "broadcast" && data.broadcast) {
-          setBroadcasts((prev) => {
-            const next = [
-              data.broadcast as MealBroadcast,
-              ...prev.filter((b) => b.id !== data.broadcast.id),
-            ];
-            return next.slice(0, 5);
-          });
+        if (data.type === "broadcast" && data.broadcast) {
+          const item = {
+            ...(data.broadcast as MealBroadcast),
+            receivedAt: Date.now(),
+          };
+          setToasts((prev) => [item, ...prev].slice(0, 4));
         }
       } catch {
         // ignore ping/parse error
@@ -86,6 +84,16 @@ export function AppShell({
     };
     return () => es.close();
   }, []);
+
+  useEffect(() => {
+    if (toasts.length === 0) return;
+    const timer = setInterval(() => {
+      const t = Date.now();
+      setNowMs(t);
+      setToasts((prev) => prev.filter((item) => t - item.receivedAt < 5000));
+    }, 200);
+    return () => clearInterval(timer);
+  }, [toasts.length]);
 
   const refreshData = useCallback(async () => {
     const [zRes, rRes] = await Promise.all([
@@ -112,9 +120,9 @@ export function AppShell({
     setActiveTab("rooms");
   }
 
-  // Show the newest non-dismissed broadcast in a top-right popup
-  const visibleBroadcast =
-    broadcasts.find((b) => !dismissedIds.includes(b.id)) ?? null;
+  const visibleToasts = toasts.filter(
+    (b) => !(activeTab === "rooms" && activeRoomCode === b.roomCode)
+  );
 
   return (
     <div className="min-h-dvh flex flex-col md:flex-row">
@@ -241,51 +249,79 @@ export function AppShell({
         </div>
       </header>
 
-      {/* Global Top-Right Broadcast Popup */}
-      {visibleBroadcast &&
-        !(activeTab === "rooms" && activeRoomCode === visibleBroadcast.roomCode) && (
-          <div
-            key={visibleBroadcast.id}
-            className="animate-pop-in fixed top-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3.5 shadow-xl border flex items-center justify-between gap-2.5"
-            style={{
-              backgroundColor: "var(--md-primary-container)",
-              color: "var(--md-on-primary-container)",
-              borderColor:
-                "color-mix(in srgb, var(--md-primary) 35%, transparent)",
-            }}
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Megaphone className="w-4 h-4 shrink-0" />
-              <div className="min-w-0">
-                <div className="text-sm font-bold truncate">
-                  @{visibleBroadcast.username}：{visibleBroadcast.message}
+      {/* Global Top-Right Broadcast Stack (3.5 slots, bottom half faded, 5s auto-dismiss) */}
+      {visibleToasts.length > 0 && (
+        <div
+          className="fixed top-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] max-h-[268px] overflow-hidden pointer-events-none flex flex-col gap-2"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%)",
+          }}
+        >
+          {visibleToasts.map((b) => {
+            const age = nowMs - b.receivedAt;
+            const fading = age >= 4300;
+            const heat = Math.min(1, ((b.combo ?? 1) - 1) / 9);
+            const bluePct = Math.round((1 - heat) * 100);
+            const redPct = Math.round(heat * 100);
+            return (
+              <div
+                key={b.id}
+                className={`animate-pop-in pointer-events-auto min-h-[68px] shrink-0 rounded-2xl px-3.5 py-2.5 shadow-xl border flex items-center justify-between gap-2.5 transition-all duration-500 ${
+                  fading ? "opacity-0 -translate-y-1" : "opacity-100"
+                }`}
+                style={{
+                  backgroundColor: `color-mix(in srgb, var(--md-primary-container) ${bluePct}%, var(--md-error-container) ${redPct}%)`,
+                  color: `color-mix(in srgb, var(--md-on-primary-container) ${bluePct}%, var(--md-on-error-container) ${redPct}%)`,
+                  borderColor: `color-mix(in srgb, var(--md-primary) ${bluePct}%, var(--md-error) ${redPct}%)`,
+                }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Megaphone className="w-4 h-4 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-bold leading-snug break-words">
+                      @{b.username}：{b.message}
+                      {(b.combo ?? 1) > 1 && (
+                        <span className="ml-1.5 text-xs font-black">
+                          ×{b.combo}
+                        </span>
+                      )}
+                    </div>
+                    <div className="font-mono text-[11px] opacity-80">
+                      房间 {b.roomCode}
+                    </div>
+                  </div>
                 </div>
-                <div className="font-mono text-[11px] opacity-80">
-                  房间 {visibleBroadcast.roomCode}
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => joinRoomFromAnywhere(b.roomCode)}
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, var(--md-primary) ${bluePct}%, var(--md-error) ${redPct}%)`,
+                      color: "#ffffff",
+                    }}
+                  >
+                    进房
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setToasts((prev) => prev.filter((x) => x.id !== b.id))
+                    }
+                    className="p-1.5 rounded-full opacity-75 hover:opacity-100 cursor-pointer"
+                    aria-label="关闭通知"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-            </div>
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => joinRoomFromAnywhere(visibleBroadcast.roomCode)}
-                className="m3-btn-filled px-3 py-1.5 text-xs cursor-pointer"
-              >
-                进房
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setDismissedIds((prev) => [...prev, visibleBroadcast.id])
-                }
-                className="p-1.5 rounded-full opacity-75 hover:opacity-100 cursor-pointer"
-                aria-label="关闭通知"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
+            );
+          })}
+        </div>
+      )}
 
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-4 pb-28 md:pb-10 max-w-4xl w-full mx-auto space-y-4">
