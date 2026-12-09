@@ -8,11 +8,12 @@ import {
   Heart,
   LogOut,
   MapPin,
-  Smartphone,
-  User as UserIcon,
+  Pencil,
+  Star,
+  Trash2,
 } from "lucide-react";
 import { AdminPanel } from "./AdminPanel";
-import type { Restaurant, UserPublic, Zone } from "@/lib/types";
+import type { Restaurant, UserCheckin, UserPublic, Zone } from "@/lib/types";
 
 interface ProfileTabProps {
   user: UserPublic;
@@ -39,15 +40,6 @@ const PRESET_REGIONS = [
   "重辣星人",
 ];
 
-interface CheckinRecord {
-  id: string;
-  restaurantId: string;
-  restaurantName: string;
-  zoneName: string;
-  roomCode: string | null;
-  createdAt: string;
-}
-
 export function ProfileTab({
   user,
   zones,
@@ -59,20 +51,61 @@ export function ProfileTab({
   const [regionInput, setRegionInput] = useState(user.region);
   const [savingRegion, setSavingRegion] = useState(false);
   const [savedRegionToast, setSavedRegionToast] = useState(false);
-  const [checkins, setCheckins] = useState<CheckinRecord[]>([]);
+  const [checkins, setCheckins] = useState<UserCheckin[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editRestId, setEditRestId] = useState("");
+  const [editWinId, setEditWinId] = useState("");
+  const [editRating, setEditRating] = useState<string>("");
 
   useEffect(() => {
     setRegionInput(user.region);
   }, [user.region]);
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    fetch("/api/checkins")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.checkins) setCheckins(data.checkins);
       })
       .catch(() => {});
   }, [restaurants]);
+
+  function startEditCheckin(c: UserCheckin) {
+    setEditingId(c.id);
+    setEditRestId(c.restaurantId);
+    setEditWinId(c.windowId ?? "");
+    setEditRating(c.rating !== null ? String(c.rating) : "");
+  }
+
+  async function saveEditCheckin(id: string) {
+    const ratingVal =
+      editRating === "" ? null : Number.parseInt(editRating, 10);
+    const res = await fetch(`/api/checkins/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        restaurantId: editRestId,
+        windowId: editWinId || null,
+        rating: ratingVal,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setCheckins(data.checkins ?? []);
+      setEditingId(null);
+      await onRefreshData();
+    }
+  }
+
+  async function deleteCheckin(id: string) {
+    const res = await fetch(`/api/checkins/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      const data = await res.json();
+      setCheckins(data.checkins ?? []);
+      if (editingId === id) setEditingId(null);
+      await onRefreshData();
+    }
+  }
 
   const myFavorites = useMemo(
     () =>
@@ -120,13 +153,13 @@ export function ProfileTab({
   }
 
   return (
-    <div className="space-y-5">
-      {/* Account Profile & Region Palate Setting */}
-      <section className="m3-card-elevated p-6 space-y-5">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-3.5">
+    <div className="space-y-4">
+      {/* Compact Single-Row Profile Header + Region Selector */}
+      <section className="m3-card-elevated p-5 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-bold shrink-0"
               style={{
                 backgroundColor: "var(--md-primary-container)",
                 color: "var(--md-on-primary-container)",
@@ -134,28 +167,28 @@ export function ProfileTab({
             >
               {user.username.slice(0, 1).toUpperCase()}
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold">{user.username}</h2>
-                <span
-                  className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                  style={{
-                    backgroundColor: "var(--md-surface-container-high)",
-                    color: "var(--md-on-surface-variant)",
-                  }}
-                >
-                  {user.role === "admin" ? "管理员" : "已认证同学"}
-                </span>
+                <h2 className="text-lg font-bold truncate">{user.username}</h2>
+                {user.role === "admin" && (
+                  <span
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                    style={{
+                      backgroundColor: "var(--md-surface-container-high)",
+                      color: "var(--md-on-surface-variant)",
+                    }}
+                  >
+                    管理员
+                  </span>
+                )}
               </div>
-              <div
-                className="text-xs mt-1 flex items-center gap-1.5"
-                style={{ color: "var(--md-on-surface-variant)" }}
-              >
-                <UserIcon className="w-3.5 h-3.5" />
-                当前口味地区标签：
-                <strong style={{ color: "var(--md-primary)" }}>
+              <div className="mt-0.5">
+                <span
+                  className="text-xs font-semibold"
+                  style={{ color: "var(--md-primary)" }}
+                >
                   {user.region}
-                </strong>
+                </span>
               </div>
             </div>
           </div>
@@ -163,32 +196,24 @@ export function ProfileTab({
           <button
             type="button"
             onClick={handleLogout}
-            className="m3-btn-outlined px-4 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="m3-btn-outlined px-3.5 py-2 text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
-            退出此设备
+            退出
           </button>
         </div>
 
         {/* Region Palate Editor */}
         <div
-          className="rounded-2xl p-4 space-y-3"
+          className="rounded-2xl p-3.5 space-y-3"
           style={{ backgroundColor: "var(--md-surface-container)" }}
         >
-          <div>
-            <div className="text-sm font-bold flex items-center gap-1.5">
-              <MapPin
-                className="w-4 h-4"
-                style={{ color: "var(--md-primary)" }}
-              />
-              设置我的地区口味标签
-            </div>
-            <p
-              className="text-xs mt-0.5"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              将显示在你的每一条评论和收藏/拉黑旁，帮助大家判断你的口味参考基准（比如“微辣”到底有多辣）。
-            </p>
+          <div className="text-xs font-bold flex items-center gap-1.5">
+            <MapPin
+              className="w-3.5 h-3.5"
+              style={{ color: "var(--md-primary)" }}
+            />
+            口味地区
           </div>
 
           <div className="flex flex-wrap gap-1.5">
@@ -197,7 +222,7 @@ export function ProfileTab({
                 key={reg}
                 type="button"
                 onClick={() => saveRegion(reg)}
-                className={`px-3 py-1 text-xs font-medium cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium cursor-pointer ${
                   user.region === reg ? "m3-chip-active" : "m3-chip"
                 }`}
               >
@@ -211,15 +236,15 @@ export function ProfileTab({
               e.preventDefault();
               saveRegion(regionInput);
             }}
-            className="flex gap-2"
+            className="flex items-center gap-2"
           >
             <input
               type="text"
               maxLength={20}
               value={regionInput}
               onChange={(e) => setRegionInput(e.target.value)}
-              placeholder="也可以输入自定义地区或口味描述..."
-              className="m3-input flex-1 px-3.5 py-2 text-sm"
+              placeholder="自定义地区"
+              className="m3-input flex-1 min-w-0 px-3.5 py-2 text-sm"
             />
             <button
               type="submit"
@@ -232,26 +257,26 @@ export function ProfileTab({
                   已保存
                 </>
               ) : (
-                "保存地区"
+                "保存"
               )}
             </button>
           </form>
         </div>
       </section>
 
-      {/* My Public Preferences Summary */}
-      <section className="grid sm:grid-cols-2 gap-4">
-        <div className="m3-card p-5 space-y-2.5">
+      {/* Favorites & Blacklists */}
+      <section className="grid sm:grid-cols-2 gap-3.5">
+        <div className="m3-card p-4 space-y-2.5">
           <h3 className="text-sm font-bold flex items-center gap-1.5">
             <Heart className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
-            我的收藏（{myFavorites.length}）
+            收藏 ({myFavorites.length})
           </h3>
           {myFavorites.length === 0 ? (
             <p className="text-xs" style={{ color: "var(--md-outline)" }}>
-              还没有收藏的餐厅，去「餐厅图鉴」逛逛吧
+              暂无
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {myFavorites.map((r) => (
                 <button
                   key={r.id}
@@ -266,17 +291,17 @@ export function ProfileTab({
           )}
         </div>
 
-        <div className="m3-card p-5 space-y-2.5">
+        <div className="m3-card p-4 space-y-2.5">
           <h3 className="text-sm font-bold flex items-center gap-1.5">
             <Ban className="w-4 h-4" style={{ color: "var(--md-error)" }} />
-            我的拉黑名单（{myBlacklists.length}）
+            拉黑 ({myBlacklists.length})
           </h3>
           {myBlacklists.length === 0 ? (
             <p className="text-xs" style={{ color: "var(--md-outline)" }}>
-              暂无拉黑餐厅
+              暂无
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {myBlacklists.map((r) => (
                 <button
                   key={r.id}
@@ -293,77 +318,179 @@ export function ProfileTab({
       </section>
 
       {/* Recent Checkins */}
-      <section className="m3-card p-5 space-y-3">
+      <section className="m3-card p-4 space-y-2.5">
         <h3 className="text-sm font-bold flex items-center gap-1.5">
           <Clock className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
-          最近吃过打卡（公开可见）
+          用餐记录与评分
         </h3>
         {checkins.length === 0 ? (
           <p className="text-xs" style={{ color: "var(--md-outline)" }}>
-            还没有打卡记录，决定好后记得点「就去这家！」
+            暂无
           </p>
         ) : (
           <div className="space-y-2">
-            {checkins.slice(0, 10).map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => onOpenRestaurant(c.restaurantId)}
-                className="w-full rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-left hover:brightness-98 transition cursor-pointer"
-                style={{ backgroundColor: "var(--md-surface-container)" }}
-              >
-                <div>
-                  <span className="text-sm font-semibold">
-                    {c.restaurantName}
-                  </span>
-                  <span
-                    className="text-xs ml-2"
-                    style={{ color: "var(--md-on-surface-variant)" }}
-                  >
-                    {c.zoneName}
-                    {c.roomCode ? ` · 房间 ${c.roomCode}` : ""}
-                  </span>
-                </div>
-                <span
-                  className="text-xs shrink-0"
-                  style={{ color: "var(--md-outline)" }}
+            {checkins.slice(0, 20).map((c) => {
+              const isEditing = editingId === c.id;
+              const editRest = restaurants.find((r) => r.id === editRestId);
+              return (
+                <div
+                  key={c.id}
+                  className="rounded-2xl px-3.5 py-2.5 space-y-2"
+                  style={{ backgroundColor: "var(--md-surface-container)" }}
                 >
-                  {new Date(c.createdAt).toLocaleString("zh-CN", {
-                    month: "2-digit",
-                    day: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
-              </button>
-            ))}
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenRestaurant(c.restaurantId)}
+                      className="min-w-0 text-left truncate cursor-pointer hover:underline"
+                    >
+                      <span className="text-sm font-semibold">
+                        {c.restaurantName}
+                      </span>
+                      {c.windowName && (
+                        <span
+                          className="text-xs ml-1.5"
+                          style={{ color: "var(--md-primary)" }}
+                        >
+                          · {c.windowName}
+                        </span>
+                      )}
+                      <span
+                        className="text-xs ml-2"
+                        style={{ color: "var(--md-on-surface-variant)" }}
+                      >
+                        {c.zoneName}
+                        {c.roomCode ? ` · ${c.roomCode}` : ""}
+                      </span>
+                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        className="text-xs font-semibold inline-flex items-center gap-0.5"
+                        style={{
+                          color:
+                            c.rating !== null
+                              ? "var(--md-primary)"
+                              : "var(--md-outline)",
+                        }}
+                      >
+                        <Star className="w-3 h-3" />
+                        {c.rating !== null ? `${c.rating}分` : "未评"}
+                      </span>
+                      <span
+                        className="text-xs"
+                        style={{ color: "var(--md-outline)" }}
+                      >
+                        {c.mealDate}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          isEditing ? setEditingId(null) : startEditCheckin(c)
+                        }
+                        className="p-1 rounded-full hover:opacity-80 cursor-pointer"
+                        title="修改"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteCheckin(c.id)}
+                        className="p-1 rounded-full hover:opacity-80 cursor-pointer"
+                        style={{ color: "var(--md-error)" }}
+                        title="取消记录"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {isEditing && (
+                    <div className="pt-2 border-t space-y-2" style={{ borderColor: "var(--md-outline-variant)" }}>
+                      <div className="grid sm:grid-cols-2 gap-2">
+                        <select
+                          value={editRestId}
+                          onChange={(e) => {
+                            setEditRestId(e.target.value);
+                            setEditWinId("");
+                          }}
+                          className="m3-input px-2.5 py-1.5 text-xs"
+                        >
+                          {restaurants.map((r) => (
+                            <option key={r.id} value={r.id}>
+                              {r.zoneName} - {r.name}
+                            </option>
+                          ))}
+                        </select>
+                        {editRest?.kind === "canteen" &&
+                        editRest.windows.length > 0 ? (
+                          <select
+                            value={editWinId}
+                            onChange={(e) => setEditWinId(e.target.value)}
+                            className="m3-input px-2.5 py-1.5 text-xs"
+                          >
+                            <option value="">整座食堂（不指定窗口）</option>
+                            {editRest.windows.map((w) => (
+                              <option key={w.id} value={w.id}>
+                                {w.floorLabel || w.floorId} - {w.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <select
+                            value={editRating}
+                            onChange={(e) => setEditRating(e.target.value)}
+                            className="m3-input px-2.5 py-1.5 text-xs"
+                          >
+                            <option value="">不评分</option>
+                            {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (
+                              <option key={n} value={n}>
+                                {n} 分
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </div>
+                      {editRest?.kind === "canteen" &&
+                        editRest.windows.length > 0 && (
+                          <select
+                            value={editRating}
+                            onChange={(e) => setEditRating(e.target.value)}
+                            className="m3-input w-full px-2.5 py-1.5 text-xs"
+                          >
+                            <option value="">不评分</option>
+                            {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (
+                              <option key={n} value={n}>
+                                {n} 分
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      <div className="flex justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setEditingId(null)}
+                          className="m3-btn-outlined px-3 py-1 text-xs cursor-pointer"
+                        >
+                          取消
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => saveEditCheckin(c.id)}
+                          className="m3-btn-filled px-3 py-1 text-xs cursor-pointer"
+                        >
+                          保存
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </section>
 
-      {/* PWA Install Tips */}
-      <section className="m3-card p-5 space-y-2">
-        <h3 className="text-sm font-bold flex items-center gap-1.5">
-          <Smartphone
-            className="w-4 h-4"
-            style={{ color: "var(--md-primary)" }}
-          />
-          安装到手机桌面（PWA 全屏 App 体验）
-        </h3>
-        <ul
-          className="text-xs space-y-1 leading-relaxed list-disc pl-4"
-          style={{ color: "var(--md-on-surface-variant)" }}
-        >
-          <li>
-            <strong>iOS（Safari）</strong>：点底部中间「分享」按钮 → 选择「添加到主屏幕」，即可全屏无地址栏使用。
-          </li>
-          <li>
-            <strong>Android（Chrome / Edge）</strong>：点右上角菜单 → 选择「安装应用 / 添加到主屏幕」。
-          </li>
-        </ul>
-      </section>
-
-      {/* Admin Console (visible ONLY to admin) */}
+      {/* Admin Console */}
       {user.role === "admin" && (
         <AdminPanel
           currentUser={user}

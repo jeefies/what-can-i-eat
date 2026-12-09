@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tongji-jiading",
+  "name": "同济大学(嘉定校区)觅食库",
+  "origin": {
+    "name": "同济大学嘉定校区",
+    "address": "上海市嘉定区曹安公路4800号",
+    "coordinates": {
+      "lat": 31.28799,
+      "lng": 121.20971
+    }
+  },
+  "scopeTags": [
+    "校内",
+    "骑车",
+    "地铁",
+    "更远"
+  ],
+  "zones": [
+    "zone-xibeifengwei.json",
+    "zone-chunheyuan.json",
+    "zone-qiuguyuan.json",
+    "zone-xiashuyuan.json",
+    "zone-tongjixintiandi.json",
+    "zone-jiaoxuequ.json",
+    "zone-lvyuanlu.json",
+    "zone-jiashiguangchang.json",
+    "zone-jiatinghui.json",
+    "zone-jiadingwanda.json",
+    "zone-nanxiangyinxiangcheng.json",
+    "zone-wujiaochang.json"
+  ]
+}

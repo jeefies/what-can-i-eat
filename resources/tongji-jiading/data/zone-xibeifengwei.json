@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-05",
+  "sources": [
+    "survey"
+  ],
+  "zone": {
+    "id": "zone-xibeifengwei",
+    "name": "西北风味餐厅",
+    "aliases": [],
+    "type": "canteen",
+    "scopeTag": "校内",
+    "description": "单层独立食堂，含西北风味快餐、特色风味、面食、小炒及香锅麻辣烫 5 个档口。",
+    "coordinates": null,
+    "floors": [
+      {
+        "id": "xibeifengwei-1f",
+        "floor": "1F",
+        "label": "一楼（单层）"
+      }
+    ]
+  },
+  "places": [
+    {
+      "id": "xibeifengwei-fastfood",
+      "name": "西北风味快餐",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xibeifengwei",
+      "floorId": "xibeifengwei-1f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "西北菜",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 15,
+      "hours": null,
+      "note": "自选打菜窗口，单菜 2~10 元/份，涵盖牛羊肉热菜与清淡素菜。"
+    },
+    {
+      "id": "xibeifengwei-specialty",
+      "name": "特色风味",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xibeifengwei",
+      "floorId": "xibeifengwei-1f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 15,
+      "hours": null,
+      "note": "主打手抓饭、烤鸭饭、鸡排饭套餐，14~16 元/份。"
+    },
+    {
+      "id": "xibeifengwei-noodles",
+      "name": "西北风味面食",
+      "aliases": [
+        "兰州牛肉拉面"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-xibeifengwei",
+      "floorId": "xibeifengwei-1f",
+      "tags": [
+        "面条",
+        "饺子",
+        "西北菜",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 12,
+      "hours": null,
+      "note": "主打兰州牛肉拉面，同时供应拌面、炒面及牛肉水饺，主食 8~15 元/份。"
+    },
+    {
+      "id": "xibeifengwei-stirfry",
+      "name": "西北小炒",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xibeifengwei",
+      "floorId": "xibeifengwei-1f",
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "砂锅煲",
+        "西北菜",
+        "牛羊肉",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 20,
+      "hours": null,
+      "note": "现炒小炒与牛羊肉/鱼片砂锅，主菜 18~20 元/份，米饭 1 元另计。"
+    },
+    {
+      "id": "xibeifengwei-malatang",
+      "name": "香锅·麻辣烫",
+      "aliases": [
+        "牛肉粉丝汤"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-xibeifengwei",
+      "floorId": "xibeifengwei-1f",
+      "tags": [
+        "粉米线",
+        "牛肉汤",
+        "麻辣烫",
+        "麻辣香锅",
+        "西北菜",
+        "牛羊肉",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 20,
+      "hours": null,
+      "note": "供应牛肉/牛杂/拆骨肉粉丝汤（15 元/份，烧饼 3 元）及称重香锅麻辣烫（2.38 元/50g），葱蒜香菜麻辣椒等忌口可提前告知。"
+    }
+  ]
+}

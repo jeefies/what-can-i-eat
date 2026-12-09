@@ -284,7 +284,7 @@ export function RestaurantsTab({
       {/* Search + Add Bar */}
       <section className="m3-card p-4 space-y-3">
         <div className="flex gap-2.5">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <Search
               className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"
               style={{ color: "var(--md-outline)" }}
@@ -293,7 +293,7 @@ export function RestaurantsTab({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="搜索餐厅名、大区域、标签或备注..."
+              placeholder="搜索餐厅 / 标签..."
               className="m3-input w-full pl-10 pr-4 py-2.5 text-sm"
             />
           </div>
@@ -622,11 +622,11 @@ export function RestaurantsTab({
               <div className="flex gap-2">
                 {(
                   [
-                    { id: "info", label: "偏好与评论", icon: MessageSquare },
-                    { id: "edit", label: "Wiki 编辑", icon: Pencil },
+                    { id: "info", label: "详情", icon: MessageSquare },
+                    { id: "edit", label: "编辑", icon: Pencil },
                     {
                       id: "git",
-                      label: `Git 版本树 (${revisions.length})`,
+                      label: `版本 (${revisions.length})`,
                       icon: GitBranch,
                     },
                   ] as const
@@ -828,22 +828,16 @@ export function RestaurantsTab({
                         className="w-4 h-4"
                         style={{ color: "var(--md-primary)" }}
                       />
-                      自由评论（{detail.comments.length}）
-                      <span
-                        className="text-xs font-normal"
-                        style={{ color: "var(--md-on-surface-variant)" }}
-                      >
-                        · 附带评论者地区口味标签
-                      </span>
+                      评论 ({detail.comments.length})
                     </h4>
 
-                    <form onSubmit={handleAddComment} className="flex gap-2">
+                    <form onSubmit={handleAddComment} className="flex items-center gap-2">
                       <input
                         type="text"
                         value={commentText}
                         onChange={(e) => setCommentText(e.target.value)}
-                        placeholder={`以 [${user.region}] 口味视角留一句真实评价...`}
-                        className="m3-input flex-1 px-4 py-2.5 text-sm"
+                        placeholder={`[${user.region}] 写一句评论...`}
+                        className="m3-input flex-1 min-w-0 px-3.5 py-2.5 text-sm"
                       />
                       <button
                         type="submit"
@@ -924,16 +918,6 @@ export function RestaurantsTab({
 
               {detailTab === "edit" && (
                 <form onSubmit={handleSaveEdit} className="space-y-3.5">
-                  <p
-                    className="text-xs rounded-2xl px-3.5 py-2.5"
-                    style={{
-                      backgroundColor: "var(--md-surface-container)",
-                      color: "var(--md-on-surface-variant)",
-                    }}
-                  >
-                    类似 Wikipedia + Git 协作模式：所有同学均可直接编辑，每次提交都会在版本树上生成一个新节点，随时可对比或回滚。
-                  </p>
-
                   <div>
                     <label className="block text-xs font-semibold mb-1">
                       所属大区域

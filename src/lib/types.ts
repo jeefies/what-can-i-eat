@@ -17,8 +17,19 @@ export interface Zone {
   name: string;
   description: string;
   sortOrder: number;
+  defaultSelected?: boolean;
   createdAt: string;
   restaurantCount?: number;
+}
+
+export interface RestaurantWindow {
+  id: string;
+  restaurantId: string;
+  name: string;
+  floorId: string | null;
+  floorLabel: string;
+  tags: string[];
+  note: string;
 }
 
 export interface PublicUserBadge {
@@ -43,8 +54,11 @@ export interface Restaurant {
   zoneId: string;
   zoneName: string;
   name: string;
+  kind: "canteen" | "restaurant";
+  area: string;
   tags: string[];
   note: string;
+  windows: RestaurantWindow[];
   headRevisionId: string | null;
   createdAt: string;
   updatedAt: string;
@@ -86,7 +100,21 @@ export interface RoomMemberState {
   excludedZoneIds: string[];
   excludedRestaurantIds: string[];
   excludedTags: string[];
+  likes: string[];
+  dislikes: string[];
+  noExplore: boolean;
   joinedAt: string;
+}
+
+export interface RoomDrawState {
+  drawnIds: string[];
+  lockedGroupId: string | null;
+  groupCandidateCount?: number;
+  exhausted: boolean;
+  egg: "kfc" | null;
+  relaxLevel: 0 | 1 | 2;
+  relaxNotes: string[];
+  likeCount: number;
 }
 
 export interface RoomDetail {
@@ -95,6 +123,8 @@ export interface RoomDetail {
   hostUsername: string;
   status: "open" | "drawn" | "closed";
   drawCount: number;
+  groupIds: string[];
+  drawState: RoomDrawState;
   resultRestaurant: Restaurant | null;
   resultReason: string | null;
   members: RoomMemberState[];
@@ -114,4 +144,28 @@ export interface RoomSummary {
   memberCount: number;
   resultRestaurantName: string | null;
   updatedAt: string;
+}
+
+export interface MealBroadcast {
+  id: string;
+  roomCode: string;
+  userId: string;
+  username: string;
+  userRegion: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface UserCheckin {
+  id: string;
+  restaurantId: string;
+  restaurantName: string;
+  zoneName: string;
+  kind: "canteen" | "restaurant";
+  windowId: string | null;
+  windowName: string | null;
+  rating: number | null;
+  mealDate: string;
+  roomCode: string | null;
+  createdAt: string;
 }

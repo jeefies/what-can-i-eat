@@ -1,17 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Ban,
+  AlertTriangle,
   CheckCircle2,
   Dices,
   Heart,
+  MapPin,
+  Megaphone,
   RefreshCw,
   RotateCcw,
   Sparkles,
-  Tag,
-  MapPin,
 } from "lucide-react";
+import { BloodRedModal } from "./BloodRedModal";
+import { CheckinModal } from "./CheckinModal";
+import { ConditionPicker } from "./ConditionPicker";
 import type { Restaurant, UserPublic, Zone } from "@/lib/types";
 
 interface DecisionTabProps {
@@ -20,6 +23,21 @@ interface DecisionTabProps {
   restaurants: Restaurant[];
   onRefreshData: () => Promise<void>;
   onOpenRestaurant: (restaurantId: string) => void;
+  onBroadcastRoomCreated: (roomCode: string) => void;
+}
+
+interface GroupStageView {
+  groupId: string;
+  candidateCount: number;
+  relaxNotes: string[];
+}
+
+interface DrawViewState {
+  picked: Restaurant;
+  reason: string;
+  egg: "kfc" | null;
+  relaxNotes: string[];
+  likeCount: number;
 }
 
 export function DecisionTab({
@@ -28,79 +46,63 @@ export function DecisionTab({
   restaurants,
   onRefreshData,
   onOpenRestaurant,
+  onBroadcastRoomCreated,
 }: DecisionTabProps) {
-  const [excludePersonalBlacklist, setExcludePersonalBlacklist] = useState(true);
-  const [excludedZoneIds, setExcludedZoneIds] = useState<string[]>([]);
-  const [excludedTags, setExcludedTags] = useState<string[]>([]);
-  const [roundExcludedIds, setRoundExcludedIds] = useState<string[]>([]);
+  const defaultGroupIds = useMemo(() => {
+    const defs = zones.filter((z) => z.defaultSelected).map((z) => z.id);
+    return defs.length > 0 ? defs : zones.map((z) => z.id);
+  }, [zones]);
 
-  const [picked, setPicked] = useState<Restaurant | null>(null);
-  const [reason, setReason] = useState<string | null>(null);
+  const [groupIds, setGroupIds] = useState<string[]>(defaultGroupIds);
+  const [excludePersonalBlacklist, setExcludePersonalBlacklist] = useState(true);
+  const [likes, setLikes] = useState<string[]>([]);
+  const [dislikes, setDislikes] = useState<string[]>([]);
+  const [noExplore, setNoExplore] = useState(false);
+
+  const [drawnIds, setDrawnIds] = useState<string[]>([]);
+  const [lockedGroupId, setLockedGroupId] = useState<string | null>(null);
+  const [groupStage, setGroupStage] = useState<GroupStageView | null>(null);
+  const [result, setResult] = useState<DrawViewState | null>(null);
+  const [bloodRedOpen, setBloodRedOpen] = useState(false);
+  const [checkinOpen, setCheckinOpen] = useState(false);
+
   const [drawing, setDrawing] = useState(false);
+  const [broadcasting, setBroadcasting] = useState(false);
+  const [lastBroadcastCode, setLastBroadcastCode] = useState<string | null>(
+    null
+  );
   const [checkedIn, setCheckedIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const personalBlacklistIds = useMemo(
+  useEffect(() => {
+    setGroupIds((prev) => (prev.length === 0 ? defaultGroupIds : prev));
+  }, [defaultGroupIds]);
+
+  const personalBlacklistCount = useMemo(
     () =>
-      restaurants
-        .filter((r) => r.blacklists.some((b) => b.userId === user.id))
-        .map((r) => r.id),
+      restaurants.filter((r) => r.blacklists.some((b) => b.userId === user.id))
+        .length,
     [restaurants, user.id]
   );
 
-  const allTags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const r of restaurants) {
-      for (const t of r.tags) {
-        counts.set(t, (counts.get(t) ?? 0) + 1);
-      }
-    }
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([tag]) => tag);
-  }, [restaurants]);
+  const selectedRestaurantCount = useMemo(() => {
+    const set = new Set(groupIds);
+    return restaurants.filter((r) => set.has(r.zoneId)).length;
+  }, [restaurants, groupIds]);
 
-  const remainingCandidates = useMemo(() => {
-    const zoneSet = new Set(excludedZoneIds);
-    const tagSet = new Set(excludedTags);
-    const restSet = new Set([
-      ...roundExcludedIds,
-      ...(excludePersonalBlacklist ? personalBlacklistIds : []),
-    ]);
-    return restaurants.filter((r) => {
-      if (zoneSet.has(r.zoneId)) return false;
-      if (restSet.has(r.id)) return false;
-      if (tagSet.size > 0 && r.tags.some((t) => tagSet.has(t))) return false;
-      return true;
-    });
-  }, [
-    restaurants,
-    excludedZoneIds,
-    excludedTags,
-    roundExcludedIds,
-    excludePersonalBlacklist,
-    personalBlacklistIds,
-  ]);
-
-  function toggleZone(id: string) {
-    setExcludedZoneIds((prev) =>
+  function toggleGroup(id: string) {
+    setGroupIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
+    setDrawnIds([]);
+    setLockedGroupId(null);
+    setGroupStage(null);
   }
 
-  function toggleTag(tag: string) {
-    setExcludedTags((prev) =>
-      prev.includes(tag) ? prev.filter((x) => x !== tag) : [...prev, tag]
-    );
-  }
-
-  async function handleDecide(extraExcludeId?: string) {
-    const nextRoundExcluded = extraExcludeId
-      ? Array.from(new Set([...roundExcludedIds, extraExcludeId]))
-      : roundExcludedIds;
-
-    if (extraExcludeId) {
-      setRoundExcludedIds(nextRoundExcluded);
+  async function handleDecide(stage: "group" | "place", isRedraw: boolean) {
+    if (groupIds.length === 0) {
+      setError("请至少选择一个大区域");
+      return;
     }
 
     setDrawing(true);
@@ -112,88 +114,185 @@ export function DecisionTab({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          excludedZoneIds,
-          excludedTags,
-          excludedRestaurantIds: nextRoundExcluded,
+          stage,
+          groupIds,
+          likes,
+          dislikes,
+          noExplore,
           includePersonalBlacklist: excludePersonalBlacklist,
+          drawnIds: isRedraw ? drawnIds : [],
+          lockedGroupId: stage === "place" ? lockedGroupId : null,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "决策失败");
-        setPicked(null);
-        setReason(null);
+        setError(data.error || "无可选餐厅");
+        setResult(null);
+        setGroupStage(null);
         return;
       }
-      setPicked(data.result.picked);
-      setReason(data.result.reason);
+
+      const r = data.result;
+      if (r.stage === "group") {
+        setResult(null);
+        setGroupStage({
+          groupId: r.groupId,
+          candidateCount: r.candidateCount ?? 0,
+          relaxNotes: r.relaxNotes ?? [],
+        });
+        setDrawnIds([]);
+        setLockedGroupId(r.nextLockedGroupId ?? r.groupId);
+        return;
+      }
+
+      setGroupStage(null);
+      setResult({
+        picked: r.picked,
+        reason: r.reason,
+        egg: r.egg ?? null,
+        relaxNotes: r.relaxNotes ?? [],
+        likeCount: r.likeCount ?? 0,
+      });
+      setDrawnIds(r.nextDrawnIds ?? []);
+      setLockedGroupId(r.nextLockedGroupId ?? null);
+      if (r.exhausted) {
+        setBloodRedOpen(true);
+      }
     } catch {
-      setError("网络连接失败，请重试");
+      setError("网络错误");
     } finally {
       setDrawing(false);
     }
   }
 
-  async function handleCheckin() {
-    if (!picked) return;
+  async function handleBroadcast() {
+    setBroadcasting(true);
+    setError(null);
     try {
-      const res = await fetch(`/api/restaurants/${picked.id}/checkins`, {
+      const res = await fetch("/api/broadcast", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify({ message: "吃什么？" }),
       });
-      if (res.ok) {
-        setCheckedIn(true);
-        await onRefreshData();
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "广播失败");
+        return;
       }
+      setLastBroadcastCode(data.room.code);
     } catch {
-      setError("打卡失败，请重试");
+      setError("网络错误");
+    } finally {
+      setBroadcasting(false);
     }
   }
 
-  function resetExclusions() {
-    setExcludedZoneIds([]);
-    setExcludedTags([]);
-    setRoundExcludedIds([]);
+  function resetConditions() {
+    setGroupIds(defaultGroupIds);
+    setLikes([]);
+    setDislikes([]);
+    setNoExplore(false);
+    setDrawnIds([]);
+    setLockedGroupId(null);
+    setGroupStage(null);
+    setResult(null);
     setError(null);
   }
 
-  const hasCustomExclusions =
-    excludedZoneIds.length > 0 ||
-    excludedTags.length > 0 ||
-    roundExcludedIds.length > 0;
+  const picked = result?.picked ?? null;
+  const pickedGroupZone = groupStage
+    ? zones.find((z) => z.id === groupStage.groupId) ?? null
+    : null;
 
   return (
-    <div className="space-y-5">
-      {/* Hero Decision Result Card */}
-      <section className="m3-card-elevated p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <span
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
-            style={{
-              backgroundColor: "var(--md-primary-container)",
-              color: "var(--md-on-primary-container)",
-            }}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            排除法随机决策
-          </span>
+    <div className="space-y-4">
+      <BloodRedModal
+        open={bloodRedOpen}
+        onClose={() => setBloodRedOpen(false)}
+      />
+
+      <CheckinModal
+        restaurant={checkinOpen ? picked : null}
+        onClose={() => setCheckinOpen(false)}
+        onSubmitted={async () => {
+          setCheckedIn(true);
+          await onRefreshData();
+        }}
+      />
+
+      {/* Main Action / Result Card */}
+      <section className="m3-card-elevated p-5 sm:p-7 space-y-4">
+        <div className="flex items-center justify-between gap-2">
           <span
             className="text-xs font-medium"
             style={{ color: "var(--md-on-surface-variant)" }}
           >
-            剩余候选{" "}
+            已选大区域{" "}
             <strong style={{ color: "var(--md-primary)" }}>
-              {remainingCandidates.length}
+              {groupIds.length}
             </strong>{" "}
-            / {restaurants.length} 家
+            个 · 共 {selectedRestaurantCount} 家
           </span>
+          {lastBroadcastCode && (
+            <button
+              type="button"
+              onClick={() => onBroadcastRoomCreated(lastBroadcastCode)}
+              className="text-xs font-semibold underline cursor-pointer"
+              style={{ color: "var(--md-primary)" }}
+            >
+              进入刚广播的房间 ({lastBroadcastCode})
+            </button>
+          )}
         </div>
 
-        {picked ? (
+        {/* Always-present huge circular primary broadcast button */}
+        <div className="flex flex-col items-center py-2">
+          <button
+            type="button"
+            disabled={broadcasting}
+            onClick={handleBroadcast}
+            className="m3-btn-filled w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center gap-1.5 shadow-lg cursor-pointer"
+          >
+            <Megaphone className="w-8 h-8" />
+            <span className="text-xl font-black tracking-wide">
+              {broadcasting ? "广播中" : "吃什么"}
+            </span>
+            <span className="text-[11px] font-medium opacity-85">
+              全网通知摇人
+            </span>
+          </button>
+        </div>
+
+        {result && picked ? (
           <div key={picked.id} className="animate-pop-in space-y-4">
+            {result.egg === "kfc" && (
+              <div
+                className="rounded-2xl px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                style={{
+                  backgroundColor: "var(--md-primary-container)",
+                  color: "var(--md-on-primary-container)",
+                }}
+              >
+                <Sparkles className="w-4 h-4" />
+                疯狂星期四彩蛋！
+              </div>
+            )}
+
+            {result.relaxNotes.length > 0 && (
+              <div
+                className="rounded-2xl px-3.5 py-2 text-xs flex items-center gap-1.5"
+                style={{
+                  backgroundColor: "var(--md-surface-container-high)",
+                  color: "var(--md-on-surface-variant)",
+                }}
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                {result.relaxNotes.join("；")}
+              </div>
+            )}
+
             <div>
-              <div className="flex items-center gap-2 flex-wrap mb-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
                 <span
                   className="text-xs font-medium px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"
                   style={{
@@ -204,10 +303,21 @@ export function DecisionTab({
                   <MapPin className="w-3 h-3" />
                   {picked.zoneName}
                 </span>
-                {picked.tags.map((tag) => (
+                {picked.kind === "canteen" && (
+                  <span
+                    className="text-xs font-medium px-2.5 py-0.5 rounded-full"
+                    style={{
+                      backgroundColor: "var(--md-primary-container)",
+                      color: "var(--md-on-primary-container)",
+                    }}
+                  >
+                    整座食堂（{picked.windows.length} 窗口）
+                  </span>
+                )}
+                {picked.tags.slice(0, 8).map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs px-2.5 py-0.5 rounded-full"
+                    className="text-xs px-2 py-0.5 rounded-full"
                     style={{
                       backgroundColor: "var(--md-surface-container)",
                       color: "var(--md-on-surface-variant)",
@@ -224,106 +334,187 @@ export function DecisionTab({
               >
                 {picked.name}
               </button>
+              <p
+                className="text-xs mt-1 font-medium"
+                style={{ color: "var(--md-primary)" }}
+              >
+                {result.reason}
+              </p>
               {picked.note && (
                 <p
-                  className="text-sm mt-2 leading-relaxed"
+                  className="text-sm mt-1.5"
                   style={{ color: "var(--md-on-surface-variant)" }}
                 >
                   {picked.note}
                 </p>
               )}
+              {picked.kind === "canteen" && picked.windows.length > 0 && (
+                <div
+                  className="mt-2.5 rounded-2xl p-3 space-y-1.5"
+                  style={{ backgroundColor: "var(--md-surface-container)" }}
+                >
+                  <div
+                    className="text-[11px] font-semibold"
+                    style={{ color: "var(--md-on-surface-variant)" }}
+                  >
+                    可选窗口预览
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {picked.windows
+                      .filter(
+                        (w) =>
+                          likes.length === 0 ||
+                          likes.some(
+                            (t) =>
+                              w.tags.includes(t) ||
+                              w.id === t ||
+                              w.floorId === t
+                          )
+                      )
+                      .slice(0, 5)
+                      .map((w) => (
+                        <span
+                          key={w.id}
+                          className="text-xs px-2.5 py-1 rounded-xl"
+                          style={{
+                            backgroundColor: "var(--md-chip-bg)",
+                            color: "var(--md-on-surface)",
+                          }}
+                        >
+                          {w.floorId ? `${w.floorId.split("-").pop()?.toUpperCase()} ` : ""}
+                          {w.name}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Public social hint */}
-            {(picked.favorites.length > 0 || picked.recentCheckins.length > 0) && (
+            {picked.favorites.length > 0 && (
               <div
-                className="flex flex-wrap gap-3 text-xs rounded-2xl px-3.5 py-2.5"
-                style={{
-                  backgroundColor: "var(--md-surface-container)",
-                  color: "var(--md-on-surface-variant)",
-                }}
+                className="flex flex-wrap gap-2 text-xs"
+                style={{ color: "var(--md-on-surface-variant)" }}
               >
-                {picked.favorites.length > 0 && (
-                  <span className="inline-flex items-center gap-1">
-                    <Heart
-                      className="w-3.5 h-3.5"
-                      style={{ color: "var(--md-primary)" }}
-                    />
-                    {picked.favorites
-                      .slice(0, 3)
-                      .map((f) => `${f.username}(${f.region})`)
-                      .join("、")}
-                    {picked.favorites.length > 3 ? " 等" : ""} 收藏
-                  </span>
-                )}
-                {picked.recentCheckins.length > 0 && (
-                  <span>
-                    最近打卡：{picked.recentCheckins[0].username}
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1">
+                  <Heart
+                    className="w-3.5 h-3.5"
+                    style={{ color: "var(--md-primary)" }}
+                  />
+                  {picked.favorites
+                    .slice(0, 3)
+                    .map((f) => `${f.username}(${f.region})`)
+                    .join("、")}
+                </span>
               </div>
             )}
 
-            {reason && (
-              <p
-                className="text-xs"
-                style={{ color: "var(--md-outline)" }}
-              >
-                {reason}
-              </p>
-            )}
-
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex gap-2.5 pt-1">
               <button
                 type="button"
-                onClick={handleCheckin}
+                onClick={() => setCheckinOpen(true)}
                 disabled={checkedIn}
-                className="m3-btn-filled flex-1 min-w-[150px] py-3.5 px-5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="m3-btn-filled flex-1 py-3 px-4 text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                {checkedIn ? "已打卡！祝用餐愉快" : "就去这家！（打卡）"}
+                {checkedIn ? "已打卡" : "就去这家"}
               </button>
               <button
                 type="button"
-                onClick={() => handleDecide(picked.id)}
+                onClick={() => handleDecide("place", true)}
                 disabled={drawing}
-                className="m3-btn-tonal py-3.5 px-5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="m3-btn-tonal py-3 px-4 text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${drawing ? "animate-spin" : ""}`}
                 />
-                换一个（排除这家）
+                换一个
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDecide("group", false)}
+                disabled={drawing}
+                className="m3-btn-outlined py-3 px-3 text-xs cursor-pointer"
+                title="重新随机大区域"
+              >
+                重抽大区
+              </button>
+            </div>
+          </div>
+        ) : groupStage ? (
+          <div key={groupStage.groupId} className="animate-pop-in space-y-4">
+            {groupStage.relaxNotes.length > 0 && (
+              <div
+                className="rounded-2xl px-3.5 py-2 text-xs flex items-center gap-1.5"
+                style={{
+                  backgroundColor: "var(--md-surface-container-high)",
+                  color: "var(--md-on-surface-variant)",
+                }}
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                {groupStage.relaxNotes.join("；")}
+              </div>
+            )}
+            <div>
+              <span
+                className="text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 mb-2"
+                style={{
+                  backgroundColor: "var(--md-primary-container)",
+                  color: "var(--md-on-primary-container)",
+                }}
+              >
+                <MapPin className="w-3 h-3" />
+                第一阶段 · 已选大区
+              </span>
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight">
+                {pickedGroupZone?.name ?? groupStage.groupId}
+              </div>
+              <p
+                className="text-xs mt-1"
+                style={{ color: "var(--md-on-surface-variant)" }}
+              >
+                {pickedGroupZone?.description
+                  ? `${pickedGroupZone.description} · `
+                  : ""}
+                区内 {groupStage.candidateCount} 个可用候选
+              </p>
+            </div>
+            <div className="flex gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={drawing}
+                onClick={() => handleDecide("place", false)}
+                className="m3-btn-filled flex-1 py-3.5 px-5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Dices className={`w-4 h-4 ${drawing ? "animate-spin" : ""}`} />
+                {drawing ? "抽取中..." : "再点一下，抽具体饭店"}
+              </button>
+              <button
+                type="button"
+                disabled={drawing}
+                onClick={() => handleDecide("group", false)}
+                className="m3-btn-outlined py-3.5 px-4 text-xs cursor-pointer"
+              >
+                重抽大区
               </button>
             </div>
           </div>
         ) : (
-          <div className="py-5 text-center space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              先排除不想吃的，剩下的交给我们
-            </h2>
-            <p
-              className="text-sm max-w-md mx-auto leading-relaxed"
-              style={{ color: "var(--md-on-surface-variant)" }}
+          <div className="flex justify-center">
+            <button
+              type="button"
+              disabled={drawing || groupIds.length === 0}
+              onClick={() => handleDecide("group", false)}
+              className="m3-btn-tonal w-full py-3.5 px-6 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              在下方划掉今天不想去的校园大区域或标签，点一下直接拍板，专治下课选择困难症。
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                disabled={drawing || remainingCandidates.length === 0}
-                onClick={() => handleDecide()}
-                className="m3-btn-filled px-8 py-4 text-base inline-flex items-center gap-2.5 shadow-sm cursor-pointer"
-              >
-                <Dices className={`w-5 h-5 ${drawing ? "animate-spin" : ""}`} />
-                {drawing ? "正在决定..." : "帮我决定吃什么"}
-              </button>
-            </div>
+              <Dices className={`w-4 h-4 ${drawing ? "animate-spin" : ""}`} />
+              {drawing ? "抽取中..." : "一个人？直接随"}
+            </button>
           </div>
         )}
 
         {error && (
           <div
-            className="mt-4 rounded-2xl px-4 py-3 text-sm font-medium"
+            className="rounded-2xl px-3.5 py-2.5 text-xs font-medium"
             style={{
               backgroundColor: "var(--md-error-container)",
               color: "var(--md-on-error-container)",
@@ -334,142 +525,79 @@ export function DecisionTab({
         )}
       </section>
 
-      {/* Exclusion Controls */}
-      <section className="m3-card p-5 space-y-5">
+      {/* Group Selection */}
+      <section className="m3-card p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-bold flex items-center gap-2">
-            <Ban className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
-            设置排除范围
+          <h3 className="text-sm font-bold flex items-center gap-1.5">
+            <MapPin className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
+            大区域（默认 4 个）
           </h3>
-          {hasCustomExclusions && (
-            <button
-              type="button"
-              onClick={resetExclusions}
-              className="text-xs font-semibold inline-flex items-center gap-1 px-2.5 py-1 rounded-full cursor-pointer"
-              style={{
-                color: "var(--md-primary)",
-                backgroundColor: "var(--md-primary-container)",
-              }}
-            >
-              <RotateCcw className="w-3 h-3" />
-              重置排除
-            </button>
-          )}
-        </div>
-
-        {/* Personal Blacklist Auto-Exclude Switch */}
-        <label
-          className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 cursor-pointer"
-          style={{ backgroundColor: "var(--md-surface-container)" }}
-        >
-          <div>
-            <div className="text-sm font-semibold">自动排除我的个人拉黑名单</div>
-            <div
-              className="text-xs mt-0.5"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              你当前拉黑了 {personalBlacklistIds.length} 家餐厅
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={excludePersonalBlacklist}
-            onChange={(e) => setExcludePersonalBlacklist(e.target.checked)}
-            className="w-5 h-5 cursor-pointer"
-            style={{ accentColor: "var(--md-primary)" }}
-          />
-        </label>
-
-        {/* Exclude Zones */}
-        <div className="space-y-2.5">
-          <div
-            className="text-xs font-semibold flex items-center gap-1.5"
-            style={{ color: "var(--md-on-surface-variant)" }}
+          <button
+            type="button"
+            onClick={resetConditions}
+            className="text-xs font-semibold inline-flex items-center gap-1 px-2.5 py-1 rounded-full cursor-pointer"
+            style={{
+              color: "var(--md-on-primary-container)",
+              backgroundColor: "var(--md-primary-container)",
+            }}
           >
-            <MapPin className="w-3.5 h-3.5" />
-            点击划掉不想去的校园大区域
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {zones.map((z) => {
-              const excluded = excludedZoneIds.includes(z.id);
-              return (
-                <button
-                  key={z.id}
-                  type="button"
-                  onClick={() => toggleZone(z.id)}
-                  className={`px-3.5 py-2 text-xs font-medium cursor-pointer ${
-                    excluded ? "m3-chip-excluded" : "m3-chip"
-                  }`}
-                >
-                  {excluded ? "✕ " : ""}
-                  {z.name}
-                  <span className="opacity-65 ml-1">({z.restaurantCount ?? 0})</span>
-                </button>
-              );
-            })}
-          </div>
+            <RotateCcw className="w-3 h-3" />
+            重置条件
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {zones.map((z) => {
+            const active = groupIds.includes(z.id);
+            return (
+              <button
+                key={z.id}
+                type="button"
+                onClick={() => toggleGroup(z.id)}
+                className={`px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                  active ? "m3-chip-active" : "m3-chip"
+                }`}
+              >
+                {z.name}
+                <span className="opacity-65 ml-1">{z.restaurantCount ?? 0}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Likes / Dislikes / NoExplore */}
+      <section className="m3-card p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-sm font-bold">本轮条件</h3>
+          <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+            <input
+              type="checkbox"
+              checked={excludePersonalBlacklist}
+              onChange={(e) => setExcludePersonalBlacklist(e.target.checked)}
+              className="w-4 h-4 cursor-pointer"
+              style={{ accentColor: "var(--md-primary)" }}
+            />
+            <span style={{ color: "var(--md-on-surface-variant)" }}>
+              个人拉黑 ({personalBlacklistCount})
+            </span>
+          </label>
         </div>
 
-        {/* Exclude Tags */}
-        {allTags.length > 0 && (
-          <div className="space-y-2.5">
-            <div
-              className="text-xs font-semibold flex items-center gap-1.5"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              <Tag className="w-3.5 h-3.5" />
-              点击划掉今天不想吃的标签
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {allTags.map((tag) => {
-                const excluded = excludedTags.includes(tag);
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => toggleTag(tag)}
-                    className={`px-3 py-1.5 text-xs font-medium cursor-pointer ${
-                      excluded ? "m3-chip-excluded" : "m3-chip"
-                    }`}
-                  >
-                    {excluded ? "✕ " : "#"}
-                    {tag}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Round-Excluded Specific Restaurants */}
-        {roundExcludedIds.length > 0 && (
-          <div className="space-y-2">
-            <div
-              className="text-xs font-semibold"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              本轮已临时排除（点击可恢复）
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {roundExcludedIds.map((rid) => {
-                const rest = restaurants.find((r) => r.id === rid);
-                if (!rest) return null;
-                return (
-                  <button
-                    key={rid}
-                    type="button"
-                    onClick={() =>
-                      setRoundExcludedIds((prev) => prev.filter((x) => x !== rid))
-                    }
-                    className="m3-chip-excluded px-3 py-1.5 text-xs font-medium cursor-pointer"
-                  >
-                    ✕ {rest.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <ConditionPicker
+          userId={user.id}
+          restaurants={restaurants}
+          likes={likes}
+          dislikes={dislikes}
+          noExplore={noExplore}
+          onChange={(next) => {
+            setLikes(next.likes);
+            setDislikes(next.dislikes);
+            setNoExplore(next.noExplore);
+            setDrawnIds([]);
+            setLockedGroupId(null);
+            setGroupStage(null);
+          }}
+        />
       </section>
     </div>
   );

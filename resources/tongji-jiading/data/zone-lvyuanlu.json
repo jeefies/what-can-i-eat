@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-lvyuanlu",
+    "name": "绿苑路",
+    "aliases": [],
+    "type": "street",
+    "scopeTag": "骑车",
+    "description": "同济大学嘉定校区正门外曹安公路南侧的绿苑路北段（曹安公路至杭桂路以北，涵盖莱英悦都、莱英北郡及西侧绿苑路沿街底商）。",
+    "coordinates": {
+      "lat": 31.28167,
+      "lng": 121.20684
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "lvyuanlu-b0mdhottus",
+      "name": "沙县小吃",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "米饭",
+        "福建菜",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 25,
+      "hours": "06:30-23:45",
+      "note": "地址：黄渡绿苑路642号；高德参考人均约 25 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffi8zb0r",
+      "name": "鱼小悦烤鱼鸡公煲(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "砂锅煲",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 59,
+      "hours": "10:00-24:00",
+      "note": "地址：黄渡·绿苑路与曹安公路辅路交叉口南80米；高德参考人均约 59 元。"
+    },
+    {
+      "id": "lvyuanlu-b0lknapbif",
+      "name": "和友湘见",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-22:00",
+      "note": "地址：绿苑路638、640；高德参考人均约 60 元。"
+    },
+    {
+      "id": "lvyuanlu-b0i6b9148z",
+      "name": "西北匠青海牛肉面(莱英悦都店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 29,
+      "hours": "08:00-22:00",
+      "note": "地址：黄渡·绿苑路与曹安公路辅路交叉口南100米；高德参考人均约 29 元。"
+    },
+    {
+      "id": "lvyuanlu-b0l2a60oza",
+      "name": "巷子老火锅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 80,
+      "hours": "10:00-14:00 16:00-22:00",
+      "note": "地址：绿苑路628弄2号；高德参考人均约 80 元。"
+    },
+    {
+      "id": "lvyuanlu-b0kumhm7vc",
+      "name": "西部手工红烧牛肉面(莱英悦都店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 48,
+      "hours": null,
+      "note": "地址：黄渡·绿苑路与曹安公路辅路交叉口南100米；高德参考人均约 48 元。"
+    },
+    {
+      "id": "lvyuanlu-b0m1v6s1ub",
+      "name": "阿里兰州牛肉面",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": null,
+      "hours": "09:00-24:00",
+      "note": "地址：黄渡·绿苑路与曹安公路辅路交叉口南120米。"
+    },
+    {
+      "id": "lvyuanlu-b0ldm1f2k5",
+      "name": "小段手工烧饼牛肉汤馆(莱英悦都店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "牛肉汤",
+        "饼类",
+        "安徽菜",
+        "牛羊肉",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 24,
+      "hours": "24小时营业",
+      "note": "地址：安亭镇绿苑路634号；高德参考人均约 24 元。"
+    },
+    {
+      "id": "lvyuanlu-b0gr9aplqt",
+      "name": "香野(莱英北郡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 69,
+      "hours": "10:30-21:00",
+      "note": "地址：安亭镇黄渡绿苑路588号(格林豪泰旁)；高德参考人均约 69 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffk9d9u0",
+      "name": "闽味海鲜楼",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "海鲜",
+        "福建菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 84,
+      "hours": "09:00-21:00",
+      "note": "地址：安亭镇绿苑路577号；高德参考人均约 84 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffm713kb",
+      "name": "骨里香淮南牛肉汤(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "牛肉汤",
+        "饼类",
+        "安徽菜",
+        "牛羊肉",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 12,
+      "hours": "05:30-00:30",
+      "note": "地址：安亭镇绿苑路570号；高德参考人均约 12 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffkqobhd",
+      "name": "福建馄饨王(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "馄饨",
+        "面条",
+        "福建菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": "06:30-22:00",
+      "note": "地址：安亭镇绿苑路560号；高德参考人均约 16 元。"
+    },
+    {
+      "id": "lvyuanlu-b0kb6laz6b",
+      "name": "飘里香馄饨铺(莱英北郡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "馄饨",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：安亭镇绿苑路560号飘里香馄饨铺。"
+    },
+    {
+      "id": "lvyuanlu-b0jblaocao",
+      "name": "御秦轩肉夹馍·陕西面馆(莱英北郡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-21:00",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口东北180米；高德参考人均约 30 元。"
+    },
+    {
+      "id": "lvyuanlu-b0l1tu4xh3",
+      "name": "王抖抖砂锅麻酱土豆粉(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "砂锅煲",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "11:00-22:00",
+      "note": "地址：绿苑路552号；高德参考人均约 22 元。"
+    },
+    {
+      "id": "lvyuanlu-b0mgfk2c4d",
+      "name": "肯德基(黄渡绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣"
+      ],
+      "avgPrice": 27,
+      "hours": "07:00-22:00",
+      "note": "地址：绿苑路543号,547号,杭桂路1221弄46,48号；高德参考人均约 27 元。"
+    },
+    {
+      "id": "lvyuanlu-b0k2brdypg",
+      "name": "袁记云饺(上海市嘉定区绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "饺子",
+        "馄饨",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "07:30-21:00",
+      "note": "地址：杭桂路1221弄43号；高德参考人均约 23 元。"
+    },
+    {
+      "id": "lvyuanlu-b0m2k1ls3o",
+      "name": "好同学烧烤(黄渡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 73,
+      "hours": "14:30-23:30",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口东北160米；高德参考人均约 73 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffiillme",
+      "name": "沈厨地锅老灶·徐州烧烤(黄渡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "炖菜",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 82,
+      "hours": "09:00-21:00",
+      "note": "地址：安亭镇杭桂路1221弄41号；高德参考人均约 82 元。"
+    },
+    {
+      "id": "lvyuanlu-b0mdux1szn",
+      "name": "江西小炒(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口东北140米。"
+    },
+    {
+      "id": "lvyuanlu-b0hd2mchev",
+      "name": "河南红烧牛肉面(绿苑店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "河南风味",
+        "牛羊肉",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 20,
+      "hours": "24小时营业",
+      "note": "地址：安亭镇黄渡绿苑路522号；高德参考人均约 20 元。"
+    },
+    {
+      "id": "lvyuanlu-b0m2b1bbfu",
+      "name": "豫和轩饸饹面家常小炒",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "现炒小炒",
+        "河南风味",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": null,
+      "hours": "09:00-24:00",
+      "note": "地址：安亭镇黄渡绿苑路528号莱英北郡(玉麦路)。"
+    },
+    {
+      "id": "lvyuanlu-b0jgzlcqvc",
+      "name": "胖哥把子肉快餐(莱英北郡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "不辣"
+      ],
+      "avgPrice": 32,
+      "hours": "10:30-21:30",
+      "note": "地址：绿苑路526号一层；高德参考人均约 32 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ma67lkb0",
+      "name": "左记·左傻子淮南牛肉汤",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "牛肉汤",
+        "饼类",
+        "安徽菜",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": "09:00-22:00",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口北120米；高德参考人均约 18 元。"
+    },
+    {
+      "id": "lvyuanlu-b0m13bn2tl",
+      "name": "锦赫红烧牛肉面",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "牛羊肉",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 21,
+      "hours": "24小时营业",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口东北140米；高德参考人均约 21 元。"
+    },
+    {
+      "id": "lvyuanlu-b0ffk46nxf",
+      "name": "呼伦小筑·涮羊肉(莱英北郡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 64,
+      "hours": "10:00-13:30 16:30-22:00",
+      "note": "地址：安亭镇绿苑路518号2层；高德参考人均约 64 元。"
+    },
+    {
+      "id": "lvyuanlu-b0lguh9n0e",
+      "name": "呼伦贝尔原味小火锅(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 63,
+      "hours": "08:00-22:00",
+      "note": "地址：安亭镇绿苑路518号2楼；高德参考人均约 63 元。"
+    },
+    {
+      "id": "lvyuanlu-b0lgtmydks",
+      "name": "小杨生煎(黄渡·绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "江浙菜",
+        "不辣"
+      ],
+      "avgPrice": 28,
+      "hours": "06:00-22:00",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口北100米；高德参考人均约 28 元。"
+    },
+    {
+      "id": "lvyuanlu-b0jahg7995",
+      "name": "地锅壹品(同济大学黄渡店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "炖菜",
+        "砂锅煲",
+        "聚餐",
+        "夜宵",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 69,
+      "hours": "11:00-24:00",
+      "note": "地址：安亭镇绿苑路510号冰雪奇园莱英北郡店二楼；高德参考人均约 69 元。"
+    },
+    {
+      "id": "lvyuanlu-b0jdy1ydim",
+      "name": "汉堡王(上海黄渡大学里店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-22:00",
+      "note": "地址：绿苑路515号、517、519、杭桂路1221弄16号、18号、20号、1层商铺；高德参考人均约 23 元。"
+    },
+    {
+      "id": "lvyuanlu-b0mgnlqczu",
+      "name": "成都你六姐·牛肉冒菜·麻辣香锅(嘉定黄渡同济园店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "冒菜",
+        "麻辣香锅",
+        "川渝",
+        "牛羊肉",
+        "辣"
+      ],
+      "avgPrice": 46,
+      "hours": "10:30-21:30",
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口北80米；高德参考人均约 46 元。"
+    },
+    {
+      "id": "lvyuanlu-b0m62duk21",
+      "name": "黄渡同济餐厅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：黄渡·绿苑路与杭桂路交叉口北80米。"
+    },
+    {
+      "id": "lvyuanlu-b0grj7o3pr",
+      "name": "必胜客(上海黄渡同济店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 52,
+      "hours": "10:00-22:00",
+      "note": "地址：绿苑路507号；高德参考人均约 52 元。"
+    },
+    {
+      "id": "lvyuanlu-b0hbb174pu",
+      "name": "杨国福麻辣烫(绿苑路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-lvyuanlu",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "称重自选",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 37,
+      "hours": "10:00-21:00",
+      "note": "地址：安亭镇玉麦路528号；高德参考人均约 37 元。"
+    }
+  ]
+}

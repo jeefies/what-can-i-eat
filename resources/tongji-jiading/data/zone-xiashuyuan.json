@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-05",
+  "sources": [
+    "survey"
+  ],
+  "zone": {
+    "id": "zone-xiashuyuan",
+    "name": "夏菽苑",
+    "aliases": [
+      "朋园食堂"
+    ],
+    "type": "canteen",
+    "scopeTag": "校内",
+    "description": "校内两层食堂（朋园食堂），1F 主打自选快餐、早餐小吃与拌粉面食，2F 涵盖烧腊、小炒、炒饭、麻辣烫、意面与牛肉汤。",
+    "coordinates": null,
+    "floors": [
+      {
+        "id": "xiashuyuan-1f",
+        "floor": "1F",
+        "label": "一楼（自选快餐/早餐小吃/拌粉面食）"
+      },
+      {
+        "id": "xiashuyuan-2f",
+        "floor": "2F",
+        "label": "二楼（烧腊/小炒/炒饭/麻辣烫/意面/牛肉汤）"
+      }
+    ]
+  },
+  "places": [
+    {
+      "id": "xiashuyuan-1f-shiyujia",
+      "name": "食予家 | 自选快餐",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "不辣"
+      ],
+      "avgPrice": 13,
+      "hours": null,
+      "note": "早间供应营养早餐（约 1~7 元），午晚间供应自选快餐打菜。"
+    },
+    {
+      "id": "xiashuyuan-1f-hanxiaojiang",
+      "name": "韩小匠 | 石锅拌饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "米饭",
+        "石锅拌饭",
+        "面条",
+        "韩餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 17,
+      "hours": null,
+      "note": "韩式石锅拌饭 12~18 元，另售铁板火鸡面 20~22 元。"
+    },
+    {
+      "id": "xiashuyuan-1f-gandashu",
+      "name": "赣大叔 | 南昌拌粉",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "粉米线",
+        "粥汤",
+        "江西菜",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 14,
+      "hours": null,
+      "note": "南昌拌粉/汤粉 8~20 元，瓦罐肉饼汤 9 元，加蛋 2 元。"
+    },
+    {
+      "id": "xiashuyuan-1f-tangshuizhoupu",
+      "name": "糖水粥铺",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "粥汤",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "供应各类热粥与糖水饮品。"
+    },
+    {
+      "id": "xiashuyuan-1f-nongtangli",
+      "name": "弄堂里 | 上海小吃",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "包点生煎",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 10,
+      "hours": null,
+      "note": "鲜肉生煎/锅贴 6 元/4 只（可单买 1.5 元/只），小笼包 7 元/笼（可单买 1 元/只），配鸡丝汤/绿豆汤 3~3.5 元。"
+    },
+    {
+      "id": "xiashuyuan-1f-qiansi-ramen",
+      "name": "牵丝拉面",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "面条",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼拉面窗口，位于千里香馄饨旁。"
+    },
+    {
+      "id": "xiashuyuan-1f-qianlixiang",
+      "name": "千里香馄饨",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "馄饨",
+        "饺子",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "主营馄饨、水饺与汤圆。"
+    },
+    {
+      "id": "xiashuyuan-1f-china-pie",
+      "name": "中国馅饼",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-1f",
+      "tags": [
+        "饼类",
+        "不辣"
+      ],
+      "avgPrice": 9,
+      "hours": null,
+      "note": "现做多款馅饼，豆浆 2 元/杯。"
+    },
+    {
+      "id": "xiashuyuan-2f-yuemanfuxing",
+      "name": "粤满复兴 | 广式烧腊",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "粤菜",
+        "不辣",
+        "免费续饭"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "烧鸭、叉烧、盐焗鸡、豉油鸡、隆江猪脚饭 15~22 元/份，任意双拼 22 元，支持免费加饭。"
+    },
+    {
+      "id": "xiashuyuan-2f-lajiaochaorou",
+      "name": "辣椒炒肉",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "现炒小炒",
+        "砂锅煲",
+        "湘菜",
+        "辣",
+        "免费续饭"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "猛火现炒铁锅盖码饭 13~18 元、特色砂锅菜 15~22 元，免费续米饭。"
+    },
+    {
+      "id": "xiashuyuan-2f-tieshanfang",
+      "name": "铁膳坊 | 炒饭炒面",
+      "aliases": [
+        "铁膳坊 炒饭炒面烧烤"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "炒饭炒面",
+        "面条",
+        "烧烤",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 14,
+      "hours": null,
+      "note": "铁板炒饭/炒面/炒饼丝/炒河粉 10~17 元（微辣/中辣/超辣可选），另售烧烤 2~5 元/串。"
+    },
+    {
+      "id": "xiashuyuan-2f-zuomayoula",
+      "name": "左麻右辣 | 香锅麻辣烫",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "麻辣烫",
+        "麻辣香锅",
+        "称重自选",
+        "贵州菜",
+        "辣",
+        "不辣",
+        "免费续饭"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "贵州蘸水菜套餐 10~20 元（含蔬菜、米饭与特调蘸水），另设自选称重麻辣烫 2.38 元/50g、米饭 1 元管饱。"
+    },
+    {
+      "id": "xiashuyuan-2f-ludeye",
+      "name": "鲁德爷 | 油泼鸡",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "二楼油泼鸡快餐档口，位于左麻右辣与优米意面之间。"
+    },
+    {
+      "id": "xiashuyuan-2f-youmi-pasta",
+      "name": "优米意面",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "面条",
+        "意面",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "二楼意面简餐档口，位于鲁德爷与饭小厨之间。"
+    },
+    {
+      "id": "xiashuyuan-2f-fanxiaochu",
+      "name": "饭小厨",
+      "aliases": [
+        "饭小厨 咖喱牛腩 滑蛋饭 卤肉"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "不辣"
+      ],
+      "avgPrice": 19,
+      "hours": null,
+      "note": "主打咖喱牛腩、红烧牛腩、秘制卤肉与滑蛋饭，15~23 元/份，加滑蛋 3 元。"
+    },
+    {
+      "id": "xiashuyuan-2f-huainan-beefsoup",
+      "name": "淮南牛肉汤",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-xiashuyuan",
+      "floorId": "xiashuyuan-2f",
+      "tags": [
+        "粉米线",
+        "面条",
+        "牛肉汤",
+        "饼类",
+        "安徽菜",
+        "牛羊肉",
+        "不辣",
+        "免费续面",
+        "免费汤"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "淮南牛肉/牛杂/拆骨肉粉丝汤（面）13~18 元，油酥烧饼 2 元，支持免费加汤、续粉。"
+    }
+  ]
+}

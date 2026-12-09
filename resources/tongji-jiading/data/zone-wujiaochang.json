@@ -1,0 +1,2733 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-wujiaochang",
+    "name": "五角场",
+    "aliases": [
+      "五角场商圈",
+      "合生汇",
+      "五角场万达",
+      "百联又一城",
+      "大学路"
+    ],
+    "type": "area",
+    "scopeTag": "更远",
+    "description": "上海市杨浦区五角场核心商圈（涵盖合生汇、五角场万达广场、百联又一城、巴黎春天、太平洋森活天地及大学路周边），餐厅品类丰富，适合周末聚餐。",
+    "coordinates": {
+      "lat": 31.30253,
+      "lng": 121.51011
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "wujiaochang-b0i10r7k82",
+      "name": "3号仓库·创意中国菜(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 152,
+      "hours": "11:00-21:30",
+      "note": "地址：政通路189号万达广场C栋4楼4207号；高德参考人均约 152 元。"
+    },
+    {
+      "id": "wujiaochang-b0krbhrkeb",
+      "name": "CHARLIE'S粉红汉堡(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 55,
+      "hours": "10:00-00:30",
+      "note": "地址：政通路177号万达广场C栋F1层；高德参考人均约 55 元。"
+    },
+    {
+      "id": "wujiaochang-b0k64slm99",
+      "name": "CRAZYONES克芮旺斯西班牙餐厅(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 110,
+      "hours": "11:00-14:30 17:00-21:00",
+      "note": "地址：五角场5楼L5-04(五角场地铁站5号口步行270米)；高德参考人均约 110 元。"
+    },
+    {
+      "id": "wujiaochang-b0fffg022y",
+      "name": "CoCo壱番屋(百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 50,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路8号百联又一城B1楼49号商铺(江湾体育场地铁站)；高德参考人均约 50 元。"
+    },
+    {
+      "id": "wujiaochang-b0j3grzh37",
+      "name": "FATPHODINER大發越南餐堂(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "东南亚",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 71,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道翔殷路1099号合生汇三楼44号；高德参考人均约 71 元。"
+    },
+    {
+      "id": "wujiaochang-b0j2ssmf9k",
+      "name": "KCOOKING概念韩餐(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 98,
+      "hours": null,
+      "note": "地址：翔殷路1099号合生汇L4层L4-03；高德参考人均约 98 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffffprnd",
+      "name": "LaBamba·拉芭玛墨西哥餐厅(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐",
+        "披萨",
+        "夜宵"
+      ],
+      "avgPrice": 56,
+      "hours": "10:00-03:00",
+      "note": "地址：国定路333号3号湾广场2层223号；高德参考人均约 56 元。"
+    },
+    {
+      "id": "wujiaochang-b0lugxs2vx",
+      "name": "MOST最洋食(合生汇综合广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "意面",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 81,
+      "hours": "11:00-21:00",
+      "note": "地址：翔殷路1099号合生汇L4层；高德参考人均约 81 元。"
+    },
+    {
+      "id": "wujiaochang-b0k6yu8mvm",
+      "name": "Popeyes炸鸡·汉堡·奶昔(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 31,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道淞沪路77号万达广场A区负1层05-06号；高德参考人均约 31 元。"
+    },
+    {
+      "id": "wujiaochang-b00156n59g",
+      "name": "Togo Taco美式墨西哥餐厅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐",
+        "披萨",
+        "夜宵"
+      ],
+      "avgPrice": 74,
+      "hours": "11:00-02:00",
+      "note": "地址：淞沪路303号创智天地广场L1层；高德参考人均约 74 元。"
+    },
+    {
+      "id": "wujiaochang-b0m2ns04rx",
+      "name": "Wagas沃歌斯(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "轻食沙拉",
+        "西餐",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 69,
+      "hours": "10:00-22:00",
+      "note": "地址：黄兴路2228号B2层B2-01室；高德参考人均约 69 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffhmoopj",
+      "name": "bluefrog蓝蛙(上海五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 131,
+      "hours": "10:00-23:00",
+      "note": "地址：国宾路28弄11-15-17号影院首层D-22-23-25-1号；高德参考人均约 131 元。"
+    },
+    {
+      "id": "wujiaochang-b0j3dreha6",
+      "name": "currify·黑盐·印度创意料理(大学路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "辣",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 125,
+      "hours": "11:00-22:00",
+      "note": "地址：大学路94-100号1层；高德参考人均约 125 元。"
+    },
+    {
+      "id": "wujiaochang-b0kd1hg6hc",
+      "name": "一围小火锅(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "不辣"
+      ],
+      "avgPrice": 49,
+      "hours": "10:00-22:00",
+      "note": "地址：邯郸路585号苏宁生活广场B1层(五角场地铁站5号口旁)；高德参考人均约 49 元。"
+    },
+    {
+      "id": "wujiaochang-b0l1asikwt",
+      "name": "一板一肉(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "铁板饭",
+        "烤肉",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 43,
+      "hours": "10:00-21:30",
+      "note": "地址：翔殷路1099号上海合生汇B2层；高德参考人均约 43 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffkfvao4",
+      "name": "一绪に寿喜烧放题(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 206,
+      "hours": "10:30-14:30 16:00-22:00",
+      "note": "地址：翔殷路1099号合生汇L3-01；高德参考人均约 206 元。"
+    },
+    {
+      "id": "wujiaochang-b0mur5cmr8",
+      "name": "不二君乐山菜(百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 107,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路8号百联又一城购物中心6F层；高德参考人均约 107 元。"
+    },
+    {
+      "id": "wujiaochang-b0mullwvvi",
+      "name": "东京野郎拉面(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": 56,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路77号万达广场上海五角场店B1层；高德参考人均约 56 元。"
+    },
+    {
+      "id": "wujiaochang-b0mr07iirr",
+      "name": "串姐焦烤鸡架·东北烧烤夜宵(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "东北菜",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 79,
+      "hours": "17:00-02:00",
+      "note": "地址：五角场街道国济路30号(江湾体育场地铁站2号口步行140米齐鲁羊肉馆旁电梯2楼)；高德参考人均约 79 元。"
+    },
+    {
+      "id": "wujiaochang-b0ma5mnos6",
+      "name": "乡村基(百联又一城)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-21:00",
+      "note": "地址：上海城区淞沪路8号B01层G09-01B01-01-0060室；高德参考人均约 23 元。"
+    },
+    {
+      "id": "wujiaochang-b0h6c4vf0v",
+      "name": "争鲜回转寿司(杨浦合生汇PLUS店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 66,
+      "hours": "11:00-21:00",
+      "note": "地址：黄兴路2228号B2-09号；高德参考人均约 66 元。"
+    },
+    {
+      "id": "wujiaochang-b0juggzqfm",
+      "name": "云中鱼蒸汽石锅鱼(五角场万达第一食品城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 120,
+      "hours": "10:00-22:00",
+      "note": "地址：上海市杨浦区邯郸路600号5F层5008号；高德参考人均约 120 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffg8w0hi",
+      "name": "云海肴云南菜(百联又一城购物中心店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "云南菜",
+        "粉米线",
+        "不辣"
+      ],
+      "avgPrice": 70,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路8号百联又一城购物中心7层；高德参考人均约 70 元。"
+    },
+    {
+      "id": "wujiaochang-b0k1pclvh0",
+      "name": "八合里潮汕鲜牛肉火锅(上海百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "11:00-22:00",
+      "note": "地址：又一城购物中心7楼01-0005商铺；高德参考人均约 98 元。"
+    },
+    {
+      "id": "wujiaochang-b0l6klmz28",
+      "name": "八岛咖喱(百联ZX造趣场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 49,
+      "hours": "11:00-21:30",
+      "note": "地址：四平路2500号ZX造趣场B1八岛咖喱；高德参考人均约 49 元。"
+    },
+    {
+      "id": "wujiaochang-b0md39glld",
+      "name": "冯婷婷茶餐厅(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "港式",
+        "米饭"
+      ],
+      "avgPrice": 30,
+      "hours": "09:30-21:00",
+      "note": "地址：上海市杨浦区五角场街道淞沪路199号太平洋森活天地B1层B-35-2号商铺(瑞幸咖啡旁)10号口；高德参考人均约 30 元。"
+    },
+    {
+      "id": "wujiaochang-b0m1cldco4",
+      "name": "华良黑皮馄饨(五角场万达城市集市店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "馄饨",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "10:00-21:30",
+      "note": "地址：淞沪路77号万达广场E栋B1层；高德参考人均约 22 元。"
+    },
+    {
+      "id": "wujiaochang-b0fffaio4g",
+      "name": "南京大牌档(上海百联店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "11:00-14:00 17:00-21:00",
+      "note": "地址：淞沪路8号；高德参考人均约 70 元。"
+    },
+    {
+      "id": "wujiaochang-b0ldazf56g",
+      "name": "厚贞日式烤肉(杨浦合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 171,
+      "hours": "11:00-22:00",
+      "note": "地址：五角场街道翔殷路1099号合生汇2层22号；高德参考人均约 171 元。"
+    },
+    {
+      "id": "wujiaochang-b0mr3z0ra0",
+      "name": "古达麦·清真牛肉汉堡(上海五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "清真",
+        "牛羊肉",
+        "夜宵"
+      ],
+      "avgPrice": 31,
+      "hours": "10:00-02:30",
+      "note": "地址：杨浦区政通路230号(江湾体育场地铁站6号口步行90米)；高德参考人均约 31 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffkeeizy",
+      "name": "吉腾日本料理(创智天地创智坊1区南区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 113,
+      "hours": "10:30-23:00",
+      "note": "地址：大学路33号202室(江湾体育场地铁站9号口步行80米)；高德参考人均约 113 元。"
+    },
+    {
+      "id": "wujiaochang-b0muo15yjz",
+      "name": "呆板日式料理(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 139,
+      "hours": "11:00-21:00",
+      "note": "地址：五角场街道黄兴路2228号合生汇L2层L2-43C号；高德参考人均约 139 元。"
+    },
+    {
+      "id": "wujiaochang-b0mdfd9cc0",
+      "name": "周记贵州豆米火锅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "贵州菜",
+        "牛羊肉",
+        "辣",
+        "聚餐",
+        "夜宵",
+        "不辣"
+      ],
+      "avgPrice": 68,
+      "hours": "10:00-23:00",
+      "note": "地址：政通路132号108室(江湾体育场地铁站1号口步行120米)；高德参考人均约 68 元。"
+    },
+    {
+      "id": "wujiaochang-b0k3o5z5ty",
+      "name": "味之绝热血美蛙鱼火锅(上海五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 84,
+      "hours": "11:00-23:00",
+      "note": "地址：五角场街道邯郸路600号万达广场A栋5005室；高德参考人均约 84 元。"
+    },
+    {
+      "id": "wujiaochang-b00155f28m",
+      "name": "味千拉面(上海又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣",
+        "面条"
+      ],
+      "avgPrice": 46,
+      "hours": "10:00-21:30",
+      "note": "地址：淞沪路8号百联又一城7层14、15、16室；高德参考人均约 46 元。"
+    },
+    {
+      "id": "wujiaochang-b0iktsi8xq",
+      "name": "呷哺呷哺·小火锅(杨浦合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-21:30",
+      "note": "地址：黄兴路2228号B2-45室；高德参考人均约 60 元。"
+    },
+    {
+      "id": "wujiaochang-b0m6v5j8rl",
+      "name": "咏發顺德海鲜大排档(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "米饭",
+        "聚餐",
+        "海鲜"
+      ],
+      "avgPrice": 107,
+      "hours": "11:00-14:00 16:30-21:00",
+      "note": "地址：翔殷路1099号合生汇B2层；高德参考人均约 107 元。"
+    },
+    {
+      "id": "wujiaochang-b0i1fsmfn3",
+      "name": "哥哥の深夜食堂(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣",
+        "烧烤",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 113,
+      "hours": "17:00-01:00",
+      "note": "地址：政通路189号万达广场C栋5层5205；高德参考人均约 113 元。"
+    },
+    {
+      "id": "wujiaochang-b0k35xow5r",
+      "name": "喜家德虾仁水饺(太平洋森活天地店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "饺子",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 32,
+      "hours": "09:00-21:30",
+      "note": "地址：淞沪路199号B1层太平洋森活天地A-20(近8号口)；高德参考人均约 32 元。"
+    },
+    {
+      "id": "wujiaochang-b0l2a727p2",
+      "name": "嗨炒嗨炒超级牛肉炒饭(太平洋森活广场)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炒饭炒面",
+        "米饭",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 28,
+      "hours": "10:00-21:00",
+      "note": "地址：淞沪路199号B1层A-31号；高德参考人均约 28 元。"
+    },
+    {
+      "id": "wujiaochang-b0jaf7dwok",
+      "name": "嘻游记·中国烤肉(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路77号万达广场A区B1层；高德参考人均约 98 元。"
+    },
+    {
+      "id": "wujiaochang-b0jualympo",
+      "name": "塔斯汀中国汉堡(上海市杨浦三号湾广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 20,
+      "hours": "09:00-00:30",
+      "note": "地址：国定路333号三号湾广场B1号；高德参考人均约 20 元。"
+    },
+    {
+      "id": "wujiaochang-b00156ydx3",
+      "name": "外婆家(上海百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 52,
+      "hours": "10:30-14:00 16:30-21:00",
+      "note": "地址：淞沪路8号百联又一城购物中心6层；高德参考人均约 52 元。"
+    },
+    {
+      "id": "wujiaochang-b0m65ujiyr",
+      "name": "大森の深夜食堂(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 85,
+      "hours": null,
+      "note": "地址：国宾路18号万达广场A区F1层；高德参考人均约 85 元。"
+    },
+    {
+      "id": "wujiaochang-b0lr5ya15b",
+      "name": "大牛寿喜烧·和牛放题(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 198,
+      "hours": "11:00-14:30 16:30-22:00",
+      "note": "地址：政通路177号万达广场C栋；高德参考人均约 198 元。"
+    },
+    {
+      "id": "wujiaochang-b0i1vuyhve",
+      "name": "大神太神铁板烧(五角场万达广场)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "铁板饭",
+        "日料",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 104,
+      "hours": "10:00-21:30",
+      "note": "地址：淞沪路77号万达广场C栋；高德参考人均约 104 元。"
+    },
+    {
+      "id": "wujiaochang-b0i117cfk9",
+      "name": "大米先生(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "现炒小炒",
+        "自选快餐",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": "10:00-20:00",
+      "note": "地址：五角场街道黄兴路2228号B2-03A；高德参考人均约 18 元。"
+    },
+    {
+      "id": "wujiaochang-b0m2k1lsgp",
+      "name": "夯食·摩登日料(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 117,
+      "hours": "11:00-14:00 16:30-21:30",
+      "note": "地址：松沪路77号万达广场C座1楼1215商铺；高德参考人均约 117 元。"
+    },
+    {
+      "id": "wujiaochang-b0kazzgz3v",
+      "name": "姚稷大铁锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "东北菜",
+        "炖菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 102,
+      "hours": "10:00-22:00",
+      "note": "地址：邯郸路600号5F层5003号；高德参考人均约 102 元。"
+    },
+    {
+      "id": "wujiaochang-b0j2ab3fwi",
+      "name": "姜胖胖首尔自助烤肉(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐",
+        "自助餐"
+      ],
+      "avgPrice": 95,
+      "hours": "11:00-21:30",
+      "note": "地址：邯郸路600号a栋第一食品城四楼4005；高德参考人均约 95 元。"
+    },
+    {
+      "id": "wujiaochang-b0lub7lfms",
+      "name": "子弹面馆(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": 28,
+      "hours": "10:00-22:00",
+      "note": "地址：邯郸路600号万达广场A区步行街一层1003(星巴克旁)；高德参考人均约 28 元。"
+    },
+    {
+      "id": "wujiaochang-b0mdkxd118",
+      "name": "季季山·云南野生菌火锅(五角场百联店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "云南菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 97,
+      "hours": "11:00-22:00",
+      "note": "地址：国济路与政旦东路交叉口西北80米；高德参考人均约 97 元。"
+    },
+    {
+      "id": "wujiaochang-b0mbtodndi",
+      "name": "孤独的寿喜烧(城市集市五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 81,
+      "hours": "11:00-15:30 17:00-21:00",
+      "note": "地址：淞沪路77号万达广场E栋B1层(江湾体育场地铁站出入口旁)；高德参考人均约 81 元。"
+    },
+    {
+      "id": "wujiaochang-b0kr2ci9ya",
+      "name": "安又胖韩国烤肉(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 117,
+      "hours": "10:30-22:00",
+      "note": "地址：翔殷路1099号合生汇L2层L2-50；高德参考人均约 117 元。"
+    },
+    {
+      "id": "wujiaochang-b0k6kurezg",
+      "name": "家府潮汕菜(百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "潮汕",
+        "不辣"
+      ],
+      "avgPrice": 100,
+      "hours": "10:00-21:00",
+      "note": "地址：淞沪路8号百联又一城商场7层；高德参考人均约 100 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffh4ba61",
+      "name": "宿迁饭店",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵",
+        "不辣"
+      ],
+      "avgPrice": 80,
+      "hours": "10:00-24:00",
+      "note": "地址：国宾路91号(江湾体育场地铁站6号口步行220米)；高德参考人均约 80 元。"
+    },
+    {
+      "id": "wujiaochang-b0mrtzvurg",
+      "name": "寿司郎",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 118,
+      "hours": "10:30-21:30",
+      "note": "地址：淞沪路77号万达广场B1层(上海五角场店)；高德参考人均约 118 元。"
+    },
+    {
+      "id": "wujiaochang-b0lkosgm40",
+      "name": "寿熹家·一人食寿喜烧(五角场百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 95,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路8号五角场百联又一城B1(地铁2号口瑞幸咖啡斜对面停车场中区1号直梯上楼近出口)；高德参考人均约 95 元。"
+    },
+    {
+      "id": "wujiaochang-b00155ma14",
+      "name": "小杨生煎(上海五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "不辣"
+      ],
+      "avgPrice": 25,
+      "hours": "10:00-21:30",
+      "note": "地址：淞沪路77号五角场万达广场B1层B1055号；高德参考人均约 25 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffkxlqdg",
+      "name": "小满手工粉(创智天地广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "不辣"
+      ],
+      "avgPrice": 31,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路199号太平洋森活天地b1层a-14铺位；高德参考人均约 31 元。"
+    },
+    {
+      "id": "wujiaochang-b0hb7x3b8l",
+      "name": "小牛西餐厅(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 123,
+      "hours": "10:30-21:30",
+      "note": "地址：翔殷路1099号上海合生汇L5层；高德参考人均约 123 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffi9hn4j",
+      "name": "小菜园新徽菜(上海杨浦五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "安徽菜",
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 55,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路五角场万达广场室内步行街B1层B1015号商铺；高德参考人均约 55 元。"
+    },
+    {
+      "id": "wujiaochang-b0kdgrjgrb",
+      "name": "巡湘记·乡野湖南菜(五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "10:00-21:30",
+      "note": "地址：五角场万达广场A馆4层(五角场地铁站5号口步行220米)；高德参考人均约 70 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffg74xfb",
+      "name": "左庭右院鲜牛肉火锅(五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 133,
+      "hours": "10:00-03:00",
+      "note": "地址：五角场万达广场E栋2楼(江湾体育场地铁站5号口旁)；高德参考人均约 133 元。"
+    },
+    {
+      "id": "wujiaochang-b0md0hqsfr",
+      "name": "巴奴火锅毛肚(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 165,
+      "hours": "24小时营业",
+      "note": "地址：黄兴路2228号L5层L5-37号房屋；高德参考人均约 165 元。"
+    },
+    {
+      "id": "wujiaochang-b0kdyavclu",
+      "name": "平成屋(上海五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 100,
+      "hours": "11:00-24:00",
+      "note": "地址：五角场万达广场E馆1层(江湾体育场地铁站5号口旁)；高德参考人均约 100 元。"
+    },
+    {
+      "id": "wujiaochang-b0i1tb18g1",
+      "name": "广东六六肠粉沙姜鸡店",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "包点生煎",
+        "清淡"
+      ],
+      "avgPrice": 50,
+      "hours": "08:00-20:00",
+      "note": "地址：邯郸路446弄1号1乙室(五角场地铁站5号口步行390米)；高德参考人均约 50 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffh9k1de",
+      "name": "彼得家牧场(百联又一城购物中心店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 78,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路8号百联又一城B1层；高德参考人均约 78 元。"
+    },
+    {
+      "id": "wujiaochang-b0kdyaw7ed",
+      "name": "很久以前羊肉串(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "聚餐",
+        "牛羊肉",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 93,
+      "hours": "11:00-24:00",
+      "note": "地址：淞沪路77号万达广场A栋1层(江湾体育场地铁站5号口旁)；高德参考人均约 93 元。"
+    },
+    {
+      "id": "wujiaochang-b0lrxsy6dp",
+      "name": "必胜客(百联ZX造趣场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 40,
+      "hours": "09:30-22:00",
+      "note": "地址：四平路2500号百联zx造趣场L1层；高德参考人均约 40 元。"
+    },
+    {
+      "id": "wujiaochang-b0m1krs42v",
+      "name": "怀九爷匠心手作拌面(百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": 34,
+      "hours": "10:00-21:30",
+      "note": "地址：淞沪路293号百联又一城B01层G09-01B01-01-0087室；高德参考人均约 34 元。"
+    },
+    {
+      "id": "wujiaochang-b0mubx83nk",
+      "name": "成妈串串自助火锅馆(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "自助餐",
+        "夜宵"
+      ],
+      "avgPrice": 91,
+      "hours": "10:30-24:00",
+      "note": "地址：五角场万达广场a座邯郸路600号4层4006室；高德参考人均约 91 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffi9okfr",
+      "name": "成都你六姐(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "冒菜",
+        "川渝",
+        "辣"
+      ],
+      "avgPrice": 55,
+      "hours": "10:30-21:00",
+      "note": "地址：黄兴路2228号B2层城市集市；高德参考人均约 55 元。"
+    },
+    {
+      "id": "wujiaochang-b0m17og80n",
+      "name": "战锅计麻辣香锅(上海五角场合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "麻辣香锅",
+        "辣"
+      ],
+      "avgPrice": 53,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道翔殷路1099号合生汇B2层；高德参考人均约 53 元。"
+    },
+    {
+      "id": "wujiaochang-b0fff73vav",
+      "name": "招牌红烧牛肉面(政通路118弄小区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "牛羊肉",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 21,
+      "hours": "24小时营业",
+      "note": "地址：政通路122号-1(江湾体育场地铁站1号口步行180米)；高德参考人均约 21 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffjhozq1",
+      "name": "掌上韩品(太平洋森活店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "米饭",
+        "石锅拌饭",
+        "不辣"
+      ],
+      "avgPrice": 41,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路199号太平洋森活天地B1层A17-1号；高德参考人均约 41 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffks8ixc",
+      "name": "插花牛肉汤馆(国庠路3店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "牛肉汤",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 20,
+      "hours": "08:00-20:30",
+      "note": "地址：国庠路53号(江湾体育场地铁站2号口步行470米)；高德参考人均约 20 元。"
+    },
+    {
+      "id": "wujiaochang-b0l1h7xsls",
+      "name": "敏姐贵州特色地摊火锅(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "贵州菜",
+        "牛羊肉",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 46,
+      "hours": "10:00-02:00",
+      "note": "地址：政旦东路32-36号1层1号；高德参考人均约 46 元。"
+    },
+    {
+      "id": "wujiaochang-b0i2tzxvvi",
+      "name": "新发现(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 65,
+      "hours": "10:30-21:30",
+      "note": "地址：淞沪路77号B1层BC1012；高德参考人均约 65 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffis7jiy",
+      "name": "新太二·鲜料川菜(上海合生汇分店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "现炒小炒",
+        "聚餐"
+      ],
+      "avgPrice": 80,
+      "hours": "10:30-21:00",
+      "note": "地址：上海五角场合生汇4楼(星聚会ktv对面)；高德参考人均约 80 元。"
+    },
+    {
+      "id": "wujiaochang-b0i3yuj92h",
+      "name": "星洲小馆·新加坡料理(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "东南亚",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 99,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路77号五角场万达B1013(文通冰室边)；高德参考人均约 99 元。"
+    },
+    {
+      "id": "wujiaochang-b0m2ksigpq",
+      "name": "最山城不改良重庆火锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 109,
+      "hours": "11:00-02:00",
+      "note": "地址：国宾路58号；高德参考人均约 109 元。"
+    },
+    {
+      "id": "wujiaochang-b0l3x725w6",
+      "name": "月记窑(上海合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "粤菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": null,
+      "hours": "10:00-22:00",
+      "note": "地址：黄兴路2228号L1层L1-45A号。"
+    },
+    {
+      "id": "wujiaochang-b0kbj5c86q",
+      "name": "柳州肥姨妈大骨螺蛳粉(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "辣",
+        "夜宵"
+      ],
+      "avgPrice": 21,
+      "hours": "10:30-23:00",
+      "note": "地址：国济路30-7号；高德参考人均约 21 元。"
+    },
+    {
+      "id": "wujiaochang-b0kaa4b5be",
+      "name": "桂满陇(五角场万达)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 73,
+      "hours": "10:30-21:00",
+      "note": "地址：邯郸路608弄21号万达广场F1层；高德参考人均约 73 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffhi8obl",
+      "name": "椰庭海南餐厅(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 120,
+      "hours": "11:00-21:00",
+      "note": "地址：翔殷路1099号合生汇5层06号；高德参考人均约 120 元。"
+    },
+    {
+      "id": "wujiaochang-b0kgx5tndh",
+      "name": "楚东君襄阳牛肉面(苏宁广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "牛羊肉",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 24,
+      "hours": "09:00-23:00",
+      "note": "地址：邯郸路585号苏宁生活广场B1层；高德参考人均约 24 元。"
+    },
+    {
+      "id": "wujiaochang-b0l2r9n22m",
+      "name": "欧记大排档·江西景德菜(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 99,
+      "hours": "11:00-14:00 16:30-23:00",
+      "note": "地址：国宾路36号万达广场B座F1层；高德参考人均约 99 元。"
+    },
+    {
+      "id": "wujiaochang-b0h06df0ej",
+      "name": "欧记面馆·福建味道(国庠路)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "福建菜",
+        "不辣",
+        "面条"
+      ],
+      "avgPrice": 43,
+      "hours": "07:00-14:00 16:00-21:00",
+      "note": "地址：国庠路59号(地铁10号线江湾城体育场1号口460米)；高德参考人均约 43 元。"
+    },
+    {
+      "id": "wujiaochang-b00155eunh",
+      "name": "沙县小吃国宾路店(杨浦二区)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "米饭",
+        "福建菜",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 19,
+      "hours": "07:00-02:00",
+      "note": "地址：国宾路83号(江湾体育场地铁站6号口步行250米)；高德参考人均约 19 元。"
+    },
+    {
+      "id": "wujiaochang-b0l2d592de",
+      "name": "泰逗大排档·泰面专门店(五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "粉米线",
+        "东南亚",
+        "辣",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 75,
+      "hours": null,
+      "note": "地址：国宾路36号万达广场B座F22层；高德参考人均约 75 元。"
+    },
+    {
+      "id": "wujiaochang-b0lrzz2l57",
+      "name": "浦题·海蒸汇·蒸汽海鲜自助(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "海鲜",
+        "自助餐",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 292,
+      "hours": "11:30-14:00 17:00-21:00",
+      "note": "地址：黄兴路2228号L3层L3-46号；高德参考人均约 292 元。"
+    },
+    {
+      "id": "wujiaochang-b0lkju1uuo",
+      "name": "淳粤·新广府菜",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "粤菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 123,
+      "hours": "11:00-14:00 17:00-22:00",
+      "note": "地址：五角场街道翔殷路1099号合生汇国际广场5楼25号单元；高德参考人均约 123 元。"
+    },
+    {
+      "id": "wujiaochang-b00156pcz1",
+      "name": "港丽餐厅(百联又一城购物中心店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "港式",
+        "米饭",
+        "聚餐"
+      ],
+      "avgPrice": 97,
+      "hours": "11:00-14:30 16:30-22:00",
+      "note": "地址：淞沪路8号百联又一城6楼；高德参考人均约 97 元。"
+    },
+    {
+      "id": "wujiaochang-b0k3crion3",
+      "name": "满陇山房·膏蟹年糕馆",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "海鲜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 115,
+      "hours": "10:30-21:00",
+      "note": "地址：翔殷路1099号合生汇L4层；高德参考人均约 115 元。"
+    },
+    {
+      "id": "wujiaochang-b0l267f4fc",
+      "name": "潮小熹·潮汕肠粉(城市集市五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "包点生煎",
+        "清淡",
+        "潮汕"
+      ],
+      "avgPrice": 53,
+      "hours": "11:30-21:30",
+      "note": "地址：淞沪路77号万达广场E栋F1层(江湾体育场地铁站5号口旁)；高德参考人均约 53 元。"
+    },
+    {
+      "id": "wujiaochang-b0l1drvcru",
+      "name": "潮汕·草根牛肉档(城市集市五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "潮汕",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 100,
+      "hours": "11:00-22:00",
+      "note": "地址：淞沪路111号万达广场E栋1楼城市集市；高德参考人均约 100 元。"
+    },
+    {
+      "id": "wujiaochang-b0mrt6vbcp",
+      "name": "火锅猩球自助小火锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "自助餐",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "10:30-22:00",
+      "note": "地址：邯郸路600号五角场万达A馆5F5001BA(第一食品五楼鱼酷隔壁)；高德参考人均约 60 元。"
+    },
+    {
+      "id": "wujiaochang-b0m1nhuovr",
+      "name": "炉边皮皮(上海五角场苏宁广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "铁板饭",
+        "不辣"
+      ],
+      "avgPrice": 27,
+      "hours": "10:00-21:30",
+      "note": "地址：邯郸路585号苏宁生活广场B1层(五角场地铁站5号口旁)；高德参考人均约 27 元。"
+    },
+    {
+      "id": "wujiaochang-b0fflon0dp",
+      "name": "炙柒Sekinana·精致日料铁板烧(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 137,
+      "hours": "11:00-14:00 16:30-21:00",
+      "note": "地址：翔殷路1099号合生汇广场5楼23-28铺位；高德参考人均约 137 元。"
+    },
+    {
+      "id": "wujiaochang-b0l0fs1v29",
+      "name": "烤匠麻辣烤鱼(上海首店·五角场合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 104,
+      "hours": "11:00-05:00",
+      "note": "地址：黄兴路2188号；高德参考人均约 104 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffip2sji",
+      "name": "烧鸟一番(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 41,
+      "hours": "10:00-21:30",
+      "note": "地址：五角场街道翔殷路1099号合生汇B2层K-09号；高德参考人均约 41 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffh7ngex",
+      "name": "爱森小厨(万达广场上海五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 21,
+      "hours": "10:00-22:00",
+      "note": "地址：国宾路18号万达广场A区；高德参考人均约 21 元。"
+    },
+    {
+      "id": "wujiaochang-b0m1sznrvx",
+      "name": "牛New寿喜烧(五角场百联店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 151,
+      "hours": null,
+      "note": "地址：淞沪路8号百联又一城6楼；高德参考人均约 151 元。"
+    },
+    {
+      "id": "wujiaochang-b0mrk42ap4",
+      "name": "牛小新烧肉·和牛放题(合生汇)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 263,
+      "hours": "11:00-14:30 16:30-22:00",
+      "note": "地址：翔殷路1099号b2层B2-15A3号；高德参考人均约 263 元。"
+    },
+    {
+      "id": "wujiaochang-b001573421",
+      "name": "王品牛排(上海百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 246,
+      "hours": "11:00-14:00 17:00-21:00",
+      "note": "地址：百联又一城7楼(江湾体育场地铁站2号口步行80米)；高德参考人均约 246 元。"
+    },
+    {
+      "id": "wujiaochang-b0ldlxtcq4",
+      "name": "王奋斗贵州酸汤牛肉火锅(万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "贵州菜",
+        "牛羊肉",
+        "辣",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 125,
+      "hours": "10:30-22:00",
+      "note": "地址：国宾路18号万达广场A区(五角场地铁站5号口步行260米)；高德参考人均约 125 元。"
+    },
+    {
+      "id": "wujiaochang-b00156n9kk",
+      "name": "矮子老鸭粉丝汤(国济路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "粥汤",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 21,
+      "hours": "07:00-21:00",
+      "note": "地址：五角场街道国济路12号-2室；高德参考人均约 21 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffjs2jkc",
+      "name": "石物恋(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 79,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路77号万达广场上海五角场店F5层；高德参考人均约 79 元。"
+    },
+    {
+      "id": "wujiaochang-b0m69s9sx4",
+      "name": "精悦蓉(杨浦五角场苏宁店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "现炒小炒"
+      ],
+      "avgPrice": 47,
+      "hours": "10:00-21:30",
+      "note": "地址：邯郸路585号苏宁生活广场B1层(五角场地铁站5号口旁)；高德参考人均约 47 元。"
+    },
+    {
+      "id": "wujiaochang-b0iup5b63t",
+      "name": "红盔甲·小龙虾·文昌鸡煲(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "海鲜",
+        "砂锅煲",
+        "米饭",
+        "辣",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 170,
+      "hours": "11:00-14:00 16:30-02:00",
+      "note": "地址：政通路189号万达广场C栋1楼(国宾路政通路路口)；高德参考人均约 170 元。"
+    },
+    {
+      "id": "wujiaochang-b00154427b",
+      "name": "缘聚小馆(国济路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 92,
+      "hours": "10:00-22:00",
+      "note": "地址：国济路16号(靠近百联又一城)；高德参考人均约 92 元。"
+    },
+    {
+      "id": "wujiaochang-b0fflkqcyh",
+      "name": "老乡鸡(上海五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道淞沪路77号万达广场地下一层1059室；高德参考人均约 30 元。"
+    },
+    {
+      "id": "wujiaochang-b0j03zzr1q",
+      "name": "肉肉大米(五角场合生汇)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 78,
+      "hours": "11:00-22:00",
+      "note": "地址：黄兴路2188号；高德参考人均约 78 元。"
+    },
+    {
+      "id": "wujiaochang-b0fff3gbt1",
+      "name": "肯德基(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣"
+      ],
+      "avgPrice": 29,
+      "hours": null,
+      "note": "地址：国宾路58号1119、2108号商铺；高德参考人均约 29 元。"
+    },
+    {
+      "id": "wujiaochang-b0l1ps4oem",
+      "name": "胖东瓜·浏阳菜馆(万达城市集市店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "湘菜",
+        "米饭",
+        "现炒小炒",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 40,
+      "hours": "10:00-21:00",
+      "note": "地址：淞沪路111号1F层-04、05(江湾体育场地铁站5号口旁)；高德参考人均约 40 元。"
+    },
+    {
+      "id": "wujiaochang-b0gk6sqars",
+      "name": "胖哥俩肉蟹煲(上海五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "砂锅煲",
+        "米饭",
+        "海鲜",
+        "聚餐",
+        "不辣",
+        "夜宵",
+        "辣"
+      ],
+      "avgPrice": 88,
+      "hours": "10:00-23:30",
+      "note": "地址：淞沪路77号五角场万达A区第一食品4F；高德参考人均约 88 元。"
+    },
+    {
+      "id": "wujiaochang-b0mb2u1d20",
+      "name": "脆鲩鲜生·中山脆鲩鱼火锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 120,
+      "hours": "11:00-22:00",
+      "note": "地址：政通路177号万达广场C栋F4层；高德参考人均约 120 元。"
+    },
+    {
+      "id": "wujiaochang-b0l2270wfb",
+      "name": "苏小牛·牛肉串(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "聚餐",
+        "牛羊肉",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 77,
+      "hours": "11:00-02:00",
+      "note": "地址：淞沪路1号五角场巴黎春天(江湾体育场地铁站4号口步行80米)；高德参考人均约 77 元。"
+    },
+    {
+      "id": "wujiaochang-b0lbxcjrl1",
+      "name": "苗岭人家",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "贵州菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 89,
+      "hours": "10:30-22:00",
+      "note": "地址：政通路131弄6-7号一层4-5室；高德参考人均约 89 元。"
+    },
+    {
+      "id": "wujiaochang-b00155kgbh",
+      "name": "萨莉亚意式餐厅(上海五角场万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 57,
+      "hours": "10:00-22:00",
+      "note": "地址：邯郸路600号万达广场五角场店3层A栋；高德参考人均约 57 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffgitg8f",
+      "name": "蟹榭(五角场合生汇商场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "不辣",
+        "聚餐",
+        "海鲜"
+      ],
+      "avgPrice": 187,
+      "hours": "11:00-22:00",
+      "note": "地址：翔殷路1099号合生汇L2-51(五角场地铁站5号口步行170米)；高德参考人均约 187 元。"
+    },
+    {
+      "id": "wujiaochang-b0jdbcbjwq",
+      "name": "袁记云饺(政通路118弄小区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "饺子",
+        "清淡",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 23,
+      "hours": "07:00-23:30",
+      "note": "地址：政通路110号内-1-2二间；高德参考人均约 23 元。"
+    },
+    {
+      "id": "wujiaochang-b0jkzbm3wq",
+      "name": "西塔老太太泥炉烤肉(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 134,
+      "hours": "11:00-21:30",
+      "note": "地址：翔殷路1099号合生汇L5层；高德参考人均约 134 元。"
+    },
+    {
+      "id": "wujiaochang-b0mdphkzty",
+      "name": "见面渝筷·现炒浇头面",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 20,
+      "hours": "10:00-24:00",
+      "note": "地址：平盛大厦东北门旁(江湾体育场地铁站2号口步行120米)；高德参考人均约 20 元。"
+    },
+    {
+      "id": "wujiaochang-b0mudrjoxf",
+      "name": "谭阿公顺德鸡煲饭双皮奶",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "不辣",
+        "米饭",
+        "砂锅煲"
+      ],
+      "avgPrice": 34,
+      "hours": "11:00-22:00",
+      "note": "地址：淞沪路77号万达广场E区负1楼城市集市(林里手打柠檬茶对面)；高德参考人均约 34 元。"
+    },
+    {
+      "id": "wujiaochang-b0i10s2jsa",
+      "name": "费大厨辣椒炒肉(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 76,
+      "hours": "11:00-21:00",
+      "note": "地址：万达广场B1F中庭东南角；高德参考人均约 76 元。"
+    },
+    {
+      "id": "wujiaochang-b00155hhvs",
+      "name": "赵穆兰清真兰州牛肉面(国宾路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西北菜",
+        "不辣",
+        "清真",
+        "牛羊肉",
+        "面条",
+        "夜宵"
+      ],
+      "avgPrice": 29,
+      "hours": "10:00-24:00",
+      "note": "地址：五角场街道国宾路91-1号；高德参考人均约 29 元。"
+    },
+    {
+      "id": "wujiaochang-b0k1urb9kg",
+      "name": "超级碗 FOODBOWL(上海太平洋森活天地店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-20:30",
+      "note": "地址：淞沪路199号B1层太平洋森活天地D-1近12号口；高德参考人均约 30 元。"
+    },
+    {
+      "id": "wujiaochang-b0j0xrfr63",
+      "name": "辛香汇·鱻(五角场巴黎春天店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "现炒小炒",
+        "聚餐"
+      ],
+      "avgPrice": 56,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路1号巴黎春天五层L05F29店铺；高德参考人均约 56 元。"
+    },
+    {
+      "id": "wujiaochang-b0fffew4ou",
+      "name": "道道鲜崇明私房菜(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 208,
+      "hours": "11:00-14:00 16:30-22:00",
+      "note": "地址：淞沪路98号平盛时尚生活广场5层；高德参考人均约 208 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffhdv5fd",
+      "name": "避风塘(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "煲仔饭",
+        "粤菜",
+        "港式",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 63,
+      "hours": "10:00-21:30",
+      "note": "地址：邯郸路600号五角场万达商业广场第一食品4层；高德参考人均约 63 元。"
+    },
+    {
+      "id": "wujiaochang-b0j077i7zc",
+      "name": "邕味张记老友粉(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "辣",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 40,
+      "hours": "08:00-24:00",
+      "note": "地址：沪东金融大厦西北门西50米(五角场地铁站5号口步行330米)；高德参考人均约 40 元。"
+    },
+    {
+      "id": "wujiaochang-b0mdz9bci1",
+      "name": "郑恩强麻辣烫",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "09:00-20:00",
+      "note": "地址：上海城区国庠路49号1层；高德参考人均约 23 元。"
+    },
+    {
+      "id": "wujiaochang-b0muyrr8k5",
+      "name": "采野季·云南野生菌火锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "云南菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 121,
+      "hours": "10:30-21:30",
+      "note": "地址：第一食品百货5楼3022-3023；高德参考人均约 121 元。"
+    },
+    {
+      "id": "wujiaochang-b0jkt59nat",
+      "name": "重庆高老九火锅(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 109,
+      "hours": "11:00-24:00",
+      "note": "地址：政通路189号五角场万达C栋3层3206号；高德参考人均约 109 元。"
+    },
+    {
+      "id": "wujiaochang-b0lknlrpre",
+      "name": "金匠寿司(五角场合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 113,
+      "hours": "11:00-21:30",
+      "note": "地址：翔殷路1099号合生汇B2层；高德参考人均约 113 元。"
+    },
+    {
+      "id": "wujiaochang-b0mr5xitro",
+      "name": "金鳞跃餐厅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "16:00-20:00",
+      "note": "地址：邯郸路539号新金博大厦F1层；高德参考人均约 98 元。"
+    },
+    {
+      "id": "wujiaochang-b0l22u03jx",
+      "name": "闽叔福建菜(五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "福建菜",
+        "不辣"
+      ],
+      "avgPrice": 84,
+      "hours": "11:00-21:00",
+      "note": "地址：政通路177号五角场万达广场C座3楼；高德参考人均约 84 元。"
+    },
+    {
+      "id": "wujiaochang-b0l2bondq7",
+      "name": "阿亮宁波菜(城市集市五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 79,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路77号B1层B1-10；高德参考人均约 79 元。"
+    },
+    {
+      "id": "wujiaochang-b0lkcc0ubn",
+      "name": "阿元来了(上海五角场万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "台湾菜",
+        "不辣"
+      ],
+      "avgPrice": 29,
+      "hours": "10:00-22:00",
+      "note": "地址：淞沪路77号万达广场B1-1057-1058室；高德参考人均约 29 元。"
+    },
+    {
+      "id": "wujiaochang-b0lgk5mrhr",
+      "name": "阿祥嫂隆江猪脚饭(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "潮汕",
+        "不辣",
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味"
+      ],
+      "avgPrice": 20,
+      "hours": "10:00-22:00",
+      "note": "地址：政通路118弄小区东南门西南100米；高德参考人均约 20 元。"
+    },
+    {
+      "id": "wujiaochang-b0ikhnc343",
+      "name": "阿萨中东料理·清真(上海五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "牛羊肉",
+        "清真",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 113,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道政通路189号万达广场C栋一层1213号阿萨中东料理；高德参考人均约 113 元。"
+    },
+    {
+      "id": "wujiaochang-b0lav77g8a",
+      "name": "阿鼎港式沙茶打边炉",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "粤菜",
+        "清淡",
+        "不辣",
+        "聚餐",
+        "港式"
+      ],
+      "avgPrice": 108,
+      "hours": "11:00-21:30",
+      "note": "地址：淞沪路8号百联又一城购物中心7F层；高德参考人均约 108 元。"
+    },
+    {
+      "id": "wujiaochang-b0ia3l3q8o",
+      "name": "青鹤谷(五角场直营店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 192,
+      "hours": "11:30-14:00 17:00-21:00",
+      "note": "地址：淞沪路8号百联又一城购物中心7F层；高德参考人均约 192 元。"
+    },
+    {
+      "id": "wujiaochang-b0kk7sopkj",
+      "name": "韩宫宴炭火烤肉(百联又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "韩餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 150,
+      "hours": "10:00-22:30",
+      "note": "地址：淞沪路8号百联又一城购物中心F7；高德参考人均约 150 元。"
+    },
+    {
+      "id": "wujiaochang-b0fff6xluo",
+      "name": "顺风江南宴(四平路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "江浙菜",
+        "米饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": "10:30-14:00 16:30-21:00",
+      "note": "地址：四平路2500号百联ZX造趣场L5。"
+    },
+    {
+      "id": "wujiaochang-b0ffixml1r",
+      "name": "鮨士道寿司(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 50,
+      "hours": "10:00-21:00",
+      "note": "地址：翔殷路1099号合生汇B2层；高德参考人均约 50 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffgytrll",
+      "name": "鱼酷活鱼烤鱼(上海五角场万达二店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 86,
+      "hours": "10:00-21:00",
+      "note": "地址：五角场第一食品 5 楼(江湾体育场地铁站5号口旁)；高德参考人均约 86 元。"
+    },
+    {
+      "id": "wujiaochang-b0lra4017h",
+      "name": "鲜主·牛肉海鲜·自选火锅(百联又一城)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "牛羊肉",
+        "海鲜",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 111,
+      "hours": "11:00-00:30",
+      "note": "地址：淞沪路8号百联又一城南区4楼；高德参考人均约 111 元。"
+    },
+    {
+      "id": "wujiaochang-b0lk7z36bx",
+      "name": "鸟醺烧鸟·炉端本铺(上海五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 92,
+      "hours": "11:00-14:00 17:00-23:00",
+      "note": "地址：淞沪路151号诚品中环大厦一楼-02-2铺位；高德参考人均约 92 元。"
+    },
+    {
+      "id": "wujiaochang-b00155h7k7",
+      "name": "麦当劳(五角场万达餐厅)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 33,
+      "hours": "10:00-22:00",
+      "note": "地址：五角场街道淞沪路77号万达广场A区B1层A-05；高德参考人均约 33 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffljirni",
+      "name": "黑丰抓饭",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 54,
+      "hours": "10:30-21:00",
+      "note": "地址：国济路30号-15(近政通路)地铁10号线江湾体育场地铁站2号口步行120米；高德参考人均约 54 元。"
+    },
+    {
+      "id": "wujiaochang-b0k3kxkmf1",
+      "name": "黔山婆·地道贵州菜(合生汇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "贵州菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 123,
+      "hours": "10:00-22:00",
+      "note": "地址：翔殷路1099号上海合生汇L4层；高德参考人均约 123 元。"
+    },
+    {
+      "id": "wujiaochang-b0mdgxsptl",
+      "name": "齐鲁羊肉馆(五角场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "炖菜",
+        "牛羊肉",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 92,
+      "hours": "10:30-14:30 16:30-23:00",
+      "note": "地址：国济路30号一层10-11号；高德参考人均约 92 元。"
+    },
+    {
+      "id": "wujiaochang-b0ffhi5bl0",
+      "name": "龙庭琇厨",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-wujiaochang",
+      "floorId": null,
+      "tags": [
+        "粤菜",
+        "包点生煎",
+        "海鲜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 270,
+      "hours": "11:00-14:00 17:00-21:30",
+      "note": "地址：国定东路88号凯悦酒店7层；高德参考人均约 270 元。"
+    }
+  ]
+}

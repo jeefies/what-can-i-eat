@@ -1,7 +1,8 @@
-import { DatabaseSync } from "node:sqlite";
+﻿import { DatabaseSync } from "node:sqlite";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { addColumnIfMissing, ensureDataPack } from "./datapack";
 
 const globalForDb = globalThis as unknown as {
   __eatDb?: DatabaseSync;
@@ -107,12 +108,59 @@ function initSchema(db: DatabaseSync) {
       PRIMARY KEY (room_code, user_id)
     );
 
+    CREATE TABLE IF NOT EXISTS broadcasts (
+      id TEXT PRIMARY KEY,
+      room_code TEXT NOT NULL REFERENCES rooms(code) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      username TEXT NOT NULL,
+      user_region TEXT NOT NULL,
+      message TEXT NOT NULL DEFAULT '吃什么？',
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS windows (
+      id TEXT PRIMARY KEY,
+      restaurant_id TEXT NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      floor_id TEXT,
+      floor_label TEXT NOT NULL DEFAULT '',
+      tags TEXT NOT NULL DEFAULT '[]',
+      note TEXT NOT NULL DEFAULT '',
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_windows_restaurant ON windows(restaurant_id);
     CREATE INDEX IF NOT EXISTS idx_restaurants_zone ON restaurants(zone_id);
     CREATE INDEX IF NOT EXISTS idx_revisions_restaurant ON restaurant_revisions(restaurant_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_checkins_restaurant ON checkins(restaurant_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_checkins_user ON checkins(user_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_comments_restaurant ON comments(restaurant_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_broadcasts_created ON broadcasts(created_at DESC);
   `);
+
+  // ---- 增量迁移（幂等） ----
+  addColumnIfMissing(db, "zones", "default_selected", "INTEGER NOT NULL DEFAULT 0");
+  addColumnIfMissing(db, "restaurants", "kind", "TEXT NOT NULL DEFAULT 'restaurant'");
+  addColumnIfMissing(db, "restaurants", "area", "TEXT NOT NULL DEFAULT ''");
+  addColumnIfMissing(db, "checkins", "window_id", "TEXT");
+  addColumnIfMissing(db, "checkins", "rating", "INTEGER");
+  addColumnIfMissing(db, "checkins", "meal_date", "TEXT");
+  addColumnIfMissing(db, "room_members", "likes", "TEXT NOT NULL DEFAULT '[]'");
+  addColumnIfMissing(db, "room_members", "dislikes", "TEXT NOT NULL DEFAULT '[]'");
+  addColumnIfMissing(db, "room_members", "no_explore", "INTEGER NOT NULL DEFAULT 0");
+  addColumnIfMissing(db, "rooms", "group_ids", "TEXT NOT NULL DEFAULT '[]'");
+  addColumnIfMissing(db, "rooms", "draw_state", "TEXT NOT NULL DEFAULT '{}'");
+  db.exec(
+    "UPDATE checkins SET meal_date = date(created_at, '+8 hours') WHERE meal_date IS NULL"
+  );
+  db.exec(
+    "CREATE INDEX IF NOT EXISTS idx_checkins_meal ON checkins(user_id, restaurant_id, meal_date)"
+  );
 }
 
 function seedIfEmpty(db: DatabaseSync) {
@@ -129,103 +177,6 @@ function seedIfEmpty(db: DatabaseSync) {
     `INSERT INTO users (id, username, token, role, region, created_at)
      VALUES (?, ?, ?, 'admin', ?, ?)`
   ).run(adminId, "admin", adminToken, "未设置", now);
-
-  const starterZones = [
-    { name: "校内东区", description: "东区食堂与教学楼周边", sortOrder: 1 },
-    { name: "校内西区", description: "西区食堂与宿舍区", sortOrder: 2 },
-    { name: "南门小吃街", description: "出校门步行可达的小馆子", sortOrder: 3 },
-    { name: "校外商圈", description: "时间充裕或聚餐去处", sortOrder: 4 },
-  ];
-
-  const zoneIds: Record<string, string> = {};
-  const insertZone = db.prepare(
-    `INSERT INTO zones (id, name, description, sort_order, created_at)
-     VALUES (?, ?, ?, ?, ?)`
-  );
-  for (const z of starterZones) {
-    const id = crypto.randomUUID();
-    zoneIds[z.name] = id;
-    insertZone.run(id, z.name, z.description, z.sortOrder, now);
-  }
-
-  const starterRestaurants = [
-    {
-      zone: "校内东区",
-      name: "第一食堂",
-      tags: ["食堂", "实惠", "快速"],
-      note: "下课赶时间首选，二楼窗口选择多",
-    },
-    {
-      zone: "校内西区",
-      name: "第二食堂",
-      tags: ["食堂", "面食", "清淡"],
-      note: "面档和自选菜稳定发挥",
-    },
-    {
-      zone: "南门小吃街",
-      name: "KFC（南门）",
-      tags: ["快餐", "炸鸡", "KFC"],
-      note: "疯狂星期四重点关注对象",
-    },
-    {
-      zone: "南门小吃街",
-      name: "张亮麻辣烫",
-      tags: ["重口", "辣", "热汤"],
-      note: "冷天很舒服，麻酱可以多加",
-    },
-    {
-      zone: "南门小吃街",
-      name: "黄焖鸡米饭",
-      tags: ["米饭", "热菜", "快速"],
-      note: "经典兜底，微辣就很下饭",
-    },
-    {
-      zone: "校外商圈",
-      name: "萨莉亚",
-      tags: ["西餐", "聚餐", "实惠"],
-      note: "下课人多一起吃性价比高",
-    },
-  ];
-
-  const insertRestaurant = db.prepare(
-    `INSERT INTO restaurants (id, zone_id, name, tags, note, head_revision_id, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-  );
-  const insertRevision = db.prepare(
-    `INSERT INTO restaurant_revisions
-      (id, restaurant_id, parent_id, reverted_from_id, zone_id, name, tags, note, message, author_id, author_username, created_at)
-     VALUES (?, ?, NULL, NULL, ?, ?, ?, ?, ?, ?, ?, ?)`
-  );
-
-  for (const r of starterRestaurants) {
-    const restaurantId = crypto.randomUUID();
-    const revId = crypto.randomBytes(6).toString("hex");
-    const zoneId = zoneIds[r.zone];
-    const tagsJson = JSON.stringify(r.tags);
-
-    insertRestaurant.run(
-      restaurantId,
-      zoneId,
-      r.name,
-      tagsJson,
-      r.note,
-      revId,
-      now,
-      now
-    );
-    insertRevision.run(
-      revId,
-      restaurantId,
-      zoneId,
-      r.name,
-      tagsJson,
-      r.note,
-      "init: 初始示例餐厅",
-      adminId,
-      "admin",
-      now
-    );
-  }
 }
 
 export function getDb(): DatabaseSync {
@@ -235,6 +186,7 @@ export function getDb(): DatabaseSync {
     const db = new DatabaseSync(dbPath);
     initSchema(db);
     seedIfEmpty(db);
+    ensureDataPack(db);
     globalForDb.__eatDb = db;
   }
   return globalForDb.__eatDb;

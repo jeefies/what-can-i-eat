@@ -1,13 +1,18 @@
 import { getDb, safeParseStringArray } from "./db";
+import type { EngineUnit, MealRecord } from "./decision-engine/types";
 import type {
+  MealBroadcast,
   PublicUserBadge,
   Restaurant,
   RestaurantComment,
   RestaurantDetail,
   RestaurantRevision,
+  RestaurantWindow,
   RoomDetail,
+  RoomDrawState,
   RoomMemberState,
   RoomSummary,
+  UserCheckin,
   Zone,
 } from "./types";
 
@@ -15,7 +20,7 @@ export function listZones(): Zone[] {
   const db = getDb();
   const rows = db
     .prepare(
-      `SELECT z.id, z.name, z.description, z.sort_order, z.created_at,
+      `SELECT z.id, z.name, z.description, z.sort_order, z.default_selected, z.created_at,
               COUNT(r.id) as restaurant_count
        FROM zones z
        LEFT JOIN restaurants r ON r.zone_id = z.id
@@ -27,6 +32,7 @@ export function listZones(): Zone[] {
     name: string;
     description: string;
     sort_order: number;
+    default_selected: number;
     created_at: string;
     restaurant_count: number;
   }>;
@@ -36,16 +42,23 @@ export function listZones(): Zone[] {
     name: r.name,
     description: r.description,
     sortOrder: r.sort_order,
+    defaultSelected: Boolean(r.default_selected),
     createdAt: r.created_at,
     restaurantCount: Number(r.restaurant_count),
   }));
+}
+
+export function getDefaultGroupIds(): string[] {
+  const zones = listZones();
+  const defaults = zones.filter((z) => z.defaultSelected).map((z) => z.id);
+  return defaults.length > 0 ? defaults : zones.map((z) => z.id);
 }
 
 export function listRestaurants(): Restaurant[] {
   const db = getDb();
   const rows = db
     .prepare(
-      `SELECT r.id, r.zone_id, z.name as zone_name, r.name, r.tags, r.note,
+      `SELECT r.id, r.zone_id, z.name as zone_name, r.name, r.kind, r.area, r.tags, r.note,
               r.head_revision_id, r.created_at, r.updated_at,
               (SELECT COUNT(*) FROM comments c WHERE c.restaurant_id = r.id) as comment_count,
               (SELECT COUNT(*) FROM restaurant_revisions rv WHERE rv.restaurant_id = r.id) as revision_count
@@ -58,6 +71,8 @@ export function listRestaurants(): Restaurant[] {
     zone_id: string;
     zone_name: string;
     name: string;
+    kind: string;
+    area: string;
     tags: string;
     note: string;
     head_revision_id: string | null;
@@ -66,6 +81,37 @@ export function listRestaurants(): Restaurant[] {
     comment_count: number;
     revision_count: number;
   }>;
+
+  const winRows = db
+    .prepare(
+      `SELECT id, restaurant_id, name, floor_id, floor_label, tags, note
+       FROM windows
+       ORDER BY sort_order ASC`
+    )
+    .all() as Array<{
+    id: string;
+    restaurant_id: string;
+    name: string;
+    floor_id: string | null;
+    floor_label: string;
+    tags: string;
+    note: string;
+  }>;
+
+  const winMap = new Map<string, RestaurantWindow[]>();
+  for (const w of winRows) {
+    const list = winMap.get(w.restaurant_id) ?? [];
+    list.push({
+      id: w.id,
+      restaurantId: w.restaurant_id,
+      name: w.name,
+      floorId: w.floor_id,
+      floorLabel: w.floor_label,
+      tags: safeParseStringArray(w.tags),
+      note: w.note,
+    });
+    winMap.set(w.restaurant_id, list);
+  }
 
   const prefRows = db
     .prepare(
@@ -133,8 +179,11 @@ export function listRestaurants(): Restaurant[] {
     zoneId: r.zone_id,
     zoneName: r.zone_name,
     name: r.name,
+    kind: r.kind === "canteen" ? "canteen" : "restaurant",
+    area: r.area,
     tags: safeParseStringArray(r.tags),
     note: r.note,
+    windows: winMap.get(r.id) ?? [],
     headRevisionId: r.head_revision_id,
     createdAt: r.created_at,
     updatedAt: r.updated_at,
@@ -263,7 +312,22 @@ export function filterCandidatesByExclusions(
   });
 }
 
+const ROOM_TTL_MS = 30 * 60 * 1000;
+
+/** 将超过 30 分钟无活动的房间自动关闭 */
+export function expireStaleRooms(): void {
+  const db = getDb();
+  const now = Date.now();
+  const cutoff = new Date(now - ROOM_TTL_MS).toISOString();
+  db.prepare(
+    `UPDATE rooms
+     SET status = 'closed', updated_at = ?
+     WHERE status != 'closed' AND updated_at <= ?`
+  ).run(new Date(now).toISOString(), cutoff);
+}
+
 export function listActiveRooms(): RoomSummary[] {
+  expireStaleRooms();
   const db = getDb();
   const rows = db
     .prepare(
@@ -296,13 +360,47 @@ export function listActiveRooms(): RoomSummary[] {
   }));
 }
 
+const EMPTY_DRAW_STATE: RoomDrawState = {
+  drawnIds: [],
+  lockedGroupId: null,
+  exhausted: false,
+  egg: null,
+  relaxLevel: 0,
+  relaxNotes: [],
+  likeCount: 0,
+};
+
+export function parseDrawState(raw: unknown): RoomDrawState {
+  if (typeof raw !== "string" || !raw) return { ...EMPTY_DRAW_STATE };
+  try {
+    const p = JSON.parse(raw) as Partial<RoomDrawState>;
+    return {
+      drawnIds: Array.isArray(p.drawnIds) ? p.drawnIds : [],
+      lockedGroupId: typeof p.lockedGroupId === "string" ? p.lockedGroupId : null,
+      groupCandidateCount:
+        typeof p.groupCandidateCount === "number"
+          ? p.groupCandidateCount
+          : undefined,
+      exhausted: Boolean(p.exhausted),
+      egg: p.egg === "kfc" ? "kfc" : null,
+      relaxLevel: p.relaxLevel === 1 || p.relaxLevel === 2 ? p.relaxLevel : 0,
+      relaxNotes: Array.isArray(p.relaxNotes) ? p.relaxNotes : [],
+      likeCount: typeof p.likeCount === "number" ? p.likeCount : 0,
+    };
+  } catch {
+    return { ...EMPTY_DRAW_STATE };
+  }
+}
+
 export function getRoomDetail(code: string): RoomDetail | null {
+  expireStaleRooms();
   const db = getDb();
   const normalizedCode = code.trim().toUpperCase();
   const room = db
     .prepare(
       `SELECT rm.code, rm.host_user_id, u.username as host_username, rm.status,
               rm.result_restaurant_id, rm.result_reason, rm.draw_count,
+              rm.group_ids, rm.draw_state,
               rm.created_at, rm.updated_at
        FROM rooms rm
        JOIN users u ON u.id = rm.host_user_id
@@ -317,6 +415,8 @@ export function getRoomDetail(code: string): RoomDetail | null {
         result_restaurant_id: string | null;
         result_reason: string | null;
         draw_count: number;
+        group_ids: string;
+        draw_state: string;
         created_at: string;
         updated_at: string;
       }
@@ -327,7 +427,8 @@ export function getRoomDetail(code: string): RoomDetail | null {
   const memberRows = db
     .prepare(
       `SELECT m.user_id, u.username, u.region, m.excluded_zone_ids,
-              m.excluded_restaurant_ids, m.excluded_tags, m.ready, m.joined_at
+              m.excluded_restaurant_ids, m.excluded_tags,
+              m.likes, m.dislikes, m.no_explore, m.ready, m.joined_at
        FROM room_members m
        JOIN users u ON u.id = m.user_id
        WHERE m.room_code = ?
@@ -340,6 +441,9 @@ export function getRoomDetail(code: string): RoomDetail | null {
     excluded_zone_ids: string;
     excluded_restaurant_ids: string;
     excluded_tags: string;
+    likes: string;
+    dislikes: string;
+    no_explore: number;
     ready: number;
     joined_at: string;
   }>;
@@ -380,15 +484,25 @@ export function getRoomDetail(code: string): RoomDetail | null {
       excludedZoneIds,
       excludedRestaurantIds,
       excludedTags,
+      likes: safeParseStringArray(m.likes),
+      dislikes: safeParseStringArray(m.dislikes),
+      noExplore: Boolean(m.no_explore),
       joinedAt: m.joined_at,
     };
   });
+
+  const parsedGroupIds = safeParseStringArray(room.group_ids);
+  const groupIds =
+    parsedGroupIds.length > 0 ? parsedGroupIds : getDefaultGroupIds();
+  const groupSet = new Set(groupIds);
+  const drawState = parseDrawState(room.draw_state);
 
   const mergedExcludedZoneIds = Array.from(mergedZones);
   const mergedExcludedRestaurantIds = Array.from(mergedRestaurants);
   const mergedExcludedTags = Array.from(mergedTags);
 
-  const candidates = filterCandidatesByExclusions(allRestaurants, {
+  const inGroups = allRestaurants.filter((r) => groupSet.has(r.zoneId));
+  const candidates = filterCandidatesByExclusions(inGroups, {
     excludedZoneIds: mergedExcludedZoneIds,
     excludedRestaurantIds: mergedExcludedRestaurantIds,
     excludedTags: mergedExcludedTags,
@@ -404,6 +518,8 @@ export function getRoomDetail(code: string): RoomDetail | null {
     hostUsername: room.host_username,
     status: room.status,
     drawCount: Number(room.draw_count),
+    groupIds,
+    drawState,
     resultRestaurant,
     resultReason: room.result_reason,
     members,
@@ -411,8 +527,142 @@ export function getRoomDetail(code: string): RoomDetail | null {
     mergedExcludedRestaurantIds,
     mergedExcludedTags,
     remainingCount: candidates.length,
-    totalCount: allRestaurants.length,
+    totalCount: inGroups.length,
     createdAt: room.created_at,
     updatedAt: room.updated_at,
   };
+}
+
+export function restaurantsToEngineUnits(restaurants: Restaurant[]): EngineUnit[] {
+  return restaurants.map((r) => ({
+    id: r.id,
+    groupId: r.zoneId,
+    name: r.name,
+    windows:
+      r.kind === "canteen" && r.windows.length > 0
+        ? r.windows.map((w) => ({
+            id: w.id,
+            floorId: w.floorId,
+            tags: w.tags,
+          }))
+        : [{ id: r.id, floorId: null, tags: r.tags }],
+  }));
+}
+
+export function loadParticipantsMeals(
+  userIds: string[]
+): Map<string, Record<string, MealRecord[]>> {
+  const out = new Map<string, Record<string, MealRecord[]>>();
+  for (const id of userIds) out.set(id, {});
+  if (userIds.length === 0) return out;
+
+  const db = getDb();
+  const placeholders = userIds.map(() => "?").join(",");
+  const rows = db
+    .prepare(
+      `SELECT user_id, restaurant_id, window_id, rating,
+              COALESCE(meal_date, date(created_at, '+8 hours')) as meal_date
+       FROM checkins
+       WHERE user_id IN (${placeholders})
+       ORDER BY meal_date DESC, created_at DESC`
+    )
+    .all(...userIds) as Array<{
+    user_id: string;
+    restaurant_id: string;
+    window_id: string | null;
+    rating: number | null;
+    meal_date: string;
+  }>;
+
+  for (const r of rows) {
+    const map = out.get(r.user_id) ?? {};
+    const list = map[r.restaurant_id] ?? [];
+    list.push({
+      windowId: r.window_id,
+      date: r.meal_date,
+      rating: r.rating !== null ? Number(r.rating) : null,
+    });
+    map[r.restaurant_id] = list;
+    out.set(r.user_id, map);
+  }
+  return out;
+}
+
+export function listUserCheckins(userId: string): UserCheckin[] {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT c.id, c.restaurant_id, r.name as restaurant_name, z.name as zone_name,
+              r.kind, c.window_id, w.name as window_name, c.rating,
+              COALESCE(c.meal_date, date(c.created_at, '+8 hours')) as meal_date,
+              c.room_code, c.created_at
+       FROM checkins c
+       JOIN restaurants r ON r.id = c.restaurant_id
+       JOIN zones z ON z.id = r.zone_id
+       LEFT JOIN windows w ON w.id = c.window_id
+       WHERE c.user_id = ?
+       ORDER BY meal_date DESC, c.created_at DESC
+       LIMIT 100`
+    )
+    .all(userId) as Array<{
+    id: string;
+    restaurant_id: string;
+    restaurant_name: string;
+    zone_name: string;
+    kind: string;
+    window_id: string | null;
+    window_name: string | null;
+    rating: number | null;
+    meal_date: string;
+    room_code: string | null;
+    created_at: string;
+  }>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    restaurantId: r.restaurant_id,
+    restaurantName: r.restaurant_name,
+    zoneName: r.zone_name,
+    kind: r.kind === "canteen" ? "canteen" : "restaurant",
+    windowId: r.window_id,
+    windowName: r.window_name,
+    rating: r.rating !== null ? Number(r.rating) : null,
+    mealDate: r.meal_date,
+    roomCode: r.room_code,
+    createdAt: r.created_at,
+  }));
+}
+
+export function listActiveBroadcasts(): MealBroadcast[] {
+  expireStaleRooms();
+  const db = getDb();
+  const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+  const rows = db
+    .prepare(
+      `SELECT b.id, b.room_code, b.user_id, b.username, b.user_region, b.message, b.created_at
+       FROM broadcasts b
+       JOIN rooms rm ON rm.code = b.room_code
+       WHERE rm.status != 'closed' AND b.created_at >= ?
+       ORDER BY b.created_at DESC
+       LIMIT 5`
+    )
+    .all(since) as Array<{
+    id: string;
+    room_code: string;
+    user_id: string;
+    username: string;
+    user_region: string;
+    message: string;
+    created_at: string;
+  }>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    roomCode: r.room_code,
+    userId: r.user_id,
+    username: r.username,
+    userRegion: r.user_region,
+    message: r.message,
+    createdAt: r.created_at,
+  }));
 }

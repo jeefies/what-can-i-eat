@@ -1,0 +1,1308 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-nanxiangyinxiangcheng",
+    "name": "南翔印象城MEGA",
+    "aliases": [
+      "南翔印象城"
+    ],
+    "type": "mall",
+    "scopeTag": "地铁",
+    "description": "上海地铁 11 号线陈翔公路站直达的超大型购物中心（陈翔公路 2299 号），汇聚众多连锁餐饮与特色菜系。",
+    "coordinates": {
+      "lat": 31.30666,
+      "lng": 121.30149
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "nanxiang-b0jktud30j",
+      "name": "OTF加州餐厅(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 100,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号3层03-02号；高德参考人均约 100 元。"
+    },
+    {
+      "id": "nanxiang-b0l2cshqk0",
+      "name": "Popeyes炸鸡·汉堡·奶昔(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 36,
+      "hours": "10:00-23:00",
+      "note": "地址：南翔印象城MEGA1层外街1l10b；高德参考人均约 36 元。"
+    },
+    {
+      "id": "nanxiang-b0lumuco58",
+      "name": "SUNMOON山亩农场(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "轻食沙拉",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 92,
+      "hours": "10:00-20:30",
+      "note": "地址：陈翔公路2299号南翔印象城MEGA-01层39b；高德参考人均约 92 元。"
+    },
+    {
+      "id": "nanxiang-b0jktrbleq",
+      "name": "bluefrog蓝蛙(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 155,
+      "hours": "10:00-19:30",
+      "note": "地址：陈翔路印象城MEGA L1层01-09商铺；高德参考人均约 155 元。"
+    },
+    {
+      "id": "nanxiang-b0k3gc8v37",
+      "name": "daybyday创意韩料",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 106,
+      "hours": "10:00-21:30",
+      "note": "地址：南翔印象城5层(陈翔公路地铁站3号口步行230米)；高德参考人均约 106 元。"
+    },
+    {
+      "id": "nanxiang-b0ir07reee",
+      "name": "上扬府·淮扬小品(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "江浙菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 112,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层L5-09；高德参考人均约 112 元。"
+    },
+    {
+      "id": "nanxiang-b0g1r4y2ie",
+      "name": "争鲜回转寿司(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 66,
+      "hours": "11:00-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城B1-11号；高德参考人均约 66 元。"
+    },
+    {
+      "id": "nanxiang-b0m6yct5fr",
+      "name": "云彩坡·云南古法油焖鸡(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "云南菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "11:00-15:00 16:30-21:00",
+      "note": "地址：陈翔公路2299号南翔印象城MEGAL5-44；高德参考人均约 98 元。"
+    },
+    {
+      "id": "nanxiang-b0luouf327",
+      "name": "井岗驿站·山野江西菜(上海首店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 58,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层；高德参考人均约 58 元。"
+    },
+    {
+      "id": "nanxiang-b0g2m1zk0g",
+      "name": "佬肥猫(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 74,
+      "hours": "10:00-21:00",
+      "note": "地址：陈翔公路2299号南翔印象城L4层L4-36；高德参考人均约 74 元。"
+    },
+    {
+      "id": "nanxiang-b0g1rp0g1j",
+      "name": "剪花娘子(上海南翔印象城餐厅)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 32,
+      "hours": "10:00-21:30",
+      "note": "地址：陈翔公路2299号印象城B1-05b号商铺；高德参考人均约 32 元。"
+    },
+    {
+      "id": "nanxiang-b0kd370v1h",
+      "name": "北丐先生·野馄饨烧烤(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "馄饨",
+        "聚餐",
+        "夜宵",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 82,
+      "hours": "11:00-02:00",
+      "note": "地址：南翔印象城B1-26b(小满手工粉后下沉广场)；高德参考人均约 82 元。"
+    },
+    {
+      "id": "nanxiang-b0h2z5b5qc",
+      "name": "南京大牌档(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "11:00-14:00 16:30-21:00",
+      "note": "地址：陈翔路2299号南翔印象城6层06-13店铺(全明星滑冰俱乐部旁)；高德参考人均约 70 元。"
+    },
+    {
+      "id": "nanxiang-b0lgvsspev",
+      "name": "南里山房(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 129,
+      "hours": "10:30-21:00",
+      "note": "地址：南翔镇陈翔公路2299号南翔印象城MEGA L5层L5-25；高德参考人均约 129 元。"
+    },
+    {
+      "id": "nanxiang-b0lg97x4wv",
+      "name": "厚贞日式烤肉(嘉定南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 119,
+      "hours": "11:00-22:00",
+      "note": "地址：陈翔公路2299号南翔印象城MEGAL4-31-32；高德参考人均约 119 元。"
+    },
+    {
+      "id": "nanxiang-b0g2u15x2d",
+      "name": "厚贞牛舌烧肉(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 142,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层；高德参考人均约 142 元。"
+    },
+    {
+      "id": "nanxiang-b0mayc2dg9",
+      "name": "同合居·非遗东北菜(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 82,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路2299号5层05-08；高德参考人均约 82 元。"
+    },
+    {
+      "id": "nanxiang-b0m67mvafg",
+      "name": "咏发顺德海鲜大排档(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "海鲜",
+        "粤菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 96,
+      "hours": null,
+      "note": "地址：陈翔公路2299号南翔印象城L楼L6层；高德参考人均约 96 元。"
+    },
+    {
+      "id": "nanxiang-b0g1js80hc",
+      "name": "哥哥の深夜食堂(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 112,
+      "hours": "17:00-01:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城B1-26a；高德参考人均约 112 元。"
+    },
+    {
+      "id": "nanxiang-b0k3m7ltia",
+      "name": "喜家德虾仁水饺(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "饺子",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 33,
+      "hours": "09:30-21:30",
+      "note": "地址：陈翔公路2299号南翔印象城B1-16a喜家德水饺；高德参考人均约 33 元。"
+    },
+    {
+      "id": "nanxiang-b0jktr7yat",
+      "name": "嘻游记·中国烤肉(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 108,
+      "hours": "10:30-21:30",
+      "note": "地址：陈翔路2299号南翔印象城六楼；高德参考人均约 108 元。"
+    },
+    {
+      "id": "nanxiang-b0mdvsmtp6",
+      "name": "四道菜福建菜馆(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "福建菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 113,
+      "hours": "10:00-14:00 16:30-21:00",
+      "note": "地址：南翔镇陈翔公路2299号L4层04-27-28号；高德参考人均约 113 元。"
+    },
+    {
+      "id": "nanxiang-b0g11ab4lb",
+      "name": "塔哈尔(南翔印象城MEGA)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 106,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路2299号5层05-11；高德参考人均约 106 元。"
+    },
+    {
+      "id": "nanxiang-b0l14r21h5",
+      "name": "大米先生(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 34,
+      "hours": "10:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层；高德参考人均约 34 元。"
+    },
+    {
+      "id": "nanxiang-b0i10h0uk6",
+      "name": "如一鸡鲍鱼煲仔饭(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "煲仔饭",
+        "粤菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 123,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层L5-25；高德参考人均约 123 元。"
+    },
+    {
+      "id": "nanxiang-b0krvzcka0",
+      "name": "安又胖韩国烤肉(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "韩餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 103,
+      "hours": "10:30-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL4层L4-13；高德参考人均约 103 元。"
+    },
+    {
+      "id": "nanxiang-b0g3ux4k6y",
+      "name": "家府·潮汕渔集(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "海鲜",
+        "潮汕",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 82,
+      "hours": "10:30-14:00 16:30-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城5F39-40；高德参考人均约 82 元。"
+    },
+    {
+      "id": "nanxiang-b0lksmhn4c",
+      "name": "寿司郎(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 122,
+      "hours": null,
+      "note": "地址：南翔印象城6F；高德参考人均约 122 元。"
+    },
+    {
+      "id": "nanxiang-b0m6u9rluh",
+      "name": "寿司青禾(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 107,
+      "hours": "11:00-13:30 17:00-21:30",
+      "note": "地址：陈翔公路2299号1层01-10a；高德参考人均约 107 元。"
+    },
+    {
+      "id": "nanxiang-b0g1lz7yuu",
+      "name": "小杨生煎(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "江浙菜",
+        "不辣"
+      ],
+      "avgPrice": 32,
+      "hours": "08:00-21:00",
+      "note": "地址：上海城区陈翔公路2299号上海南翔印象城B1层04b号商铺；高德参考人均约 32 元。"
+    },
+    {
+      "id": "nanxiang-b0g2u15x2g",
+      "name": "小满手工粉(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "湘菜",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 35,
+      "hours": "10:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-24(北1门进入直行20m,扶梯下到B1可见)；高德参考人均约 35 元。"
+    },
+    {
+      "id": "nanxiang-b0g1sz7wps",
+      "name": "巡湘记·乡野湖南菜(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "10:30-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层L5-27；高德参考人均约 70 元。"
+    },
+    {
+      "id": "nanxiang-b0hu2ns3ga",
+      "name": "左庭右院鲜牛肉火锅(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 133,
+      "hours": "10:00-24:00",
+      "note": "地址：陈翔公路2299号南翔印象城4楼；高德参考人均约 133 元。"
+    },
+    {
+      "id": "nanxiang-b0j1smrcgj",
+      "name": "巴奴毛肚火锅(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "不辣",
+        "聚餐",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 165,
+      "hours": "24小时营业",
+      "note": "地址：上海南翔印象城商场3楼3-40(夜宵从1号门德园路B1乘坐1号客梯直达)；高德参考人均约 165 元。"
+    },
+    {
+      "id": "nanxiang-b0i0uk4lm7",
+      "name": "张亮麻辣烫(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "称重自选",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-21:00",
+      "note": "地址：陈翔公路辅路与德园路交叉口东北60米；高德参考人均约 30 元。"
+    },
+    {
+      "id": "nanxiang-b0jblas72i",
+      "name": "恭喜上堓砂锅焗·海鲜大排档(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "海鲜",
+        "砂锅煲",
+        "粤菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层；高德参考人均约 98 元。"
+    },
+    {
+      "id": "nanxiang-b0jr0hucdv",
+      "name": "成都你六姐·牛肉冒菜(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "冒菜",
+        "麻辣香锅",
+        "川渝",
+        "牛羊肉",
+        "辣"
+      ],
+      "avgPrice": 46,
+      "hours": "09:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-05a；高德参考人均约 46 元。"
+    },
+    {
+      "id": "nanxiang-b0k0g5z9h5",
+      "name": "探鱼·鲜青椒爽麻烤鱼(上海南翔印象城mega店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 85,
+      "hours": "10:00-21:30",
+      "note": "地址：南翔镇陈翔公路2299号4楼0402；高德参考人均约 85 元。"
+    },
+    {
+      "id": "nanxiang-b0g175vmta",
+      "name": "新太二·鲜料川菜(上海南翔印象城分店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 80,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路南翔印象城MEGA 5楼(星聚会ktv旁)；高德参考人均约 80 元。"
+    },
+    {
+      "id": "nanxiang-b0g2a62eg2",
+      "name": "新时泰(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "东南亚",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 131,
+      "hours": "10:30-14:00 16:30-21:00",
+      "note": "地址：陈翔公路2299号印象城6层06-01b；高德参考人均约 131 元。"
+    },
+    {
+      "id": "nanxiang-b0lakxlc3x",
+      "name": "星星塘(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 167,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGA；高德参考人均约 167 元。"
+    },
+    {
+      "id": "nanxiang-b0k3gc7yog",
+      "name": "春风松月楼(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "面条",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 29,
+      "hours": "10:30-20:30",
+      "note": "地址：南翔镇陈翔公路2299号南翔印象城B1-19A；高德参考人均约 29 元。"
+    },
+    {
+      "id": "nanxiang-b0k025zf0n",
+      "name": "桂满陇(南翔印象城)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 82,
+      "hours": "10:30-14:30 16:00-21:00",
+      "note": "地址：南翔印象城5层37-38号；高德参考人均约 82 元。"
+    },
+    {
+      "id": "nanxiang-b0g2u14fww",
+      "name": "沼津港精致料理·寿喜烧·烧鸟(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 120,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层05-49,50室；高德参考人均约 120 元。"
+    },
+    {
+      "id": "nanxiang-b0ldmrexbb",
+      "name": "海底捞火锅(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 120,
+      "hours": "10:00-07:00",
+      "note": "地址：南翔镇陈翔公路2299号南翔印象城第L6层第06-02a；高德参考人均约 120 元。"
+    },
+    {
+      "id": "nanxiang-b0gkrdank4",
+      "name": "炙柒Sekinana·精致日料(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 129,
+      "hours": "11:00-14:00 17:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGA6楼；高德参考人均约 129 元。"
+    },
+    {
+      "id": "nanxiang-b0g3dl5cx4",
+      "name": "点都德(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "粤菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 86,
+      "hours": "10:00-21:30",
+      "note": "地址：陈翔公路2299号南翔印象城5层；高德参考人均约 86 元。"
+    },
+    {
+      "id": "nanxiang-b0krj50f0u",
+      "name": "烟火长安·无限烤串(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "西北菜",
+        "牛羊肉",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 159,
+      "hours": "11:00-14:30 16:30-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL6层L6-03b、L6-03c；高德参考人均约 159 元。"
+    },
+    {
+      "id": "nanxiang-b0g1fzl5tw",
+      "name": "牛New寿喜烧(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 175,
+      "hours": "11:00-14:30 16:30-22:00",
+      "note": "地址：陈翔公路2299号南翔印象城6楼06-06、07(电影院旁边)；高德参考人均约 175 元。"
+    },
+    {
+      "id": "nanxiang-b0l29hr3qh",
+      "name": "玺炖·中国铁锅炖 (南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "炖菜",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 95,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号南翔印象城6楼L6-04；高德参考人均约 95 元。"
+    },
+    {
+      "id": "nanxiang-b0jutcd519",
+      "name": "甬季·宁波渔家菜(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "海鲜",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 136,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL6层L6-14；高德参考人均约 136 元。"
+    },
+    {
+      "id": "nanxiang-b0l3f173td",
+      "name": "町田商店·浓厚家系拉面(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 46,
+      "hours": "11:00-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-04c；高德参考人均约 46 元。"
+    },
+    {
+      "id": "nanxiang-b0mufch77d",
+      "name": "福和面馆·上海现炒浇头面(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "江浙菜",
+        "不辣"
+      ],
+      "avgPrice": 43,
+      "hours": "10:00-22:00",
+      "note": "地址：南翔镇陈翔公路2299号上海南翔印象城B1-01号(避风塘旁边)；高德参考人均约 43 元。"
+    },
+    {
+      "id": "nanxiang-b0g1tbujid",
+      "name": "立方铁铁板烧(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "铁板饭",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 96,
+      "hours": "11:00-15:00 16:30-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL6层L6-10；高德参考人均约 96 元。"
+    },
+    {
+      "id": "nanxiang-b0g1uynjfp",
+      "name": "绿茶餐厅(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-20:00",
+      "note": "地址：陈翔公路2299号4层04-29；高德参考人均约 60 元。"
+    },
+    {
+      "id": "nanxiang-b0la5ltp7u",
+      "name": "老碗会(上海嘉定南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 41,
+      "hours": "10:00-21:30",
+      "note": "地址：南翔镇陈翔公路2299号南翔印象城MEGA第B1层10号；高德参考人均约 41 元。"
+    },
+    {
+      "id": "nanxiang-b0ffli2lv2",
+      "name": "肯德基(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣"
+      ],
+      "avgPrice": 26,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号嘉定印象城三层03-62b商铺；高德参考人均约 26 元。"
+    },
+    {
+      "id": "nanxiang-b0i025jgnr",
+      "name": "胡子大厨·湖南小炒(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 57,
+      "hours": "10:00-21:30",
+      "note": "地址：陈翔公路2299号地下一层B1-21室；高德参考人均约 57 元。"
+    },
+    {
+      "id": "nanxiang-b0k3gc8nvw",
+      "name": "芸山季·云南山珍菌火锅(南翔印象城MEGA)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "云南菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 105,
+      "hours": "11:00-22:00",
+      "note": "地址：陈翔公路2299号南翔印象城mega4楼；高德参考人均约 105 元。"
+    },
+    {
+      "id": "nanxiang-b0k03y5t5d",
+      "name": "苏小柳点心(南翔印象城分院)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-21:30",
+      "note": "地址：南翔印象城5层05-41,05-42号；高德参考人均约 60 元。"
+    },
+    {
+      "id": "nanxiang-b0mgbruibk",
+      "name": "费大厨辣椒炒肉(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 85,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路南翔印象城4楼；高德参考人均约 85 元。"
+    },
+    {
+      "id": "nanxiang-b0g1s66dym",
+      "name": "酒吞(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 329,
+      "hours": "11:00-14:00 17:00-21:00",
+      "note": "地址：南翔镇陈翔路2299号南翔印象城5楼12B；高德参考人均约 329 元。"
+    },
+    {
+      "id": "nanxiang-b0g2u74r3o",
+      "name": "重庆高老九火锅(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 108,
+      "hours": "11:00-22:00",
+      "note": "地址：南翔镇陈翔路2299号南翔印象城4楼L4-30；高德参考人均约 108 元。"
+    },
+    {
+      "id": "nanxiang-b0lr4cpv15",
+      "name": "阿元来了(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "台湾菜",
+        "不辣"
+      ],
+      "avgPrice": 40,
+      "hours": "10:00-22:00",
+      "note": "地址：陈翔公路2299号第5层05-51号；高德参考人均约 40 元。"
+    },
+    {
+      "id": "nanxiang-b0kk06v98k",
+      "name": "阿金大白·上海菜馆(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 79,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层；高德参考人均约 79 元。"
+    },
+    {
+      "id": "nanxiang-b0g1bn9fx2",
+      "name": "食其家·牛丼咖喱(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "日料",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 27,
+      "hours": "10:00-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-12a(北2门进入向左前方走10m,扶梯下到B1可见)；高德参考人均约 27 元。"
+    },
+    {
+      "id": "nanxiang-b0k3cdfnkl",
+      "name": "马记永·兰州牛肉面(上海南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 39,
+      "hours": "10:30-21:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-07a；高德参考人均约 39 元。"
+    },
+    {
+      "id": "nanxiang-b0lkjk0quy",
+      "name": "鮨士道寿司(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 53,
+      "hours": "10:00-22:00",
+      "note": "地址：南翔镇陈翔公路2299号地下一层B1-K7号商铺；高德参考人均约 53 元。"
+    },
+    {
+      "id": "nanxiang-b0l2csgnue",
+      "name": "鱼酷活鱼烤鱼(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 98,
+      "hours": "11:00-21:00",
+      "note": "地址：南翔镇陈翔公路2299号3层03-15号；高德参考人均约 98 元。"
+    },
+    {
+      "id": "nanxiang-b0g1sk6lky",
+      "name": "麦当劳(嘉定南翔印象城)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 25,
+      "hours": "07:00-22:00",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAB1层B1-07c(北2门进入向左前方走10m,扶梯下到B1可见)；高德参考人均约 25 元。"
+    },
+    {
+      "id": "nanxiang-b0k3t5vke4",
+      "name": "麦麦山云南菜(上海南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "云南菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 80,
+      "hours": "11:00-21:00",
+      "note": "地址：陈翔公路2299号B1-09a；高德参考人均约 80 元。"
+    },
+    {
+      "id": "nanxiang-b0ikoz06pm",
+      "name": "麻六记(南翔印象城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 80,
+      "hours": "10:30-21:30",
+      "note": "地址：陈翔公路2299号上海南翔印象城MEGAL5层-01；高德参考人均约 80 元。"
+    },
+    {
+      "id": "nanxiang-b0g2aodkst",
+      "name": "黑牛の店(南翔印象城MEGA店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-nanxiangyinxiangcheng",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 125,
+      "hours": "10:00-21:30",
+      "note": "地址：陈翔公路2299号南翔印象城MEGAL5-15&16；高德参考人均约 125 元。"
+    }
+  ]
+}

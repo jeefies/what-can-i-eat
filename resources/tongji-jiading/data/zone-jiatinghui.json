@@ -1,0 +1,730 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-jiatinghui",
+    "name": "嘉亭荟城市生活广场",
+    "aliases": [
+      "嘉亭荟"
+    ],
+    "type": "mall",
+    "scopeTag": "地铁",
+    "description": "上海地铁 11 号线安亭站直达的大型购物中心（墨玉南路 1055-1077 号，含 1 期、2 期与北区），餐厅品类齐全。",
+    "coordinates": {
+      "lat": 31.28959,
+      "lng": 121.15743
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "jiatinghui-b0kud9efix",
+      "name": "Wagas沃歌斯(上海嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "轻食沙拉",
+        "意面",
+        "西餐",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 80,
+      "hours": "10:00-21:00",
+      "note": "地址：安亭镇墨玉南路909号嘉亭荟城市生活广场二期L1122/1123-2/1124；高德参考人均约 80 元。"
+    },
+    {
+      "id": "jiatinghui-b0l62ulgp9",
+      "name": "东北灶(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "炖菜",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 100,
+      "hours": "10:00-22:30",
+      "note": "地址：安亭镇墨玉南路1077号401-7室；高德参考人均约 100 元。"
+    },
+    {
+      "id": "jiatinghui-b0muns1yp6",
+      "name": "乡村基新鲜食材现炒餐厅(嘉定嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "现炒小炒",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 26,
+      "hours": "09:00-21:00",
+      "note": "地址：墨玉南路1055-1077号嘉亭荟城市生活广场西区F1层；高德参考人均约 26 元。"
+    },
+    {
+      "id": "jiatinghui-b0kuh7bxid",
+      "name": "佬肥猫(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 88,
+      "hours": "10:00-21:00",
+      "note": "地址：墨玉南路989号1404、1405室-嘉亭荟2期4楼；高德参考人均约 88 元。"
+    },
+    {
+      "id": "jiatinghui-b0kdpx6f3d",
+      "name": "分水关潮汕鲜牛肉火锅(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 93,
+      "hours": "09:30-22:00",
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场2期F4层；高德参考人均约 93 元。"
+    },
+    {
+      "id": "jiatinghui-b0j3zurs7d",
+      "name": "名将寿喜烧(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 132,
+      "hours": "10:00-21:30",
+      "note": "地址：墨玉南路1055号嘉亭荟城市生活广场西区F4层；高德参考人均约 132 元。"
+    },
+    {
+      "id": "jiatinghui-b0ffhnv758",
+      "name": "和府捞面(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": 38,
+      "hours": "10:00-22:00",
+      "note": "地址：安亭镇墨玉南路1055嘉亭荟一楼(安亭地铁站3号口旁)；高德参考人均约 38 元。"
+    },
+    {
+      "id": "jiatinghui-b0krtaxnud",
+      "name": "喜多藏·精致便当(墨玉南路店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：嘉亭荟城市生活广场2期(安亭地铁站2号口步行420米)。"
+    },
+    {
+      "id": "jiatinghui-b0ku67wq81",
+      "name": "嘻小北·兰州清汤牛肉面(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 37,
+      "hours": "10:00-21:00",
+      "note": "地址：嘉亭荟城市生活广场南里F1层(安亭地铁站3号口步行450米)；高德参考人均约 37 元。"
+    },
+    {
+      "id": "jiatinghui-b0mbk4pq3a",
+      "name": "多摩哥哥の深夜烧鸟食堂",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 55,
+      "hours": "11:30-01:00",
+      "note": "地址：嘉亭荟城市生活广场二期-南里北门旁(安亭地铁站2号口旁)；高德参考人均约 55 元。"
+    },
+    {
+      "id": "jiatinghui-b0kgvpifof",
+      "name": "大米先生",
+      "aliases": [
+        "嘉亭荟大米先生"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "09:30-21:30",
+      "note": "地址：安亭镇墨玉南路909号嘉亭荟城市生活广场二期南里1楼；高德参考人均约 60 元。"
+    },
+    {
+      "id": "jiatinghui-b0h37xf917",
+      "name": "小菜园新徽菜(上海嘉定嘉亭荟广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "安徽菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 55,
+      "hours": "10:00-22:00",
+      "note": "地址：嘉亭荟中里4楼；高德参考人均约 55 元。"
+    },
+    {
+      "id": "jiatinghui-b0kdzhqpi3",
+      "name": "巡湘记·乡野湖南菜(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "10:00-21:30",
+      "note": "地址：墨玉南路909号嘉亭荟二期中里4楼巡湘记；高德参考人均约 70 元。"
+    },
+    {
+      "id": "jiatinghui-b0k3m7mm05",
+      "name": "左庭右院鲜牛肉火锅(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 133,
+      "hours": "10:00-24:00",
+      "note": "地址：商场南路1055号靠近安亭(地铁站)；高德参考人均约 133 元。"
+    },
+    {
+      "id": "jiatinghui-b0haao5a3i",
+      "name": "张亮麻辣烫(安亭地铁站店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "称重自选",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-21:00",
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场东区F1层；高德参考人均约 30 元。"
+    },
+    {
+      "id": "jiatinghui-b0ldlct6z3",
+      "name": "张寨村(上海嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": 21,
+      "hours": "10:00-22:00",
+      "note": "地址：安亭镇墨玉南路1055号嘉亭荟城市生活广场1层；高德参考人均约 21 元。"
+    },
+    {
+      "id": "jiatinghui-b0ffhefh4p",
+      "name": "必胜客(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 31,
+      "hours": "10:00-22:00",
+      "note": "地址：墨玉南路1055号嘉亭荟城市生活广场2层2-220室；高德参考人均约 31 元。"
+    },
+    {
+      "id": "jiatinghui-b0l1xls4rk",
+      "name": "成都你六姐·牛肉冒菜(上海嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "冒菜",
+        "麻辣香锅",
+        "川渝",
+        "牛羊肉",
+        "辣"
+      ],
+      "avgPrice": 48,
+      "hours": "11:00-16:00 17:00-21:30",
+      "note": "地址：嘉亭荟南里1楼墨玉南路909号2120室；高德参考人均约 48 元。"
+    },
+    {
+      "id": "jiatinghui-b0hklds661",
+      "name": "新启韩汤饭(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "韩餐",
+        "不辣"
+      ],
+      "avgPrice": 35,
+      "hours": "10:30-22:00",
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场西区F1层；高德参考人均约 35 元。"
+    },
+    {
+      "id": "jiatinghui-b0ffkxba6c",
+      "name": "新石器烤肉(嘉亭荟城市生活广场西区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "韩餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 73,
+      "hours": "10:00-14:00 16:00-22:00",
+      "note": "地址：安亭镇墨玉南路1055号嘉亭荟城市生活广场西区3层306室；高德参考人均约 73 元。"
+    },
+    {
+      "id": "jiatinghui-b0l2sp5lek",
+      "name": "柒月小海鲜鸡煲",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "海鲜",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 91,
+      "hours": "11:00-14:00 16:30-21:00",
+      "note": "地址：墨玉南路909号嘉亭荟南里一楼柒月小海鲜鸡煲(米村拌饭旁边)；高德参考人均约 91 元。"
+    },
+    {
+      "id": "jiatinghui-b0l3n7duzf",
+      "name": "桂满陇(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 74,
+      "hours": "10:30-14:00 16:00-21:00",
+      "note": "地址：上海城区墨玉南路1077号嘉亭荟城市生活广场2层；高德参考人均约 74 元。"
+    },
+    {
+      "id": "jiatinghui-b0kkfmpb76",
+      "name": "森町屋(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：嘉亭荟城市生活广场1期(安亭地铁站3号口步行250米)。"
+    },
+    {
+      "id": "jiatinghui-b0k2lrilsc",
+      "name": "比萨玛尚诺(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 85,
+      "hours": "10:00-21:30",
+      "note": "地址：安亭镇墨玉南路989号嘉亭荟二期中里1楼1125-1126室；高德参考人均约 85 元。"
+    },
+    {
+      "id": "jiatinghui-b0k0bdj4t8",
+      "name": "永和大王(安亭地铁站2店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "面条",
+        "粥汤",
+        "不辣"
+      ],
+      "avgPrice": 20,
+      "hours": "06:30-21:30",
+      "note": "地址：嘉亭荟城市生活广场西区出入口通往地铁旁；高德参考人均约 20 元。"
+    },
+    {
+      "id": "jiatinghui-b0lg716jp9",
+      "name": "汤伯府-现熬猪肚鸡火锅(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "粤菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 101,
+      "hours": "10:00-22:00",
+      "note": "地址：安亭镇墨玉路989号1418.1419.1420室；高德参考人均约 101 元。"
+    },
+    {
+      "id": "jiatinghui-b0ffh3m8hf",
+      "name": "泰煌鸡(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 42,
+      "hours": "10:00-20:30",
+      "note": "地址：安亭镇墨玉南路1055号嘉亭荟城市广场4楼；高德参考人均约 42 元。"
+    },
+    {
+      "id": "jiatinghui-b0l2p1rvv7",
+      "name": "泰聚荟(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "东南亚",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 86,
+      "hours": "10:30-15:00 16:30-21:30",
+      "note": "地址：墨玉南路989号嘉亭荟2期中里4楼；高德参考人均约 86 元。"
+    },
+    {
+      "id": "jiatinghui-b0k1299m3j",
+      "name": "湘-小皮爷湖南常德钵子菜(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 65,
+      "hours": null,
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场F4层；高德参考人均约 65 元。"
+    },
+    {
+      "id": "jiatinghui-b0m16sn303",
+      "name": "滨寿司(嘉亭荟城市生活广场一期店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 73,
+      "hours": "10:00-22:00",
+      "note": "地址：嘉亭荟城市生活广场1期(安亭地铁站2号口步行230米)；高德参考人均约 73 元。"
+    },
+    {
+      "id": "jiatinghui-b0lg29kuuf",
+      "name": "盼野自助小火锅(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "自助餐",
+        "不辣"
+      ],
+      "avgPrice": 62,
+      "hours": "11:00-21:30",
+      "note": "地址：嘉亭荟城市生活广场1期(安亭地铁站2号口旁)；高德参考人均约 62 元。"
+    },
+    {
+      "id": "jiatinghui-b0md4xkbtz",
+      "name": "老盛兴·上海小笼汤包馆(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "面条",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 28,
+      "hours": "06:30-22:00",
+      "note": "地址：嘉亭荟城市生活广场一期北门东南170米；高德参考人均约 28 元。"
+    },
+    {
+      "id": "jiatinghui-b0m6tr6jsy",
+      "name": "老碗会·陕西手工面(上海嘉定嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 37,
+      "hours": "10:00-22:00",
+      "note": "地址：安亭镇墨玉南路909号2110室；高德参考人均约 37 元。"
+    },
+    {
+      "id": "jiatinghui-b0fff6xih0",
+      "name": "肯德基(安亭新镇店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 26,
+      "hours": "06:00-23:00",
+      "note": "地址：安亭镇墨玉南路1055号嘉亭荟生活广场110室；高德参考人均约 26 元。"
+    },
+    {
+      "id": "jiatinghui-b0kd0axgtq",
+      "name": "胡子大厨·湖南小炒(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 55,
+      "hours": "10:00-20:30",
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场F1层；高德参考人均约 55 元。"
+    },
+    {
+      "id": "jiatinghui-b0fff9u6wm",
+      "name": "萨莉亚意式餐厅(嘉亭荟城市生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 49,
+      "hours": "10:00-22:00",
+      "note": "地址：墨玉南路1055-1077号嘉亭荟城市生活广场西区F4层；高德参考人均约 49 元。"
+    },
+    {
+      "id": "jiatinghui-b0g37492jz",
+      "name": "谷田稻香(上海安亭嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-21:00",
+      "note": "地址：安亭镇墨玉南路1077号嘉亭荟城市生活广场401-1室；高德参考人均约 30 元。"
+    },
+    {
+      "id": "jiatinghui-b0fff6xf11",
+      "name": "避风塘(安亭店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "面条",
+        "粤菜",
+        "港式",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 63,
+      "hours": "10:00-21:30",
+      "note": "地址：墨玉南路1055弄嘉亭荟城市生活广场一层；高德参考人均约 63 元。"
+    },
+    {
+      "id": "jiatinghui-b0h1ulzjzk",
+      "name": "韩宫宴炭火烤肉(嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "韩餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 150,
+      "hours": "10:00-22:30",
+      "note": "地址：嘉定区墨玉南路1413号嘉亭荟城市生活广场中里4楼；高德参考人均约 150 元。"
+    },
+    {
+      "id": "jiatinghui-b0kdlheeod",
+      "name": "鱼酷活鱼烤鱼(安亭嘉亭荟店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiatinghui",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 91,
+      "hours": "09:00-21:30",
+      "note": "地址：墨玉南路1055嘉亭荟城市生活广场2期F4层；高德参考人均约 91 元。"
+    }
+  ]
+}

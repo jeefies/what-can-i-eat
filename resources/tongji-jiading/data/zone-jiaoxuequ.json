@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-jiaoxuequ",
+    "name": "教学区",
+    "aliases": [],
+    "type": "area",
+    "scopeTag": "校内",
+    "description": "校内教学楼片区。",
+    "coordinates": {
+      "lat": 31.28813,
+      "lng": 121.20899
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "jiaoxuequ-kfc",
+      "name": "肯德基(同济大学教学区店)",
+      "aliases": [
+        "KFC",
+        "安楼肯德基",
+        "K苑"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-jiaoxuequ",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣"
+      ],
+      "avgPrice": 31,
+      "hours": "10:00-21:00",
+      "note": "位于教学区安楼一楼，高德参考人均约 31 元。"
+    }
+  ]
+}

@@ -164,7 +164,7 @@ export function GitVersionTree({
       >
         <span className="flex items-center gap-1.5 font-medium">
           <GitBranch className="w-4 h-4" />
-          共 {revisions.length} 个版本节点 · 点击任意节点查看 Diff 或一键回滚
+          {revisions.length} 个版本
         </span>
       </div>
 
@@ -408,7 +408,7 @@ export function GitVersionTree({
                 className="m3-btn-tonal px-4 py-2.5 text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                {reverting ? "正在恢复版本..." : "从此版本分叉并恢复为当前 HEAD"}
+                {reverting ? "恢复中..." : "恢复到此版本"}
               </button>
             </div>
           )}

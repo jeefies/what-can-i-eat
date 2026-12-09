@@ -1,4 +1,5 @@
 import { EventEmitter } from "node:events";
+import type { MealBroadcast } from "./types";
 
 const globalForEvents = globalThis as unknown as {
   __eatRoomEmitter?: EventEmitter;
@@ -26,5 +27,19 @@ export function subscribeRoomUpdate(
   emitter.on(channel, listener);
   return () => {
     emitter.off(channel, listener);
+  };
+}
+
+export function emitBroadcast(broadcast: MealBroadcast) {
+  getEmitter().emit("broadcast:new", broadcast);
+}
+
+export function subscribeBroadcast(
+  listener: (broadcast: MealBroadcast) => void
+): () => void {
+  const emitter = getEmitter();
+  emitter.on("broadcast:new", listener);
+  return () => {
+    emitter.off("broadcast:new", listener);
   };
 }

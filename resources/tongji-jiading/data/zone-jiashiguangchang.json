@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-jiashiguangchang",
+    "name": "嘉实生活广场",
+    "aliases": [
+      "嘉实广场"
+    ],
+    "type": "mall",
+    "scopeTag": "骑车",
+    "description": "位于嘉松北路 6130 弄的商业生活广场（含东区、北区、西区及周边底商），汇集快餐、地方菜、火锅、烧烤与西餐。",
+    "coordinates": {
+      "lat": 31.28987,
+      "lng": 121.21762
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "jiashi-b0h2rd4dxy",
+      "name": "TACO STAR塔可星(嘉定同济店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 25,
+      "hours": "09:30-02:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 25 元。"
+    },
+    {
+      "id": "jiashi-b0ffhpmohv",
+      "name": "东北人家(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "炖菜",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 69,
+      "hours": "10:00-22:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场北区2F层；高德参考人均约 69 元。"
+    },
+    {
+      "id": "jiashi-b0ka4ua5hp",
+      "name": "今牛潮汕牛肉店(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "潮汕",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 62,
+      "hours": "09:00-21:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 62 元。"
+    },
+    {
+      "id": "jiashi-b0i2yzmpre",
+      "name": "全牛道乐山跷脚牛肉(上海嘉定店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "牛肉汤",
+        "川渝",
+        "牛羊肉",
+        "清淡",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 35,
+      "hours": "10:00-24:00",
+      "note": "地址：上城名都南区北1门西50米；高德参考人均约 35 元。"
+    },
+    {
+      "id": "jiashi-b0m2bu9gg9",
+      "name": "冒菜西施(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "冒菜",
+        "川渝",
+        "辣"
+      ],
+      "avgPrice": 21,
+      "hours": "10:00-22:00",
+      "note": "地址：安亭镇同济大学嘉定校区嘉实生活广场；高德参考人均约 21 元。"
+    },
+    {
+      "id": "jiashi-b0jd79a6o9",
+      "name": "北调儿铜炉鸡锅(嘉实生活广场北区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "砂锅煲",
+        "火锅",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 49,
+      "hours": "11:00-14:00 16:00-21:00",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场二楼；高德参考人均约 49 元。"
+    },
+    {
+      "id": "jiashi-b0fff3m1mk",
+      "name": "呷哺呷哺·田园畅吃小火锅(嘉定嘉实广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-21:30",
+      "note": "地址：嘉松北路6130弄嘉实生活广场1层；高德参考人均约 60 元。"
+    },
+    {
+      "id": "jiashi-b0ffftq5oh",
+      "name": "小背篓川菜馆(嘉实广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 56,
+      "hours": "09:00-21:30",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场s3；高德参考人均约 56 元。"
+    },
+    {
+      "id": "jiashi-b0kr7ljvd1",
+      "name": "川渝湘川菜馆(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "川渝",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 45,
+      "hours": "10:00-22:00",
+      "note": "地址：广场一路与春归路交叉口西100米；高德参考人均约 45 元。"
+    },
+    {
+      "id": "jiashi-b0ffm3wphk",
+      "name": "御秦轩肉夹馍·陕西面馆(嘉实生活广场北区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:30-21:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场北区1F层；高德参考人均约 30 元。"
+    },
+    {
+      "id": "jiashi-b0mus5buhh",
+      "name": "李沁沁现炒浇头面(嘉实店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "江浙菜",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "09:00-21:00",
+      "note": "地址：纬一路与同丁路交叉口东100米；高德参考人均约 22 元。"
+    },
+    {
+      "id": "jiashi-b0kudsvf4n",
+      "name": "杨佳味·黄焖鸡米饭",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "砂锅煲",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "09:00-21:00",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场；高德参考人均约 22 元。"
+    },
+    {
+      "id": "jiashi-b0l2zh3rti",
+      "name": "江西小炒(赣湘木桶饭)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣"
+      ],
+      "avgPrice": 49,
+      "hours": null,
+      "note": "地址：安亭镇嘉松北路6130弄185号1801室-1；高德参考人均约 49 元。"
+    },
+    {
+      "id": "jiashi-b0mu2lf2ie",
+      "name": "淄博烧烤龙虾(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "海鲜",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 50,
+      "hours": null,
+      "note": "地址：嘉实生活广场北区；高德参考人均约 50 元。"
+    },
+    {
+      "id": "jiashi-b0jkn4h5aa",
+      "name": "渔小仙·湘楚鱼粉",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "湘菜",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-20:30",
+      "note": "地址：安亭镇嘉松北路6130弄198号103室；高德参考人均约 23 元。"
+    },
+    {
+      "id": "jiashi-b0i1jma7tv",
+      "name": "烤鱼烧烤(嘉实生活广场东区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "烧烤",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": null,
+      "hours": "10:00-24:00",
+      "note": "地址：嘉实生活广场西区南1门旁。"
+    },
+    {
+      "id": "jiashi-b0juz19tq4",
+      "name": "煲一世煲仔饭(嘉实生活广场西区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "煲仔饭",
+        "粤菜",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-21:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 23 元。"
+    },
+    {
+      "id": "jiashi-b0g2rsi3r5",
+      "name": "福荣祥烧腊(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "粤菜",
+        "不辣"
+      ],
+      "avgPrice": 19,
+      "hours": "09:30-20:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 19 元。"
+    },
+    {
+      "id": "jiashi-b0m6xmojqp",
+      "name": "筷盟主茶香鸡",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：上城名都。"
+    },
+    {
+      "id": "jiashi-b0jarrx5nh",
+      "name": "老上海馄饨铺(嘉实生活广场西区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "馄饨",
+        "面条",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 17,
+      "hours": null,
+      "note": "地址：嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 17 元。"
+    },
+    {
+      "id": "jiashi-b0l3a1xviq",
+      "name": "老乡鸡(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 25,
+      "hours": "10:00-22:00",
+      "note": "地址：嘉松北路6130弄192号104-2室；高德参考人均约 25 元。"
+    },
+    {
+      "id": "jiashi-b0k2a9y5yz",
+      "name": "臻辉海宴",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "海鲜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 83,
+      "hours": "10:00-21:00",
+      "note": "地址：上海市嘉定区嘉松北路6130弄190号101室；高德参考人均约 83 元。"
+    },
+    {
+      "id": "jiashi-b0fffe9vk8",
+      "name": "萨莉亚意式餐厅(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 47,
+      "hours": "09:00-21:30",
+      "note": "地址：安亭镇嘉松北路6130弄191号嘉实生活广场二楼；高德参考人均约 47 元。"
+    },
+    {
+      "id": "jiashi-b0jrncelim",
+      "name": "融柳大铁牛螺蛳粉(同济大学嘉实广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "辣"
+      ],
+      "avgPrice": 23,
+      "hours": "09:30-22:00",
+      "note": "地址：嘉松北路6130弄185号1804-1号；高德参考人均约 23 元。"
+    },
+    {
+      "id": "jiashi-b0md1ss71t",
+      "name": "裕禧拉面·蛋包饭(同济大学嘉实广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "米饭",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场。"
+    },
+    {
+      "id": "jiashi-b0hgnlmvi8",
+      "name": "赛蓝羊肉馆(嘉实生活广场北区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 66,
+      "hours": "10:00-01:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场北区1F层；高德参考人均约 66 元。"
+    },
+    {
+      "id": "jiashi-b0l1rsai2f",
+      "name": "郑州老式砂锅土豆粉(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "砂锅煲",
+        "河南风味",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "地址：嘉实生活广场东区。"
+    },
+    {
+      "id": "jiashi-b0jro6x0yz",
+      "name": "重庆鸡公煲(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 58,
+      "hours": "10:00-23:00",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场一楼S1-102；高德参考人均约 58 元。"
+    },
+    {
+      "id": "jiashi-b0j0x9lv47",
+      "name": "锭子火锅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 93,
+      "hours": "10:00-22:30",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实生活广场西区1F层；高德参考人均约 93 元。"
+    },
+    {
+      "id": "jiashi-b0lb37cqza",
+      "name": "阿佑鲜烫牛肉米线(嘉实广场同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "牛羊肉",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 21,
+      "hours": "09:30-24:00",
+      "note": "地址：嘉松北路6130弄198号102；高德参考人均约 21 元。"
+    },
+    {
+      "id": "jiashi-b0kdclqu44",
+      "name": "青馋口青花椒烤鱼(嘉实生活广场北区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 55,
+      "hours": "10:00-23:00",
+      "note": "地址：安亭镇嘉松北路6130弄192号105室；高德参考人均约 55 元。"
+    },
+    {
+      "id": "jiashi-b0ffi1n35z",
+      "name": "韵味餐厅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 74,
+      "hours": "09:00-14:00 16:00-21:30",
+      "note": "地址：安亭镇嘉松北路6130弄嘉实广场二楼；高德参考人均约 74 元。"
+    },
+    {
+      "id": "jiashi-b0l047y0zo",
+      "name": "香喜嘻兰州牛肉面(嘉实广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 35,
+      "hours": "09:30-22:00",
+      "note": "地址：嘉实上城名都(别墅)东北侧；高德参考人均约 35 元。"
+    },
+    {
+      "id": "jiashi-b0fff3m5rb",
+      "name": "麦当劳(嘉实生活广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 35,
+      "hours": "06:00-02:00",
+      "note": "地址：嘉松北路6130弄嘉实生活广场1层；高德参考人均约 35 元。"
+    },
+    {
+      "id": "jiashi-b0ffm1625e",
+      "name": "黄小渝高汤小面(嘉实生活广场北区店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiashiguangchang",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 17,
+      "hours": "10:00-21:00",
+      "note": "地址：嘉松北路6130弄192号105室；高德参考人均约 17 元。"
+    }
+  ]
+}

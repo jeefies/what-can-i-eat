@@ -1,0 +1,143 @@
+import crypto from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { requireUser } from "@/lib/auth";
+import { generateRoomCode, getDb } from "@/lib/db";
+import {
+  expireStaleRooms,
+  getDefaultGroupIds,
+  getRoomDetail,
+  listActiveBroadcasts,
+} from "@/lib/queries";
+import { emitBroadcast } from "@/lib/room-events";
+import type { MealBroadcast } from "@/lib/types";
+
+export async function GET() {
+  const { error } = await requireUser();
+  if (error) return error;
+
+  return NextResponse.json({ broadcasts: listActiveBroadcasts() });
+}
+
+export async function POST(req: NextRequest) {
+  const { user, error } = await requireUser();
+  if (error) return error;
+
+  let body: { message?: string; forceNew?: boolean; roomCode?: string };
+  try {
+    body = await req.json();
+  } catch {
+    body = {};
+  }
+
+  const message = (body.message ?? "").trim().slice(0, 40) || "吃什么？";
+  expireStaleRooms();
+  const db = getDb();
+
+  const requestedCode = body.roomCode?.trim().toUpperCase();
+  if (requestedCode) {
+    const targetRoom = db
+      .prepare("SELECT code, status FROM rooms WHERE code = ?")
+      .get(requestedCode) as { code: string; status: string } | undefined;
+    if (!targetRoom || targetRoom.status === "closed") {
+      return NextResponse.json({ error: "房间不存在或已关闭" }, { status: 400 });
+    }
+    const now = new Date().toISOString();
+    const id = crypto.randomUUID();
+    db.prepare("UPDATE rooms SET updated_at = ? WHERE code = ?").run(
+      now,
+      requestedCode
+    );
+    db.prepare(
+      `INSERT INTO broadcasts (id, room_code, user_id, username, user_region, message, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).run(id, requestedCode, user.id, user.username, user.region, message, now);
+
+    const broadcast: MealBroadcast = {
+      id,
+      roomCode: requestedCode,
+      userId: user.id,
+      username: user.username,
+      userRegion: user.region,
+      message,
+      createdAt: now,
+    };
+    emitBroadcast(broadcast);
+    return NextResponse.json(
+      { broadcast, room: getRoomDetail(requestedCode) },
+      { status: 201 }
+    );
+  }
+
+  const existingOpen = body.forceNew
+    ? undefined
+    : (db
+        .prepare(
+          `SELECT code FROM rooms
+           WHERE host_user_id = ? AND status = 'open'
+           ORDER BY updated_at DESC LIMIT 1`
+        )
+        .get(user.id) as { code: string } | undefined);
+
+  let code = existingOpen?.code ?? generateRoomCode();
+  if (!existingOpen) {
+    for (let i = 0; i < 10; i++) {
+      const exists = db
+        .prepare("SELECT code FROM rooms WHERE code = ?")
+        .get(code);
+      if (!exists) break;
+      code = generateRoomCode();
+    }
+  }
+
+  const now = new Date().toISOString();
+  const id = crypto.randomUUID();
+  const groupIdsJson = JSON.stringify(getDefaultGroupIds());
+
+  db.exec("BEGIN");
+  try {
+    if (existingOpen) {
+      db.prepare("UPDATE rooms SET updated_at = ? WHERE code = ?").run(
+        now,
+        code
+      );
+    } else {
+      db.prepare(
+        `INSERT INTO rooms (code, host_user_id, status, draw_count, group_ids, draw_state, created_at, updated_at)
+         VALUES (?, ?, 'open', 0, ?, '{}', ?, ?)`
+      ).run(code, user.id, groupIdsJson, now, now);
+
+      db.prepare(
+        `INSERT INTO room_members
+          (room_code, user_id, excluded_zone_ids, excluded_restaurant_ids, excluded_tags, ready, joined_at)
+         VALUES (?, ?, '[]', '[]', '[]', 0, ?)`
+      ).run(code, user.id, now);
+    }
+
+    db.prepare(
+      `INSERT INTO broadcasts (id, room_code, user_id, username, user_region, message, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).run(id, code, user.id, user.username, user.region, message, now);
+
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+
+  const broadcast: MealBroadcast = {
+    id,
+    roomCode: code,
+    userId: user.id,
+    username: user.username,
+    userRegion: user.region,
+    message,
+    createdAt: now,
+  };
+
+  emitBroadcast(broadcast);
+
+  return NextResponse.json(
+    { broadcast, room: getRoomDetail(code) },
+    { status: 201 }
+  );
+}

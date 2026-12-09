@@ -147,8 +147,8 @@ export function AdminPanel({
       {/* User & Token Management */}
       <section className="m3-card p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <Shield className="w-5 h-5" style={{ color: "var(--md-primary)" }} />
-          <h3 className="text-base font-bold">管理员 · 账号与 Token 管理</h3>
+          <Shield className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
+          <h3 className="text-sm font-bold">账号管理 ({users.length})</h3>
         </div>
 
         <form
@@ -210,14 +210,6 @@ export function AdminPanel({
         )}
 
         <div className="space-y-2.5">
-          <div
-            className="text-xs font-semibold flex items-center gap-1.5"
-            style={{ color: "var(--md-on-surface-variant)" }}
-          >
-            <Users className="w-3.5 h-3.5" />
-            全部账号（{users.length}）· 点击「一键登录链接」可直接发给同学永久绑定设备
-          </div>
-
           {users.map((u) => {
             const loginLink =
               typeof window !== "undefined"
@@ -327,8 +319,8 @@ export function AdminPanel({
       {/* Campus Zones Management */}
       <section className="m3-card p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <MapPin className="w-5 h-5" style={{ color: "var(--md-primary)" }} />
-          <h3 className="text-base font-bold">管理员 · 校园大区域管理（固定）</h3>
+          <MapPin className="w-4 h-4" style={{ color: "var(--md-primary)" }} />
+          <h3 className="text-sm font-bold">大区域管理 ({zones.length})</h3>
         </div>
 
         <form onSubmit={handleCreateZone} className="grid sm:grid-cols-3 gap-2.5">

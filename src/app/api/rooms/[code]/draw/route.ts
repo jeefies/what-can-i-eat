@@ -1,13 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
-import { runDecision } from "@/lib/decision-engine";
-import {
-  filterCandidatesByExclusions,
-  getRoomDetail,
-  listRestaurants,
-} from "@/lib/queries";
-import { emitRoomUpdate } from "@/lib/room-events";
+import { NoCandidatesError } from "@/lib/decision-engine/engine";
+import { getRoomDetail } from "@/lib/queries";
+import { executeRoomDraw } from "@/lib/room-draw";
 
 export async function POST(
   req: NextRequest,
@@ -33,57 +28,37 @@ export async function POST(
     );
   }
 
-  let body: { excludePreviousResult?: boolean; strategyId?: string };
+  let body: {
+    stage?: "group" | "place";
+    excludePreviousResult?: boolean;
+    redraw?: boolean;
+  };
   try {
     body = await req.json();
   } catch {
     body = {};
   }
 
-  const all = listRestaurants();
-  const excludedRestaurants = new Set(room.mergedExcludedRestaurantIds);
-  if (body.excludePreviousResult && room.resultRestaurant) {
-    excludedRestaurants.add(room.resultRestaurant.id);
+  const isRedraw = Boolean(body.redraw ?? body.excludePreviousResult);
+  const stage: "group" | "place" =
+    body.stage === "group" || body.stage === "place"
+      ? body.stage
+      : isRedraw
+      ? "place"
+      : "group";
+
+  try {
+    const updated = executeRoomDraw(room, stage, isRedraw);
+    return NextResponse.json({ room: updated });
+  } catch (err) {
+    if (err instanceof NoCandidatesError) {
+      return NextResponse.json(
+        {
+          error: "所选大区域内没有可用餐厅，请调整大区域或条件后再试。",
+        },
+        { status: 400 }
+      );
+    }
+    throw err;
   }
-
-  const candidates = filterCandidatesByExclusions(all, {
-    excludedZoneIds: room.mergedExcludedZoneIds,
-    excludedRestaurantIds: Array.from(excludedRestaurants),
-    excludedTags: room.mergedExcludedTags,
-  });
-
-  if (candidates.length === 0) {
-    return NextResponse.json(
-      {
-        error:
-          "大家把候选餐厅全都排除光啦！请至少有一位同学放宽一下排除条件再抽。",
-      },
-      { status: 400 }
-    );
-  }
-
-  const decision = runDecision(
-    {
-      mode: "room",
-      participantUserIds: room.members.map((m) => m.userId),
-      candidates,
-      now: new Date(),
-    },
-    body.strategyId
-  );
-
-  const db = getDb();
-  const now = new Date().toISOString();
-  db.prepare(
-    `UPDATE rooms
-     SET status = 'drawn',
-         result_restaurant_id = ?,
-         result_reason = ?,
-         draw_count = draw_count + 1,
-         updated_at = ?
-     WHERE code = ?`
-  ).run(decision.picked.id, decision.reason, now, normalized);
-
-  emitRoomUpdate(normalized);
-  return NextResponse.json({ room: getRoomDetail(normalized) });
 }

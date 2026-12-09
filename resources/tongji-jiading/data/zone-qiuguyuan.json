@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-05",
+  "sources": [
+    "survey"
+  ],
+  "zone": {
+    "id": "zone-qiuguyuan",
+    "name": "秋谷苑",
+    "aliases": [
+      "小食堂"
+    ],
+    "type": "canteen",
+    "scopeTag": "校内",
+    "description": "校内三层食堂（小食堂），1F 为点心小吃与特色风味，2F 为自选称重与地方风味，3F 为现炒、烧腊、湘菜与面馆。",
+    "coordinates": null,
+    "floors": [
+      {
+        "id": "qiuguyuan-1f",
+        "floor": "1F",
+        "label": "一楼（小吃点心与特色风味）"
+      },
+      {
+        "id": "qiuguyuan-2f",
+        "floor": "2F",
+        "label": "二楼（自选称重与地方风味）"
+      },
+      {
+        "id": "qiuguyuan-3f",
+        "floor": "3F",
+        "label": "三楼（现炒、烧腊、湘菜与面馆）"
+      }
+    ]
+  },
+  "places": [
+    {
+      "id": "qiuguyuan-1f-teppan",
+      "name": "铁板",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "米饭",
+        "铁板饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼铁板饭档口，位于石锅饭旁。"
+    },
+    {
+      "id": "qiuguyuan-1f-stonepot",
+      "name": "石锅饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "米饭",
+        "石锅拌饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼石锅饭档口，位于铁板与云龙米线之间。"
+    },
+    {
+      "id": "qiuguyuan-1f-yunlong-ricenoodle",
+      "name": "云龙米线",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "粉米线",
+        "云南菜",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "云南大理云龙县特色风味米线。"
+    },
+    {
+      "id": "qiuguyuan-1f-waguan-rice",
+      "name": "瓦罐饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼瓦罐饭档口，位于云龙米线右侧。"
+    },
+    {
+      "id": "qiuguyuan-1f-claypot",
+      "name": "煲仔类",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "米饭",
+        "煲仔饭",
+        "砂锅煲",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 17,
+      "hours": null,
+      "note": "主营煲仔类及水煮系列，约 14.8~20 元/份。"
+    },
+    {
+      "id": "qiuguyuan-1f-friedrice-noodle-soup",
+      "name": "炒饭、炒面、汤类",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "米饭",
+        "炒饭炒面",
+        "面条",
+        "粥汤",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "供应炒饭、炒面及各类汤品。"
+    },
+    {
+      "id": "qiuguyuan-1f-fried-snacks",
+      "name": "现炸类",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "炸物小吃",
+        "不辣"
+      ],
+      "avgPrice": 4,
+      "hours": null,
+      "note": "各类现炸小吃，约 2~5 元/份。"
+    },
+    {
+      "id": "qiuguyuan-1f-dimsum",
+      "name": "点心类",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "包点生煎",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": "08:30-19:00",
+      "note": "中式点心与面点，节假日全天营业。"
+    },
+    {
+      "id": "qiuguyuan-1f-baoyiqie",
+      "name": "包一切 | 手作馅饼",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "饼类",
+        "不辣"
+      ],
+      "avgPrice": 9,
+      "hours": null,
+      "note": "手作馅饼 3.5~5.5 元/个，杯装豆浆 2.5 元，火山石烤肠 4 元/根；周一、周五满 10 元送豆浆一杯。"
+    },
+    {
+      "id": "qiuguyuan-1f-noodles",
+      "name": "面条",
+      "aliases": [
+        "味道美极了"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼转角面食窗口，主营各类汤面与拌面。"
+    },
+    {
+      "id": "qiuguyuan-1f-xian",
+      "name": "西安风味",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-1f",
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼西北风味窗口，主营西安特色面食与小吃。"
+    },
+    {
+      "id": "qiuguyuan-2f-weight-buffet",
+      "name": "自选称重",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "称重自选",
+        "不辣",
+        "免费续饭",
+        "免费汤"
+      ],
+      "avgPrice": 17,
+      "hours": null,
+      "note": "自选称重 1.77 元/50g，米饭 1 元（免费续加），提供免费汤。"
+    },
+    {
+      "id": "qiuguyuan-2f-sichuan-stirfry",
+      "name": "特色小炒（川渝小炒）",
+      "aliases": [
+        "川渝小炒"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "川渝",
+        "辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "二楼川渝风味现炒小炒档口。"
+    },
+    {
+      "id": "qiuguyuan-2f-porktrotter",
+      "name": "隆江猪脚饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "潮汕",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "供应隆江猪脚饭、烧鸭饭及广式卤味双拼套餐。"
+    },
+    {
+      "id": "qiuguyuan-2f-leijiao-rice",
+      "name": "擂椒饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "湘菜",
+        "辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "主打小炒黄牛肉、辣椒炒肉、金牌卤肉、椒麻鸡等擂椒饭，旁设小料自助区。"
+    },
+    {
+      "id": "qiuguyuan-2f-chaoshan-ricenoodle",
+      "name": "潮汕鲜肉粉",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "粉米线",
+        "潮汕",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "潮汕鲜肉汤粉，点餐送鸡蛋，旁设小料自助区。"
+    },
+    {
+      "id": "qiuguyuan-2f-henan-huimian",
+      "name": "河南烩面",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "面条",
+        "河南风味",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "二楼河南风味烩面档口，旁设小料自助区。"
+    },
+    {
+      "id": "qiuguyuan-2f-jiangxi-stirfry",
+      "name": "江西小炒",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣",
+        "免费汤"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "现炒辣椒炒肉、小炒黄牛肉、小炒香干等江西小炒，提供免费汤。"
+    },
+    {
+      "id": "qiuguyuan-2f-chaoshan-beefrice",
+      "name": "加二两 | 潮汕牛肉饭",
+      "aliases": [
+        "潮汕牛肉饭"
+      ],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "潮汕",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "主打鲜牛肉潮汕盖饭。"
+    },
+    {
+      "id": "qiuguyuan-2f-eggrice",
+      "name": "滑蛋饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "十余款滑蛋饭 13~18 元，另售香辣/青花椒/蒜香烤鱼饭 19 元。"
+    },
+    {
+      "id": "qiuguyuan-2f-malatang",
+      "name": "麻辣烫·麻辣香锅·麻辣拌",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-2f",
+      "tags": [
+        "麻辣烫",
+        "麻辣香锅",
+        "称重自选",
+        "辣",
+        "不辣",
+        "免费续饭"
+      ],
+      "avgPrice": 22,
+      "hours": null,
+      "note": "麻辣烫、麻辣香锅、麻辣拌自选称重 2.38 元/50g，米饭 1 元（免费续加）。"
+    },
+    {
+      "id": "qiuguyuan-3f-yunzhengweirao",
+      "name": "云蒸味绕 | 现炒下饭菜",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-3f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣",
+        "免费续饭",
+        "免费汤"
+      ],
+      "avgPrice": 15.8,
+      "hours": null,
+      "note": "现炒下饭菜 15.8 元任选 3 个菜，支持免费续饭、免费汤。"
+    },
+    {
+      "id": "qiuguyuan-3f-lizhiji-combo",
+      "name": "栗汁鸡·酱骨双拼饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-3f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "栗汁鸡、酱骨等盖饭，单品 13~16 元、双拼 15~18 元。"
+    },
+    {
+      "id": "qiuguyuan-3f-hk-roast",
+      "name": "港式烧腊",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-3f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "粤菜",
+        "港式",
+        "不辣",
+        "免费续饭"
+      ],
+      "avgPrice": 19,
+      "hours": null,
+      "note": "烧鸭、叉烧、白切鸡、手撕鸡等港式烧腊饭 16~22 元/份，免费续饭与小菜，满 15 元送玉米排骨汤或冰红茶。"
+    },
+    {
+      "id": "qiuguyuan-3f-xianglirenjia",
+      "name": "湘里人家",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-3f",
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "三楼现炒湘菜档口，位于台州面馆旁。"
+    },
+    {
+      "id": "qiuguyuan-3f-taizhou-noodles",
+      "name": "台州面馆",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-qiuguyuan",
+      "floorId": "qiuguyuan-3f",
+      "tags": [
+        "面条",
+        "江浙菜",
+        "清淡",
+        "不辣",
+        "免费续面"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "主打台州三鲜面、非遗姜汤面、现炒浇头面、特色大排面及酸菜肉丝面，14~22.8 元/份，支持免费续面与免费小菜。"
+    }
+  ]
+}

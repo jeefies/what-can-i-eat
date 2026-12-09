@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-jiadingwanda",
+    "name": "万达广场(上海中信泰富店)",
+    "aliases": [
+      "嘉定新城万达"
+    ],
+    "type": "mall",
+    "scopeTag": "地铁",
+    "description": "上海地铁 11 号线嘉定新城站旁的中信泰富万达广场（胜辛路 426 号），涵盖火锅、烤肉、地方菜、日韩料理与快餐。",
+    "coordinates": {
+      "lat": 31.33239,
+      "lng": 121.25071
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "jiadingwanda-b0jgk5qrdl",
+      "name": "FOOD PLACE(上海嘉定中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 103,
+      "hours": "10:00-20:00",
+      "note": "地址：胜辛路426号中信泰富万达广场1层128号；高德参考人均约 103 元。"
+    },
+    {
+      "id": "jiadingwanda-b0h3dursls",
+      "name": "七回味(上海嘉定新城万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "米饭",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场上海中信泰富店B1层；高德参考人均约 22 元。"
+    },
+    {
+      "id": "jiadingwanda-b0mddlpzpq",
+      "name": "乡村基新鲜食材现炒餐厅(万达广场上海中信泰富店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "现炒小炒",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-21:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)B1层；高德参考人均约 23 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnkbc4",
+      "name": "争鲜回转寿司(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 60,
+      "hours": "11:00-21:30",
+      "note": "地址：胜辛路426号5层510商铺(嘉定新城地铁站1号口旁)；高德参考人均约 60 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l107d8xn",
+      "name": "云海肴·汽锅鸡(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "云南菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "11:00-21:00",
+      "note": "地址：中信泰富万达广场5楼(嘉定新城地铁站1号口步行370米)；高德参考人均约 70 元。"
+    },
+    {
+      "id": "jiadingwanda-b0iromysax",
+      "name": "佬肥猫(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 93,
+      "hours": "10:00-21:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 93 元。"
+    },
+    {
+      "id": "jiadingwanda-b0j3lrbu5g",
+      "name": "关东小磨东北菜(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "炖菜",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 82,
+      "hours": "11:00-21:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 82 元。"
+    },
+    {
+      "id": "jiadingwanda-b0hg7yjhxd",
+      "name": "剪花娘子(上海嘉定中信泰富万达餐厅)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 27,
+      "hours": "10:00-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 27 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ld7ky4xf",
+      "name": "南添门羊蝎子火锅(中信泰富万达广场嘉定新城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "北京风味",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 81,
+      "hours": null,
+      "note": "地址：双单路1068号上海·嘉定人才港(嘉定新城地铁站1号口旁)；高德参考人均约 81 元。"
+    },
+    {
+      "id": "jiadingwanda-b0lrykuykk",
+      "name": "厚贞日式烤肉(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "日料",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 133,
+      "hours": "11:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 133 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l397sh4i",
+      "name": "吉嫂·醉鸡煲·广州大排档(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "粤菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 84,
+      "hours": "11:00-14:00 16:00-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 84 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnkb58",
+      "name": "味千拉面(嘉定新城万达分店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 42,
+      "hours": "10:00-21:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 42 元。"
+    },
+    {
+      "id": "jiadingwanda-b0mg0dhf11",
+      "name": "圣水洞朴家·韩餐(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "韩餐",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": "10:30-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层。"
+    },
+    {
+      "id": "jiadingwanda-b0lrbcnpc8",
+      "name": "大森の深夜食堂(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 78,
+      "hours": null,
+      "note": "地址：胜辛路426号1层101-13；高德参考人均约 78 元。"
+    },
+    {
+      "id": "jiadingwanda-b0h0vgy0m0",
+      "name": "大米先生(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": "10:00-20:00",
+      "note": "地址：辛胜路双丁路交叉路口的嘉定中信泰富万达广场b1层b1053号商铺；高德参考人均约 18 元。"
+    },
+    {
+      "id": "jiadingwanda-b0machvh7t",
+      "name": "天边砂锅焖面·西北小馆(中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "砂锅煲",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 48,
+      "hours": "10:30-21:00",
+      "note": "地址：双单路1064号中信泰富万达广场五楼5022-5023室；高德参考人均约 48 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjkx7pp",
+      "name": "小句号料理(上海中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "日料",
+        "海鲜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 110,
+      "hours": "09:00-14:00 16:30-21:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场5层5025-5026号；高德参考人均约 110 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnkbd7",
+      "name": "小菜园新徽菜(上海嘉定中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "安徽菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 55,
+      "hours": "11:00-21:00",
+      "note": "地址：胜辛路426号中信泰富万达广场5楼(嘉定新城地铁站2号口旁)；高德参考人均约 55 元。"
+    },
+    {
+      "id": "jiadingwanda-b0lkhhqegw",
+      "name": "山谷梯田·云南野生菌火锅(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "云南菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 108,
+      "hours": "10:30-22:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场4层428-2号；高德参考人均约 108 元。"
+    },
+    {
+      "id": "jiadingwanda-b0jgk5q4rm",
+      "name": "巡湘记·乡野湖南菜(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 70,
+      "hours": "10:00-21:30",
+      "note": "地址：胜辛路426号万达广场上海中信泰富店F5层；高德参考人均约 70 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnk977",
+      "name": "必胜客(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 53,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)2F层；高德参考人均约 53 元。"
+    },
+    {
+      "id": "jiadingwanda-b0maksnlo0",
+      "name": "探鱼·鲜青椒爽麻烤鱼(嘉定中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 81,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 81 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l15513w6",
+      "name": "新发现(上海嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 65,
+      "hours": "10:30-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 65 元。"
+    },
+    {
+      "id": "jiadingwanda-b0fflg2cxd",
+      "name": "有喜屋·鲜鸡烧鸟·居酒屋(嘉定新城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烧烤",
+        "日料",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 95,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)B1层；高德参考人均约 95 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l0lc9pqi",
+      "name": "朴大叔拌饭(上海嘉定中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "石锅拌饭",
+        "韩餐",
+        "不辣"
+      ],
+      "avgPrice": 22,
+      "hours": "09:30-22:00",
+      "note": "地址：盛行路477号万达广场负一层朴大叔拌饭；高德参考人均约 22 元。"
+    },
+    {
+      "id": "jiadingwanda-b0g3vsedtk",
+      "name": "欢乐牧场主题自助料理(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "自助餐",
+        "烤肉",
+        "火锅",
+        "海鲜",
+        "聚餐",
+        "不辣"
+      ],
+      "avgPrice": 100,
+      "hours": "11:00-14:30 17:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 100 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffkv3a7k",
+      "name": "江边城外烤全鱼(上海嘉定新城万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烤鱼",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 95,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 95 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnkb5g",
+      "name": "海底捞火锅(中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "不辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 120,
+      "hours": "10:00-07:00",
+      "note": "地址：胜辛路426号中信泰富万达广场5层；高德参考人均约 120 元。"
+    },
+    {
+      "id": "jiadingwanda-b0lbfdyt8n",
+      "name": "湘卜卜·新派湖南菜(中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 65,
+      "hours": "10:00-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 65 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l3m1p777",
+      "name": "滨寿司(上海中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "寿司刺身",
+        "日料",
+        "海鲜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 115,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 115 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l31au60p",
+      "name": "牛New寿喜烧(嘉定新城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "寿喜烧",
+        "日料",
+        "自助餐",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 184,
+      "hours": "11:00-14:30 16:30-21:30",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场5楼5001B(万达影院旁)地铁11号线嘉定新城1号口；高德参考人均约 184 元。"
+    },
+    {
+      "id": "jiadingwanda-b0lkudzl8f",
+      "name": "玺炖·中国铁锅炖(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "炖菜",
+        "东北菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 92,
+      "hours": "10:30-21:30",
+      "note": "地址：胜辛路426号中信泰富万达广场5楼509-1；高德参考人均约 92 元。"
+    },
+    {
+      "id": "jiadingwanda-b0krtbvao2",
+      "name": "稻状元(万达广场上海中信泰富店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": 41,
+      "hours": "10:00-14:00 16:00-20:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场；高德参考人均约 41 元。"
+    },
+    {
+      "id": "jiadingwanda-b0m2khix8i",
+      "name": "笨姐居民楼火锅(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐",
+        "夜宵"
+      ],
+      "avgPrice": 65,
+      "hours": "10:00-02:00",
+      "note": "地址：胜辛路426号1号1层136商铺；高德参考人均约 65 元。"
+    },
+    {
+      "id": "jiadingwanda-b0mba59ppt",
+      "name": "红渡小香麻辣香锅",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "麻辣香锅",
+        "辣"
+      ],
+      "avgPrice": 42,
+      "hours": "10:00-22:00",
+      "note": "地址：马陆镇胜辛路426号上海中信泰富万达广场B1层B116商铺；高德参考人均约 42 元。"
+    },
+    {
+      "id": "jiadingwanda-b0l3m1plab",
+      "name": "绿茶餐厅(上海嘉定中信万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江浙菜",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 60,
+      "hours": "10:00-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 60 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ldd7gjtp",
+      "name": "翠云岚·贵州酸汤牛肉粉(中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "贵州菜",
+        "牛羊肉",
+        "辣"
+      ],
+      "avgPrice": 23,
+      "hours": "10:00-21:30",
+      "note": "地址：胜辛路426号中信泰富万达广场B1楼B128B129-1商铺；高德参考人均约 23 元。"
+    },
+    {
+      "id": "jiadingwanda-b0lk753zun",
+      "name": "老碗会·陕西手工面(嘉定中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饼类",
+        "西北菜",
+        "不辣"
+      ],
+      "avgPrice": 41,
+      "hours": "10:00-21:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场B1层B1058号商铺；高德参考人均约 41 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjkh21c",
+      "name": "肯德基(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "KFC",
+        "不辣"
+      ],
+      "avgPrice": 26,
+      "hours": "10:00-22:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场2层2062、2063号商铺；高德参考人均约 26 元。"
+    },
+    {
+      "id": "jiadingwanda-b0hg27zjjn",
+      "name": "胖哥俩肉蟹煲(上海泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "海鲜",
+        "聚餐",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 73,
+      "hours": "10:30-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 73 元。"
+    },
+    {
+      "id": "jiadingwanda-b0m6mrvxei",
+      "name": "胡子大厨·超级小炒肉(中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "湘菜",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 48,
+      "hours": "10:00-21:00",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场B1层B117商铺；高德参考人均约 48 元。"
+    },
+    {
+      "id": "jiadingwanda-b0mrh6buob",
+      "name": "脆鲩鱼捞·中山脆鲩鱼火锅(中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "粤菜",
+        "清淡",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 100,
+      "hours": "10:30-21:30",
+      "note": "地址：马陆镇胜辛路426号中信泰富万达广场5楼512-1,512-2；高德参考人均约 100 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjnkbct",
+      "name": "萨莉亚意式餐厅(上海中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "披萨",
+        "意面",
+        "西餐",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 59,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)5F层；高德参考人均约 59 元。"
+    },
+    {
+      "id": "jiadingwanda-b0mbma6mg0",
+      "name": "蔡五爷顺德干蒸·肠粉(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "包点生煎",
+        "粤菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 40,
+      "hours": "09:00-21:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)B1层；高德参考人均约 40 元。"
+    },
+    {
+      "id": "jiadingwanda-b0j2k11eao",
+      "name": "西塔老太太泥炉烤肉(中信泰富.又一城店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "烤肉",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 110,
+      "hours": "11:00-21:30",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 110 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjkh238",
+      "name": "西贝(嘉定中信泰富万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "西北菜",
+        "牛羊肉",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 86,
+      "hours": "11:00-14:30 17:00-21:30",
+      "note": "地址：胜辛路双丁路交叉口5楼5022-5023室；高德参考人均约 86 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffkotlbe",
+      "name": "重庆高老九火锅(嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "火锅",
+        "川渝",
+        "辣",
+        "聚餐"
+      ],
+      "avgPrice": 91,
+      "hours": "11:00-22:00",
+      "note": "地址：胜辛路426号万达广场(上海中信泰富店)4F层；高德参考人均约 91 元。"
+    },
+    {
+      "id": "jiadingwanda-b0h1urxle5",
+      "name": "陈香贵·兰州牛肉面(上海嘉定万达店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-22:00",
+      "note": "地址：胜辛路426号中信泰富万达广场B1楼1008号陈香贵兰州拉面；高德参考人均约 30 元。"
+    },
+    {
+      "id": "jiadingwanda-b0h1ux18gr",
+      "name": "马记永(上海中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "西北菜",
+        "牛羊肉",
+        "清真",
+        "不辣"
+      ],
+      "avgPrice": 30,
+      "hours": "10:00-21:00",
+      "note": "位于万达广场(上海中信泰富店)内；高德参考人均约 30 元。"
+    },
+    {
+      "id": "jiadingwanda-b0ffjkh22x",
+      "name": "麦当劳(上海中信泰富万达广场店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-jiadingwanda",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 28,
+      "hours": "07:00-23:00",
+      "note": "地址：嘉定新城胜辛路426号1F+2F(嘉定新城地铁站1号口旁)；高德参考人均约 28 元。"
+    }
+  ]
+}

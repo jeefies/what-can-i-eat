@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { NoCandidatesError } from "@/lib/decision-engine/engine";
 import { getRoomDetail } from "@/lib/queries";
+import { executeRoomDraw } from "@/lib/room-draw";
 import { emitRoomUpdate } from "@/lib/room-events";
 
 export async function GET(
@@ -31,8 +33,10 @@ export async function POST(
   const normalized = code.trim().toUpperCase();
   const db = getDb();
   const room = db
-    .prepare("SELECT code, status FROM rooms WHERE code = ?")
-    .get(normalized) as { code: string; status: string } | undefined;
+    .prepare("SELECT code, host_user_id, status FROM rooms WHERE code = ?")
+    .get(normalized) as
+    | { code: string; host_user_id: string; status: string }
+    | undefined;
 
   if (!room) {
     return NextResponse.json({ error: "房间不存在" }, { status: 404 });
@@ -70,6 +74,10 @@ export async function PATCH(
     excludedZoneIds?: string[];
     excludedRestaurantIds?: string[];
     excludedTags?: string[];
+    likes?: string[];
+    dislikes?: string[];
+    noExplore?: boolean;
+    groupIds?: string[];
     ready?: boolean;
   };
   try {
@@ -80,8 +88,10 @@ export async function PATCH(
 
   const db = getDb();
   const room = db
-    .prepare("SELECT code, status FROM rooms WHERE code = ?")
-    .get(normalized) as { code: string; status: string } | undefined;
+    .prepare("SELECT code, host_user_id, status FROM rooms WHERE code = ?")
+    .get(normalized) as
+    | { code: string; host_user_id: string; status: string }
+    | undefined;
   if (!room) {
     return NextResponse.json({ error: "房间不存在" }, { status: 404 });
   }
@@ -90,50 +100,133 @@ export async function PATCH(
   }
 
   const now = new Date().toISOString();
-  // Ensure user is a member
-  db.prepare(
-    `INSERT OR IGNORE INTO room_members
-      (room_code, user_id, excluded_zone_ids, excluded_restaurant_ids, excluded_tags, ready, joined_at)
-     VALUES (?, ?, '[]', '[]', '[]', 0, ?)`
-  ).run(normalized, user.id, now);
-
   const member = db
     .prepare(
-      `SELECT excluded_zone_ids, excluded_restaurant_ids, excluded_tags, ready
+      `SELECT excluded_zone_ids, excluded_restaurant_ids, excluded_tags,
+              likes, dislikes, no_explore, ready
        FROM room_members WHERE room_code = ? AND user_id = ?`
     )
-    .get(normalized, user.id) as {
-    excluded_zone_ids: string;
-    excluded_restaurant_ids: string;
-    excluded_tags: string;
-    ready: number;
+    .get(normalized, user.id) as
+    | {
+        excluded_zone_ids: string;
+        excluded_restaurant_ids: string;
+        excluded_tags: string;
+        likes: string;
+        dislikes: string;
+        no_explore: number;
+        ready: number;
+      }
+    | undefined;
+
+  const isHost = room.host_user_id === user.id;
+
+  // 非房主点击「取消就绪」时，视为退出房间成员列表（未就绪不占坑）
+  if (body.ready === false && !isHost) {
+    db.prepare(
+      "DELETE FROM room_members WHERE room_code = ? AND user_id = ?"
+    ).run(normalized, user.id);
+    db.prepare("UPDATE rooms SET updated_at = ? WHERE code = ?").run(
+      now,
+      normalized
+    );
+    emitRoomUpdate(normalized);
+    return NextResponse.json({ room: getRoomDetail(normalized) });
+  }
+
+  // Ensure user is a member when joining/readying or host updating
+  if (!member) {
+    db.prepare(
+      `INSERT OR IGNORE INTO room_members
+        (room_code, user_id, excluded_zone_ids, excluded_restaurant_ids, excluded_tags, ready, joined_at)
+       VALUES (?, ?, '[]', '[]', '[]', 0, ?)`
+    ).run(normalized, user.id, now);
+  }
+
+  const base = member ?? {
+    excluded_zone_ids: "[]",
+    excluded_restaurant_ids: "[]",
+    excluded_tags: "[]",
+    likes: "[]",
+    dislikes: "[]",
+    no_explore: 0,
+    ready: 0,
   };
 
   const nextZones = Array.isArray(body.excludedZoneIds)
     ? JSON.stringify(body.excludedZoneIds)
-    : member.excluded_zone_ids;
+    : base.excluded_zone_ids;
   const nextRests = Array.isArray(body.excludedRestaurantIds)
     ? JSON.stringify(body.excludedRestaurantIds)
-    : member.excluded_restaurant_ids;
+    : base.excluded_restaurant_ids;
   const nextTags = Array.isArray(body.excludedTags)
     ? JSON.stringify(body.excludedTags)
-    : member.excluded_tags;
+    : base.excluded_tags;
+  const nextLikes = Array.isArray(body.likes)
+    ? JSON.stringify(body.likes)
+    : base.likes;
+  const nextDislikes = Array.isArray(body.dislikes)
+    ? JSON.stringify(body.dislikes)
+    : base.dislikes;
+  const nextNoExplore =
+    typeof body.noExplore === "boolean"
+      ? body.noExplore
+        ? 1
+        : 0
+      : base.no_explore;
   const nextReady =
-    typeof body.ready === "boolean" ? (body.ready ? 1 : 0) : member.ready;
+    typeof body.ready === "boolean" ? (body.ready ? 1 : 0) : base.ready;
 
   db.prepare(
     `UPDATE room_members
-     SET excluded_zone_ids = ?, excluded_restaurant_ids = ?, excluded_tags = ?, ready = ?
+     SET excluded_zone_ids = ?, excluded_restaurant_ids = ?, excluded_tags = ?,
+         likes = ?, dislikes = ?, no_explore = ?, ready = ?
      WHERE room_code = ? AND user_id = ?`
-  ).run(nextZones, nextRests, nextTags, nextReady, normalized, user.id);
-
-  db.prepare("UPDATE rooms SET updated_at = ? WHERE code = ?").run(
-    now,
-    normalized
+  ).run(
+    nextZones,
+    nextRests,
+    nextTags,
+    nextLikes,
+    nextDislikes,
+    nextNoExplore,
+    nextReady,
+    normalized,
+    user.id
   );
 
-  emitRoomUpdate(normalized);
-  return NextResponse.json({ room: getRoomDetail(normalized) });
+  if (
+    Array.isArray(body.groupIds) &&
+    (room.host_user_id === user.id || user.role === "admin")
+  ) {
+    db.prepare(
+      "UPDATE rooms SET group_ids = ?, updated_at = ? WHERE code = ?"
+    ).run(JSON.stringify(body.groupIds), now, normalized);
+  } else {
+    db.prepare("UPDATE rooms SET updated_at = ? WHERE code = ?").run(
+      now,
+      normalized
+    );
+  }
+
+  let updated = getRoomDetail(normalized);
+  // 人数 > 1 且全部就绪，且尚未进入抽选/开奖结果时，自动启动第一阶段随机
+  if (
+    updated &&
+    updated.status === "open" &&
+    !updated.resultRestaurant &&
+    !updated.drawState.lockedGroupId &&
+    updated.members.length > 1 &&
+    updated.members.every((m) => m.ready)
+  ) {
+    try {
+      updated = executeRoomDraw(updated, "group", false);
+    } catch (err) {
+      if (!(err instanceof NoCandidatesError)) throw err;
+    }
+  } else {
+    emitRoomUpdate(normalized);
+  }
+
+  return NextResponse.json({ room: updated });
 }
 
 /** Close room (host or admin) */

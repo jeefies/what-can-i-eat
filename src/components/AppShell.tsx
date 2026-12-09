@@ -1,19 +1,21 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Dices,
+  Megaphone,
   Store,
   User as UserIcon,
   Users,
   UtensilsCrossed,
+  X,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { DecisionTab } from "./DecisionTab";
 import { RoomsTab } from "./RoomsTab";
 import { RestaurantsTab } from "./RestaurantsTab";
 import { ProfileTab } from "./ProfileTab";
-import type { Restaurant, UserPublic, Zone } from "@/lib/types";
+import type { MealBroadcast, Restaurant, UserPublic, Zone } from "@/lib/types";
 
 type TabId = "decide" | "rooms" | "restaurants" | "profile";
 
@@ -31,9 +33,9 @@ const NAV_ITEMS: Array<{
   shortLabel: string;
   icon: typeof Dices;
 }> = [
-  { id: "decide", label: "首页决策", shortLabel: "吃什么", icon: Dices },
-  { id: "rooms", label: "组队约饭", shortLabel: "组队", icon: Users },
-  { id: "restaurants", label: "餐厅图鉴", shortLabel: "图鉴", icon: Store },
+  { id: "decide", label: "吃什么", shortLabel: "吃什么", icon: Dices },
+  { id: "rooms", label: "组队", shortLabel: "组队", icon: Users },
+  { id: "restaurants", label: "图鉴", shortLabel: "图鉴", icon: Store },
   { id: "profile", label: "我的", shortLabel: "我的", icon: UserIcon },
 ];
 
@@ -51,9 +53,39 @@ export function AppShell({
   const [activeTab, setActiveTab] = useState<TabId>(
     initialRoomCode ? "rooms" : initialTab
   );
+  const [activeRoomCode, setActiveRoomCode] = useState<string | null>(
+    initialRoomCode ? initialRoomCode.toUpperCase() : null
+  );
   const [selectedRestaurantId, setSelectedRestaurantId] = useState<
     string | null
   >(null);
+
+  // Global real-time "吃什么？" broadcast state
+  const [broadcasts, setBroadcasts] = useState<MealBroadcast[]>([]);
+  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const es = new EventSource("/api/broadcast/stream");
+    es.onmessage = (evt) => {
+      try {
+        const data = JSON.parse(evt.data);
+        if (data.type === "init" && Array.isArray(data.broadcasts)) {
+          setBroadcasts(data.broadcasts);
+        } else if (data.type === "broadcast" && data.broadcast) {
+          setBroadcasts((prev) => {
+            const next = [
+              data.broadcast as MealBroadcast,
+              ...prev.filter((b) => b.id !== data.broadcast.id),
+            ];
+            return next.slice(0, 5);
+          });
+        }
+      } catch {
+        // ignore ping/parse error
+      }
+    };
+    return () => es.close();
+  }, []);
 
   const refreshData = useCallback(async () => {
     const [zRes, rRes] = await Promise.all([
@@ -75,11 +107,20 @@ export function AppShell({
     setSelectedRestaurantId(id);
   }
 
+  function joinRoomFromAnywhere(code: string) {
+    setActiveRoomCode(code.toUpperCase());
+    setActiveTab("rooms");
+  }
+
+  // Show the newest non-dismissed broadcast in a top-right popup
+  const visibleBroadcast =
+    broadcasts.find((b) => !dismissedIds.includes(b.id)) ?? null;
+
   return (
     <div className="min-h-dvh flex flex-col md:flex-row">
-      {/* Desktop Left M3 Navigation Rail / Drawer */}
+      {/* Desktop Left M3 Navigation Rail */}
       <aside
-        className="hidden md:flex md:flex-col md:w-64 lg:w-72 shrink-0 border-r p-4 sticky top-0 h-dvh justify-between"
+        className="hidden md:flex md:flex-col md:w-60 lg:w-64 shrink-0 border-r p-4 sticky top-0 h-dvh justify-between"
         style={{
           backgroundColor: "var(--md-surface-container-low)",
           borderColor: "var(--md-outline-variant)",
@@ -88,7 +129,7 @@ export function AppShell({
         <div className="space-y-6">
           <div className="flex items-center gap-3 px-2 pt-1">
             <div
-              className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
               style={{
                 backgroundColor: "var(--md-primary-container)",
                 color: "var(--md-on-primary-container)",
@@ -96,15 +137,7 @@ export function AppShell({
             >
               <UtensilsCrossed className="w-5 h-5" />
             </div>
-            <div>
-              <div className="font-bold text-base leading-tight">今天吃什么</div>
-              <div
-                className="text-[11px]"
-                style={{ color: "var(--md-on-surface-variant)" }}
-              >
-                What Can I Eat
-              </div>
-            </div>
+            <div className="font-bold text-base">今天吃什么</div>
           </div>
 
           <nav className="space-y-1.5">
@@ -134,21 +167,20 @@ export function AppShell({
           </nav>
         </div>
 
-        {/* Bottom Theme Toggle & User Chip */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between px-1">
             <span
               className="text-[11px] font-medium"
               style={{ color: "var(--md-on-surface-variant)" }}
             >
-              主题配色
+              主题
             </span>
             <ThemeToggle />
           </div>
           <button
             type="button"
             onClick={() => setActiveTab("profile")}
-            className="w-full rounded-2xl p-3 flex items-center gap-3 text-left transition hover:brightness-97 cursor-pointer"
+            className="w-full rounded-2xl p-3 flex items-center gap-3 text-left transition hover:opacity-85 cursor-pointer"
             style={{ backgroundColor: "var(--md-surface-container)" }}
           >
             <div
@@ -166,7 +198,7 @@ export function AppShell({
                 className="text-[11px] truncate"
                 style={{ color: "var(--md-on-surface-variant)" }}
               >
-                {user.region}口味 · {user.role === "admin" ? "管理员" : "成员"}
+                {user.region}
               </div>
             </div>
           </button>
@@ -175,15 +207,15 @@ export function AppShell({
 
       {/* Mobile Sticky Top App Bar */}
       <header
-        className="md:hidden sticky top-0 z-30 px-4 py-3 flex items-center justify-between border-b backdrop-blur-md"
+        className="md:hidden sticky top-0 z-30 px-4 py-2.5 flex items-center justify-between gap-2 border-b backdrop-blur-md"
         style={{
-          backgroundColor: "color-mix(in srgb, var(--md-surface) 88%, transparent)",
+          backgroundColor: "color-mix(in srgb, var(--md-surface) 90%, transparent)",
           borderColor: "color-mix(in srgb, var(--md-outline-variant) 55%, transparent)",
         }}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center"
+            className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
             style={{
               backgroundColor: "var(--md-primary-container)",
               color: "var(--md-on-primary-container)",
@@ -191,34 +223,73 @@ export function AppShell({
           >
             <UtensilsCrossed className="w-4 h-4" />
           </div>
-          <div>
-            <div className="font-bold text-sm leading-tight">今天吃什么</div>
-            <div
-              className="text-[11px]"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              {NAV_ITEMS.find((i) => i.id === activeTab)?.label}
-            </div>
-          </div>
+          <div className="font-bold text-sm truncate">今天吃什么</div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           <ThemeToggle compact />
           <button
             type="button"
             onClick={() => setActiveTab("profile")}
-            className="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer"
+            className="text-xs font-semibold px-2.5 py-1.5 rounded-full truncate max-w-[140px] cursor-pointer"
             style={{
               backgroundColor: "var(--md-surface-container)",
               color: "var(--md-on-surface)",
             }}
           >
-            @{user.username} · {user.region}
+            @{user.username}
           </button>
         </div>
       </header>
 
+      {/* Global Top-Right Broadcast Popup */}
+      {visibleBroadcast &&
+        !(activeTab === "rooms" && activeRoomCode === visibleBroadcast.roomCode) && (
+          <div
+            key={visibleBroadcast.id}
+            className="animate-pop-in fixed top-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3.5 shadow-xl border flex items-center justify-between gap-2.5"
+            style={{
+              backgroundColor: "var(--md-primary-container)",
+              color: "var(--md-on-primary-container)",
+              borderColor:
+                "color-mix(in srgb, var(--md-primary) 35%, transparent)",
+            }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Megaphone className="w-4 h-4 shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold truncate">
+                  @{visibleBroadcast.username}：{visibleBroadcast.message}
+                </div>
+                <div className="font-mono text-[11px] opacity-80">
+                  房间 {visibleBroadcast.roomCode}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => joinRoomFromAnywhere(visibleBroadcast.roomCode)}
+                className="m3-btn-filled px-3 py-1.5 text-xs cursor-pointer"
+              >
+                进房
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDismissedIds((prev) => [...prev, visibleBroadcast.id])
+                }
+                className="p-1.5 rounded-full opacity-75 hover:opacity-100 cursor-pointer"
+                aria-label="关闭通知"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-5 pb-28 md:pb-10 max-w-4xl w-full mx-auto">
+      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-4 pb-28 md:pb-10 max-w-4xl w-full mx-auto space-y-4">
+
         {activeTab === "decide" && (
           <DecisionTab
             user={user}
@@ -226,6 +297,7 @@ export function AppShell({
             restaurants={restaurants}
             onRefreshData={refreshData}
             onOpenRestaurant={openRestaurantFromAnywhere}
+            onBroadcastRoomCreated={joinRoomFromAnywhere}
           />
         )}
         {activeTab === "rooms" && (
@@ -233,7 +305,8 @@ export function AppShell({
             user={user}
             zones={zones}
             restaurants={restaurants}
-            initialRoomCode={initialRoomCode}
+            activeCode={activeRoomCode}
+            onActiveCodeChange={setActiveRoomCode}
             onRefreshData={refreshData}
             onOpenRestaurant={openRestaurantFromAnywhere}
           />

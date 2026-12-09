@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-07",
+  "sources": [
+    "survey",
+    "amap"
+  ],
+  "zone": {
+    "id": "zone-tongjixintiandi",
+    "name": "同济新天地商业街",
+    "aliases": [],
+    "type": "street",
+    "scopeTag": "校内",
+    "description": "校内生活区核心商业步行街，邻近同济大学主题邮局与学子书店，聚集各类快餐、面馆、简餐与小馆。",
+    "coordinates": {
+      "lat": 31.2891,
+      "lng": 121.2126
+    },
+    "floors": []
+  },
+  "places": [
+    {
+      "id": "tongjixintiandi-jixiang-wonton",
+      "name": "吉祥馄饨(上海嘉实店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "馄饨",
+        "面条",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": "07:00-21:00",
+      "note": "位于一楼罗森便利店旁（嘉实·同济新天地 S136），主营各味馄饨、烧卖小吃与拌面，高德参考人均约 16 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-gusu-noodles",
+      "name": "姑苏浇头面",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "江浙菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于一楼罗森便利店与同济大学主题邮局之间，主营苏式浇头面。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-xiaoduoyi-jiangxi",
+      "name": "小朵颐·江西小炒",
+      "aliases": [
+        "小朵颐(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "江西菜",
+        "辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 21,
+      "hours": "24小时营业",
+      "note": "位于一楼（嘉松北路 6128 号 S161、162），与小朵颐·黄焖鸡米饭相邻，主打小炒黄牛肉、霸王鸡丝饭、辣椒炒肉等现炒小炒，高德参考人均约 21 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-xiaoduoyi-huangmenji",
+      "name": "小朵颐·黄焖鸡米饭",
+      "aliases": [
+        "小朵颐(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "砂锅煲",
+        "不辣",
+        "夜宵",
+        "24小时"
+      ],
+      "avgPrice": 21,
+      "hours": "24小时营业",
+      "note": "位于一楼（嘉松北路 6128 号 S161、162），主打黄焖鸡米饭，高德参考人均约 21 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-turkish-bbq-rice",
+      "name": "土耳其烤肉饭",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于一楼通道旁，主打土耳其烤肉拌饭，同开间内设有奈哥酸菜鱼。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-naige-suancaiyu",
+      "name": "奈哥酸菜鱼",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "粉米线",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于一楼土耳其烤肉饭同开间内侧，主打酸菜鱼米饭与米线。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-mianba-chenji",
+      "name": "面霸陈记(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "饺子",
+        "不辣"
+      ],
+      "avgPrice": 24,
+      "hours": "10:00-22:00",
+      "note": "位于一楼转角（嘉松北路 6128 号 25 幢 S159），主打现做浇头面与水饺，高德参考人均约 24 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-xiaomaxian",
+      "name": "小麻仙 麻辣烫·麻辣拌",
+      "aliases": [
+        "小麻仙麻辣烫麻辣拌"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "辣",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 27,
+      "hours": null,
+      "note": "位于一楼游子口福居旁，主营麻辣烫、麻辣拌，高德参考人均约 27 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-youzikoufuju",
+      "name": "游子口福居美食馆",
+      "aliases": [
+        "游子口福居"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "砂锅煲",
+        "不辣"
+      ],
+      "avgPrice": 14,
+      "hours": "09:00-21:00",
+      "note": "位于一楼小麻仙与全家便利店之间（嘉实·同济新天地 S158），主营砂锅土豆粉、快餐及熟食小吃，高德参考人均约 14 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-manxiaodu-beefsoup",
+      "name": "蛮小犊 大锅牛肉汤·煎包（粉面馆）",
+      "aliases": [
+        "蛮小犊大锅牛肉汤(同济大学店)",
+        "MAN XIAO DU"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "牛肉汤",
+        "面条",
+        "馄饨",
+        "饼类",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 19,
+      "hours": "08:00-22:00",
+      "note": "位于一楼天然果汁吧与森发水果之间，供应大锅牛肉汤、煎包、粉面、抄手馄饨、凉皮热干面与饼类，高德参考人均约 19 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-shimiaodao",
+      "name": "十秒到过桥米线",
+      "aliases": [
+        "十秒到过桥米线上海同济大学店"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "云南菜",
+        "不辣"
+      ],
+      "avgPrice": 21,
+      "hours": "09:00-22:00",
+      "note": "位于一楼森发水果与飞牛便利之间，主打云南过桥米线，高德参考人均约 21 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-rehuogongfu",
+      "name": "热火功夫 麻辣烫·麻辣拌",
+      "aliases": [
+        "热火功夫麻辣烫(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "麻辣烫",
+        "辣",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 19,
+      "hours": "10:00-22:30",
+      "note": "位于一楼飞牛便利与悸动之间，主营麻辣烫、麻辣拌，高德参考人均约 19 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-porktrotter",
+      "name": "隆江猪脚饭（新天地店）",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "潮汕",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于一楼临街街角，主营隆江猪脚饭及卤味快餐。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-xiangkeji",
+      "name": "祥客基 鲍汁肥牛鸡公煲",
+      "aliases": [
+        "祥客基鲍汁肥牛鸡公煲(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "砂锅煲",
+        "炸物小吃",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": "10:00-22:00",
+      "note": "位于商业街对面独立小楼一楼，主打鲍汁肥牛鸡公煲及快餐炸物，高德参考人均约 18 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-wuweixiaomian",
+      "name": "鑫如意·五味小面",
+      "aliases": [
+        "五味小面",
+        "鑫如意",
+        "鑫如意食坊(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "粉米线",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 15,
+      "hours": "10:00-14:00 16:00-22:00",
+      "note": "位于二楼连廊西侧（S153）、宏新校园文创店旁，主营重庆小面、酸辣粉、串串、拌饭及锅巴土豆等小吃，高德参考人均约 15 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-xishidong",
+      "name": "希食东(同济大学嘉定校区店)",
+      "aliases": [
+        "シイ シー ドン"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "面条",
+        "盖浇饭",
+        "日料",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "09:00-21:00",
+      "note": "位于二楼学子书店上方，主打牛丼饭、咖喱饭与乌冬面，高德参考人均约 23 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-mengxiang",
+      "name": "梦飨",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于二楼粤兴发茶餐厅旁，提供中式简餐快餐。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-yuexingfa",
+      "name": "粤兴发 茶餐厅",
+      "aliases": [
+        "粤兴发"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "烧腊卤味",
+        "粤菜",
+        "港式",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于二楼梦飨右侧转角，主营港式茶餐厅简餐、烧腊与点心。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-hk-feiguo",
+      "name": "香港肥锅港式米线(嘉定同济大学店)",
+      "aliases": [
+        "HK FEI GUO RICE NOODLE"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "港式",
+        "不辣"
+      ],
+      "avgPrice": 19,
+      "hours": "09:00-21:00",
+      "note": "位于二楼转角、中国移动上方，主打港式肥锅米线，高德参考人均约 19 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-waguan-bbq",
+      "name": "瓦罐煨汤·中式营养快餐·炒菜烧烤",
+      "aliases": [
+        "瓦罐煨汤"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "烧烤",
+        "粥汤",
+        "聚餐",
+        "盖浇饭",
+        "不辣"
+      ],
+      "avgPrice": 20,
+      "hours": "09:00-21:00",
+      "note": "位于二楼全家便利店上方，提供瓦罐煨汤、盖浇饭、炒菜与烧烤，高德参考人均约 20 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-shoudahua",
+      "name": "手打滑 闽台风味美食馆",
+      "aliases": [
+        "寻味手打滑（待确认前缀）"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "粥汤",
+        "福建菜",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "位于二楼连廊中部，主打闽台风味手打肉滑与简餐。",
+      "sources": [
+        "survey"
+      ],
+      "sampledDate": "2026-12-05"
+    },
+    {
+      "id": "tongjixintiandi-xiaoyang",
+      "name": "小样 XIAO YANG",
+      "aliases": [
+        "小样",
+        "小样(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "米饭",
+        "现炒小炒",
+        "辣",
+        "不辣",
+        "聚餐"
+      ],
+      "avgPrice": 32,
+      "hours": "10:30-21:30",
+      "note": "位于二楼拐角、闽台风味美食馆右侧，主营辣子鸡等家常炒菜，高德参考人均约 32 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-xiongdaye",
+      "name": "熊大爷 | 现包饺子",
+      "aliases": [
+        "熊大爷现包饺子",
+        "熊大爷现包饺子(同济大学店)"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "饺子",
+        "馄饨",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 23,
+      "hours": "08:30-21:00",
+      "note": "位于二楼连廊对面（满天星广场二楼 169-171 号）、土耳其烤肉饭与小朵颐上方，主打现包水饺与云吞，高德参考人均约 23 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-xiyasu",
+      "name": "西雅苏新疆炒米粉(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "西北菜",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 15,
+      "hours": "10:00-22:00",
+      "note": "位于嘉松北路 6128 号 26 号（祥客基旁），主打新疆炒米粉，高德参考人均约 15 元。",
+      "sources": [
+        "survey",
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-haomianguan",
+      "name": "好面馆(同济大学店)",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "面条",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": "09:00-21:00",
+      "note": "位于同济新天地 3 号楼，主营各类面食，高德参考人均约 18 元。",
+      "sources": [
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-duojike",
+      "name": "哆吉客汉堡",
+      "aliases": [],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "炸鸡汉堡",
+        "西餐",
+        "不辣",
+        "夜宵"
+      ],
+      "avgPrice": 22,
+      "hours": "09:00-23:30",
+      "note": "西式快餐汉堡炸鸡店，营业至 23:30，高德参考人均约 22 元。",
+      "sources": [
+        "amap"
+      ]
+    },
+    {
+      "id": "tongjixintiandi-fengkuangxiaowanzi",
+      "name": "疯狂小丸子正宗柳州螺蛳粉",
+      "aliases": [
+        "疯狂小丸子正宗柳州螺蛳粉嘉定同济大学店"
+      ],
+      "kind": "restaurant",
+      "zoneId": "zone-tongjixintiandi",
+      "floorId": null,
+      "tags": [
+        "粉米线",
+        "辣",
+        "夜宵"
+      ],
+      "avgPrice": 14,
+      "hours": "08:00-23:00",
+      "note": "主打柳州螺蛳粉，高德参考人均约 14 元。",
+      "sources": [
+        "amap"
+      ]
+    }
+  ]
+}

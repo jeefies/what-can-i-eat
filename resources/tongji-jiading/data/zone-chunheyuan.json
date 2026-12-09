@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampledDate": "2026-12-05",
+  "sources": [
+    "survey"
+  ],
+  "zone": {
+    "id": "zone-chunheyuan",
+    "name": "春禾苑",
+    "aliases": [
+      "大食堂"
+    ],
+    "type": "canteen",
+    "scopeTag": "校内",
+    "description": "校内两层食堂（大食堂），1F 为大众自选及风味窗口，2F 为饺子及特色风味档口。",
+    "coordinates": null,
+    "floors": [
+      {
+        "id": "chunheyuan-1f",
+        "floor": "1F",
+        "label": "一楼（大众编号窗口与风味档口）"
+      },
+      {
+        "id": "chunheyuan-2f",
+        "floor": "2F",
+        "label": "二楼（饺子与现代风味档口）"
+      }
+    ]
+  },
+  "places": [
+    {
+      "id": "chunheyuan-1f-regular-counters",
+      "name": "大众自选快餐窗口",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-1f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "一楼一排大众自选打菜窗口，日常荤素家常菜，丰俭由人。"
+    },
+    {
+      "id": "chunheyuan-1f-gyudon",
+      "name": "牛丼饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-1f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "牛羊肉",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "煎鸡饭、烤肉饭、猪排饭 15 元，肥牛饭、牛腩饭 18 元。"
+    },
+    {
+      "id": "chunheyuan-1f-lightfood",
+      "name": "轻食套餐",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-1f",
+      "tags": [
+        "米饭",
+        "轻食沙拉",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "分少油少盐与无碘盐系列，12~20 元/份，含紫米饭、1 主菜、4 蔬菜、1 杂粮、半蛋及自选酱料。"
+    },
+    {
+      "id": "chunheyuan-1f-northeast",
+      "name": "东北美食",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-1f",
+      "tags": [
+        "米饭",
+        "炖菜",
+        "东北菜",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "主营小鸡炖蘑菇、酸菜炖大骨、酸菜五花肉、排骨炖豆角、肘子炖粉条等东北炖菜，16~20 元/份。"
+    },
+    {
+      "id": "chunheyuan-1f-claypot",
+      "name": "煲仔饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-1f",
+      "tags": [
+        "米饭",
+        "煲仔饭",
+        "粤菜",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "广式煲仔饭 13~20 元/份，支持任意双拼饭（20 元）。"
+    },
+    {
+      "id": "chunheyuan-2f-dumplings",
+      "name": "饺子",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "饺子",
+        "清淡",
+        "不辣"
+      ],
+      "avgPrice": 10,
+      "hours": null,
+      "note": "各味手工水饺，8~12 元/份。"
+    },
+    {
+      "id": "chunheyuan-2f-teppan-bibimbap",
+      "name": "铁板意面&石锅拌饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "米饭",
+        "面条",
+        "石锅拌饭",
+        "铁板饭",
+        "意面",
+        "韩餐",
+        "西餐",
+        "不辣"
+      ],
+      "avgPrice": 15,
+      "hours": null,
+      "note": "韩式石锅拌饭 10.8~18.8 元、铁板意面 17~20 元，旁设免费茶水。"
+    },
+    {
+      "id": "chunheyuan-2f-smallbowl",
+      "name": "自选小碗菜",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "米饭",
+        "自选快餐",
+        "现炒小炒",
+        "不辣"
+      ],
+      "avgPrice": null,
+      "hours": null,
+      "note": "现炒自选小碗菜，按分价区自由搭配。"
+    },
+    {
+      "id": "chunheyuan-2f-chongqing-noodle",
+      "name": "重庆小面",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "面条",
+        "川渝",
+        "辣",
+        "不辣",
+        "免费续面",
+        "免费汤"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "重庆小面、杂酱/番茄肉酱拌面及酸菜红烧牛肉面，约 15~18 元/份，支持免费加面、免费加汤。"
+    },
+    {
+      "id": "chunheyuan-2f-teppan-pot",
+      "name": "铁板&煲煲",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "米饭",
+        "铁板饭",
+        "砂锅煲",
+        "川渝",
+        "辣",
+        "不辣"
+      ],
+      "avgPrice": 16,
+      "hours": null,
+      "note": "铁板饭 14~19 元，另售重庆鸡公煲 18 元、金汤酥肉煲 17 元。"
+    },
+    {
+      "id": "chunheyuan-2f-braised-rice",
+      "name": "黑金卤味饭",
+      "aliases": [],
+      "kind": "canteen_window",
+      "zoneId": "zone-chunheyuan",
+      "floorId": "chunheyuan-2f",
+      "tags": [
+        "米饭",
+        "盖浇饭",
+        "烧腊卤味",
+        "不辣"
+      ],
+      "avgPrice": 18,
+      "hours": null,
+      "note": "提供招牌/麻辣卤肉饭、超大把子肉饭、卤香蹄膀饭及双拼，15~22 元/份。"
+    }
+  ]
+}

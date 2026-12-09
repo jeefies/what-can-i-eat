@@ -42,6 +42,12 @@ html[data-theme="light"] {
   --md-on-surface-variant: #696c77;
   --md-outline: #a0a1a7;
   --md-outline-variant: #d7dae0;
+
+  --md-card-elevated-bg: #ffffff;
+  --md-card-elevated-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  --md-chip-bg: #ffffff;
+  --md-input-focus-bg: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -81,6 +87,12 @@ html[data-theme="light"] {
     --md-on-surface-variant: #b3b3b3;
     --md-outline: #888888;
     --md-outline-variant: #444444;
+
+    --md-card-elevated-bg: #363636;
+    --md-card-elevated-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    --md-chip-bg: #323232;
+    --md-input-focus-bg: #3a3a3a;
   }
 }
 
@@ -120,6 +132,12 @@ html[data-theme="dark"] {
   --md-on-surface-variant: #b3b3b3;
   --md-outline: #888888;
   --md-outline-variant: #444444;
+
+  --md-card-elevated-bg: #363636;
+  --md-card-elevated-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --md-chip-bg: #323232;
+  --md-input-focus-bg: #3a3a3a;
 }
 
 * {
@@ -148,10 +166,9 @@ body {
 }
 
 .m3-card-elevated {
-  background-color: var(--md-surface-container-lowest);
+  background-color: var(--md-card-elevated-bg);
   border-radius: 28px;
-  box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--md-card-elevated-shadow);
   border: 1px solid color-mix(in srgb, var(--md-outline-variant) 65%, transparent);
 }
 
@@ -188,6 +205,21 @@ body {
   transform: scale(0.97);
 }
 
+.m3-btn-success {
+  background-color: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border: 1px solid color-mix(in srgb, var(--md-tertiary) 45%, transparent);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.m3-btn-success:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.m3-btn-success:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .m3-btn-outlined {
   background-color: transparent;
   color: var(--md-on-surface);
@@ -214,7 +246,7 @@ body {
 .m3-input:focus {
   outline: none;
   border-color: var(--md-primary);
-  background-color: var(--md-surface-container-lowest);
+  background-color: var(--md-input-focus-bg);
 }
 .m3-input::placeholder {
   color: var(--md-outline);
@@ -224,23 +256,27 @@ body {
 .m3-chip {
   border-radius: 12px;
   border: 1px solid var(--md-outline-variant);
-  background-color: var(--md-surface-container-lowest);
+  background-color: var(--md-chip-bg);
   color: var(--md-on-surface);
   transition: all 140ms ease;
 }
 .m3-chip:hover {
-  background-color: var(--md-surface-container);
+  background-color: var(--md-surface-container-high);
 }
 .m3-chip-active {
-  border-color: transparent;
+  border-radius: 12px;
+  border: 1px solid transparent;
   background-color: var(--md-primary-container);
   color: var(--md-on-primary-container);
+  transition: all 140ms ease;
 }
 .m3-chip-excluded {
-  border-color: transparent;
+  border-radius: 12px;
+  border: 1px solid transparent;
   background-color: var(--md-error-container);
   color: var(--md-on-error-container);
   text-decoration: line-through;
+  transition: all 140ms ease;
 }
 
 /* Safe area helper for iOS PWA */

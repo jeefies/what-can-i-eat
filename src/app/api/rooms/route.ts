@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { generateRoomCode, getDb } from "@/lib/db";
-import { getRoomDetail, listActiveRooms } from "@/lib/queries";
+import { getDefaultGroupIds, getRoomDetail, listActiveRooms } from "@/lib/queries";
 
 export async function GET() {
   const { error } = await requireUser();
@@ -25,12 +25,13 @@ export async function POST() {
   }
 
   const now = new Date().toISOString();
+  const groupIdsJson = JSON.stringify(getDefaultGroupIds());
   db.exec("BEGIN");
   try {
     db.prepare(
-      `INSERT INTO rooms (code, host_user_id, status, draw_count, created_at, updated_at)
-       VALUES (?, ?, 'open', 0, ?, ?)`
-    ).run(code, user.id, now, now);
+      `INSERT INTO rooms (code, host_user_id, status, draw_count, group_ids, draw_state, created_at, updated_at)
+       VALUES (?, ?, 'open', 0, ?, '{}', ?, ?)`
+    ).run(code, user.id, groupIdsJson, now, now);
 
     db.prepare(
       `INSERT INTO room_members
