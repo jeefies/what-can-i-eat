@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { attachSessionCookie, verifyCredentials } from "@/lib/auth";
+import {
+  attachSessionCookie,
+  createWebSession,
+  verifyCredentials,
+} from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   let body: { username?: string; token?: string };
@@ -31,7 +35,8 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-forwarded-proto") === "https" ||
     req.nextUrl.protocol === "https:";
 
-  const res = NextResponse.json({ user });
-  attachSessionCookie(res, username, token, isHttps);
+  const session = createWebSession(user.id);
+  const res = NextResponse.json({ user, expiresAt: session.expiresAt });
+  attachSessionCookie(res, session.sessionToken, isHttps);
   return res;
 }

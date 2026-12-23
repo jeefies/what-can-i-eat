@@ -131,29 +131,19 @@ export function ConditionPicker({
     onChange({ likes: nextLikes, dislikes: nextDislikes, noExplore });
   }
 
-  const { myFavorites, myBlacklists } = useMemo(
-    () => ({
-      myFavorites: restaurants.filter((r) =>
+  const myFavorites = useMemo(
+    () =>
+      restaurants.filter((r) =>
         r.favorites.some((f) => f.userId === userId)
       ),
-      myBlacklists: restaurants.filter((r) =>
-        r.blacklists.some((b) => b.userId === userId)
-      ),
-    }),
     [restaurants, userId]
   );
 
-  function addAllPreset(kind: "like" | "dislike", ids: string[]) {
+  function addAllFavorites(ids: string[]) {
     if (ids.length === 0) return;
-    if (kind === "like") {
-      const nextLikes = Array.from(new Set([...likes, ...ids]));
-      const nextDislikes = dislikes.filter((x) => !ids.includes(x));
-      onChange({ likes: nextLikes, dislikes: nextDislikes, noExplore });
-    } else {
-      const nextDislikes = Array.from(new Set([...dislikes, ...ids]));
-      const nextLikes = likes.filter((x) => !ids.includes(x));
-      onChange({ likes: nextLikes, dislikes: nextDislikes, noExplore });
-    }
+    const nextLikes = Array.from(new Set([...likes, ...ids]));
+    const nextDislikes = dislikes.filter((x) => !ids.includes(x));
+    onChange({ likes: nextLikes, dislikes: nextDislikes, noExplore });
   }
 
   const selectableTags = useMemo(
@@ -339,7 +329,7 @@ export function ConditionPicker({
         )}
       </div>
 
-      {/* Quick Pick: My Favorites (like mode) / My Blacklist (dislike mode) */}
+      {/* Quick Pick: My Favorites (like mode); blacklist is automatically excluded */}
       {mode === "like" ? (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
@@ -353,10 +343,7 @@ export function ConditionPicker({
               <button
                 type="button"
                 onClick={() =>
-                  addAllPreset(
-                    "like",
-                    myFavorites.map((r) => r.id)
-                  )
+                  addAllFavorites(myFavorites.map((r) => r.id))
                 }
                 className="text-[11px] font-semibold cursor-pointer"
                 style={{ color: "var(--md-primary)" }}
@@ -391,55 +378,9 @@ export function ConditionPicker({
           )}
         </div>
       ) : (
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span
-              className="text-[11px] font-semibold"
-              style={{ color: "var(--md-on-surface-variant)" }}
-            >
-              快速选择我的黑名单 ({myBlacklists.length})
-            </span>
-            {myBlacklists.length > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  addAllPreset(
-                    "dislike",
-                    myBlacklists.map((r) => r.id)
-                  )
-                }
-                className="text-[11px] font-semibold cursor-pointer"
-                style={{ color: "var(--md-error)" }}
-              >
-                全部加入不吃
-              </button>
-            )}
-          </div>
-          {myBlacklists.length === 0 ? (
-            <p className="text-[11px]" style={{ color: "var(--md-outline)" }}>
-              暂无拉黑店铺，可在「图鉴」里拉黑避雷的店
-            </p>
-          ) : (
-            <div className="flex flex-wrap gap-1.5">
-              {myBlacklists.map((r) => {
-                const active = dislikes.includes(r.id);
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => toggleToken("dislike", r.id)}
-                    className={`px-2.5 py-1 text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
-                      active ? "m3-chip-excluded" : "m3-chip"
-                    }`}
-                  >
-                    <Ban className="w-3 h-3" />
-                    {r.name}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <p className="text-[11px]" style={{ color: "var(--md-outline)" }}>
+          你在「图鉴」拉黑的店铺会自动排除，无需在此重复选择。
+        </p>
       )}
 
       {/* Quick Tag Chips (single-mode click, zero misclick) */}

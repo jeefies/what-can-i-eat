@@ -22,6 +22,13 @@ export function LoginView({
   const [token, setToken] = useState(initialToken);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isQqBrowser, setIsQqBrowser] = useState(false);
+
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && /\bQQ\//i.test(navigator.userAgent)) {
+      setIsQqBrowser(true);
+    }
+  }, []);
 
   async function performLogin(u: string, t: string) {
     setLoading(true);
@@ -125,6 +132,17 @@ export function LoginView({
             <Lock className="w-4 h-4" />
             {loading ? "验证中..." : "登录"}
           </button>
+
+          {isQqBrowser && (
+            <p
+              className="text-[11px] text-center leading-relaxed pt-1"
+              style={{ color: "var(--md-on-surface-variant)" }}
+            >
+              正在 QQ 内置浏览器中？如已绑定机器人，私聊发送{" "}
+              <span className="font-mono font-semibold">/web</span>{" "}
+              可一键免密登录。
+            </p>
+          )}
         </form>
       </div>
       <IcpFooter beian={icpBeian} className="mt-6" />

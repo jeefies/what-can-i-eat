@@ -185,6 +185,25 @@ function initSchema(db: DatabaseSync) {
       PRIMARY KEY (client_id, user_scope, idempotency_key)
     );
 
+    CREATE TABLE IF NOT EXISTS web_sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      token_hash TEXT UNIQUE NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      last_used_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS bot_web_login_tickets (
+      id TEXT PRIMARY KEY,
+      ticket_hash TEXT UNIQUE NOT NULL,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      redirect_path TEXT NOT NULL DEFAULT '/',
+      expires_at TEXT NOT NULL,
+      consumed_at TEXT,
+      created_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_windows_restaurant ON windows(restaurant_id);
     CREATE INDEX IF NOT EXISTS idx_restaurants_zone ON restaurants(zone_id);
     CREATE INDEX IF NOT EXISTS idx_revisions_restaurant ON restaurant_revisions(restaurant_id, created_at);
@@ -195,6 +214,9 @@ function initSchema(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_bot_auth_requests_expires ON bot_auth_requests(expires_at);
     CREATE INDEX IF NOT EXISTS idx_bot_tokens_user ON bot_tokens(user_id);
     CREATE INDEX IF NOT EXISTS idx_bot_idempotency_expires ON bot_idempotency_keys(expires_at);
+    CREATE INDEX IF NOT EXISTS idx_web_sessions_user ON web_sessions(user_id);
+    CREATE INDEX IF NOT EXISTS idx_web_sessions_expires ON web_sessions(expires_at);
+    CREATE INDEX IF NOT EXISTS idx_bot_web_login_tickets_expires ON bot_web_login_tickets(expires_at);
   `);
 
   // ---- 增量迁移（幂等） ----

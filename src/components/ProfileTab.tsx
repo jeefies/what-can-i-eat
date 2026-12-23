@@ -516,7 +516,7 @@ export function ProfileTab({
               return (
                 <div
                   key={c.id}
-                  className="rounded-2xl px-3.5 py-2.5 space-y-2"
+                  className="rounded-2xl px-3.5 py-2.5 space-y-2 min-w-0 overflow-hidden"
                   style={{ backgroundColor: "var(--md-surface-container)" }}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -586,15 +586,15 @@ export function ProfileTab({
                   </div>
 
                   {isEditing && (
-                    <div className="pt-2 border-t space-y-2" style={{ borderColor: "var(--md-outline-variant)" }}>
-                      <div className="grid sm:grid-cols-2 gap-2">
+                    <div className="pt-2 border-t space-y-2 min-w-0" style={{ borderColor: "var(--md-outline-variant)" }}>
+                      <div className="grid sm:grid-cols-2 gap-2 min-w-0">
                         <select
                           value={editRestId}
                           onChange={(e) => {
                             setEditRestId(e.target.value);
                             setEditWinId("");
                           }}
-                          className="m3-input px-2.5 py-1.5 text-xs"
+                          className="m3-input w-full min-w-0 max-w-full px-2.5 py-1.5 text-xs"
                         >
                           {restaurants.map((r) => (
                             <option key={r.id} value={r.id}>
@@ -607,7 +607,7 @@ export function ProfileTab({
                           <select
                             value={editWinId}
                             onChange={(e) => setEditWinId(e.target.value)}
-                            className="m3-input px-2.5 py-1.5 text-xs"
+                            className="m3-input w-full min-w-0 max-w-full px-2.5 py-1.5 text-xs"
                           >
                             <option value="">整座食堂（不指定窗口）</option>
                             {editRest.windows.map((w) => (
@@ -620,7 +620,7 @@ export function ProfileTab({
                           <select
                             value={editRating}
                             onChange={(e) => setEditRating(e.target.value)}
-                            className="m3-input px-2.5 py-1.5 text-xs"
+                            className="m3-input w-full min-w-0 max-w-full px-2.5 py-1.5 text-xs"
                           >
                             <option value="">不评分</option>
                             {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (
@@ -636,7 +636,7 @@ export function ProfileTab({
                           <select
                             value={editRating}
                             onChange={(e) => setEditRating(e.target.value)}
-                            className="m3-input w-full px-2.5 py-1.5 text-xs"
+                            className="m3-input w-full min-w-0 max-w-full px-2.5 py-1.5 text-xs"
                           >
                             <option value="">不评分</option>
                             {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (

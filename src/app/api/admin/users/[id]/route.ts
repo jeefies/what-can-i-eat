@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, revokeUserWebSessions } from "@/lib/auth";
 import { generateToken, getDb } from "@/lib/db";
 
 export async function PATCH(
@@ -34,6 +34,7 @@ export async function PATCH(
     return NextResponse.json({ error: "用户不存在" }, { status: 404 });
   }
 
+  revokeUserWebSessions(id, db);
   return NextResponse.json({ id, token: newToken });
 }
 

@@ -95,6 +95,34 @@ export function AppShell({
     });
   }
 
+  const checkSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      if (res.status === 401) {
+        window.location.href = "/";
+      }
+    } catch {
+      // ignore transient network errors
+    }
+  }, []);
+
+  useEffect(() => {
+    void checkSession();
+    const timer = setInterval(() => {
+      void checkSession();
+    }, 5 * 60 * 1000);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void checkSession();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [checkSession]);
+
   useEffect(() => {
     const es = new EventSource("/api/broadcast/stream");
     es.onmessage = (evt) => {
@@ -122,8 +150,11 @@ export function AppShell({
         // ignore ping/parse error
       }
     };
+    es.onerror = () => {
+      void checkSession();
+    };
     return () => es.close();
-  }, []);
+  }, [checkSession]);
 
   useEffect(() => {
     if (toasts.length === 0) return;
@@ -140,6 +171,10 @@ export function AppShell({
       fetch("/api/zones"),
       fetch("/api/restaurants"),
     ]);
+    if (zRes.status === 401 || rRes.status === 401) {
+      window.location.href = "/";
+      return;
+    }
     if (zRes.ok) {
       const zd = await zRes.json();
       setZones(zd.zones ?? []);

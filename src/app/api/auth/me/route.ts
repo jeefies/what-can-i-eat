@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireUser } from "@/lib/auth";
+import { attachSessionCookie, requireUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import type { RoundConditionDefaults } from "@/lib/types";
 import {
@@ -7,8 +7,8 @@ import {
   upsertUserRoundDefaults,
 } from "@/lib/user-defaults";
 
-export async function GET() {
-  const { user, error } = await requireUser();
+export async function GET(req: NextRequest) {
+  const { user, session, error } = await requireUser();
   if (error) return error;
 
   const db = getDb();
@@ -34,9 +34,14 @@ export async function GET() {
   const defaultConditions =
     user.defaultConditions ?? getUserRoundDefaults(user.id, db);
 
-  return NextResponse.json({
+  const isHttps =
+    req.headers.get("x-forwarded-proto") === "https" ||
+    req.nextUrl.protocol === "https:";
+
+  const res = NextResponse.json({
     user: { ...user, defaultConditions },
     defaultConditions,
+    expiresAt: session.expiresAt,
     checkins: checkins.map((c) => ({
       id: c.id,
       restaurantId: c.restaurant_id,
@@ -46,6 +51,8 @@ export async function GET() {
       createdAt: c.created_at,
     })),
   });
+  attachSessionCookie(res, session.sessionToken, isHttps);
+  return res;
 }
 
 function isStringArray(v: unknown): v is string[] {
